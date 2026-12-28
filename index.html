@@ -97,12 +97,6 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
     </sc-if>
     <h1 style="margin: 0; font-size: 30px; font-weight: 900">{{title}}</h1>
     <div style="flex: 1"></div>
-    <sc-if value="{{isAdd}}" hint-placeholder-val="{{ false }}">
-      <button onClick="{{newSession}}" aria-label="{{newSessAria}}" style="height: 56px; padding: 0 18px; border-radius: 20px; border: 2px solid #BFD0F5; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 900; color: #2563EB">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
-        {{newSessLabel}}
-      </button>
-    </sc-if>
     <div style="height: 56px; padding: 0 20px; border-radius: 28px; background: #FFFFFF; border: 2px solid #F1DFA8; display: flex; align-items: center; gap: 8px; font-size: 26px; font-weight: 800">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="#E8A317" stroke="#B07A0C" stroke-width="1.2" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
       <span>{{stars}} sao</span>
@@ -277,9 +271,7 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
               <div style="font-size: 44px; font-weight: 900">{{ovTitle}}</div>
               <div style="font-size: 22px; font-weight: 700; color: #475569">{{ovSub}}</div>
               <div style="display: flex; gap: 20px">
-                <button onClick="{{mContinue}}" style="height: 84px; padding: 0 28px; border-radius: 28px; border: none; background: #2563EB; color: #FFFFFF; font-size: 26px; font-weight: 900; cursor: pointer">{{ovBtn}}</button>
-                <sc-if value="{{ovPass}}" hint-placeholder-val="{{ false }}"><button onClick="{{newSession}}" style="height: 84px; padding: 0 24px; border-radius: 28px; border: 2px solid #BFD0F5; background: #FFFFFF; color: #2563EB; font-size: 24px; font-weight: 900; cursor: pointer">Phiên mới</button></sc-if>
-                <sc-if value="{{ovShowList}}" hint-placeholder-val="{{ true }}"><button onClick="{{goMList}}" style="height: 84px; padding: 0 24px; border-radius: 28px; border: 2px solid #D5DEEA; background: #FFFFFF; color: #0F172A; font-size: 24px; font-weight: 900; cursor: pointer">Danh sách bài</button></sc-if>
+                <button class="clay" onClick="{{mContinue}}" style="height: 84px; padding: 0 28px; border-radius: 28px; border: none; background: #2563EB; color: #FFFFFF; font-size: 26px; font-weight: 900; cursor: pointer">{{ovBtn}}</button>
               </div>
             </div>
           </sc-if>
@@ -333,8 +325,7 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
             <div style="font-size: 26px; font-weight: 800; color: #475569">{{eoScore}}</div>
             <div style="display: flex; gap: 6px"><sc-for list="{{eoDots}}" as="d" hint-placeholder-count="10"><span style="{{d.style}}">{{d.label}}</span></sc-for></div>
             <div style="display: flex; gap: 20px; margin-top: 8px">
-              <button onClick="{{newEO}}" style="height: 84px; padding: 0 36px; border-radius: 28px; border: none; background: #2563EB; color: #FFFFFF; font-size: 28px; font-weight: 900; cursor: pointer">Phiên mới · 10 câu khác</button>
-              <button onClick="{{goMath}}" style="height: 84px; padding: 0 36px; border-radius: 28px; border: 2px solid #D5DEEA; background: #FFFFFF; color: #0F172A; font-size: 28px; font-weight: 900; cursor: pointer">Về bản đồ</button>
+              <button class="clay" onClick="{{goMath}}" style="height: 84px; padding: 0 40px; border-radius: 28px; border: none; background: #2563EB; color: #FFFFFF; font-size: 28px; font-weight: 900; cursor: pointer">Về bản đồ</button>
             </div>
           </div>
         </sc-if>
@@ -410,8 +401,7 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
             <div style="font-size: 26px; font-weight: 800; color: #475569">{{cScore}}</div>
             <div style="display: flex; gap: 6px"><sc-for list="{{cDots}}" as="d" hint-placeholder-count="9"><span style="{{d.style}}">{{d.label}}</span></sc-for></div>
             <div style="display: flex; gap: 20px; margin-top: 8px">
-              <button onClick="{{newCmp}}" style="height: 84px; padding: 0 36px; border-radius: 28px; border: none; background: #2563EB; color: #FFFFFF; font-size: 28px; font-weight: 900; cursor: pointer">Phiên mới · số khác</button>
-              <button onClick="{{goMath}}" style="height: 84px; padding: 0 36px; border-radius: 28px; border: 2px solid #D5DEEA; background: #FFFFFF; color: #0F172A; font-size: 28px; font-weight: 900; cursor: pointer">Về bản đồ</button>
+              <button class="clay" onClick="{{goMath}}" style="height: 84px; padding: 0 40px; border-radius: 28px; border: none; background: #2563EB; color: #FFFFFF; font-size: 28px; font-weight: 900; cursor: pointer">Về bản đồ</button>
             </div>
           </div>
         </sc-if>
@@ -550,6 +540,12 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
             <span style="{{calmPill}}">{{calmLabel}}</span>
           </button>
           <div style="font-size: 14px; color: #475569">Giới hạn: 15 phút mỗi ngày, nghỉ vận động sau 10 phút.</div>
+          <div style="border-top: 2px solid #E4ECFC; padding-top: 12px; display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 16px; font-weight: 800">Tạo phiên mới cho bé</div>
+            <sc-for list="{{adultSess}}" as="a" hint-placeholder-count="3">
+              <button onClick="{{a.pick}}" style="min-height: 52px; border-radius: 16px; border: 2px solid #BFD0F5; background: #FFFFFF; color: #1D4ED8; font-size: 17px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; text-align: left"><span>{{a.label}}</span><span style="font-size: 13px; font-weight: 700; color: #475569">{{a.sub}}</span></button>
+            </sc-for>
+          </div>
         </div>
       </div>
     </sc-if>
@@ -820,6 +816,12 @@ class Component extends DCLogic {
     if (S) { S.status = 'left'; S.end = this.nowT(); this.logSave(); }
   }
   // Phiên mới: bỏ phiên đang làm (ghi là bỏ dở nếu chưa xong) và bốc ngẫu nhiên 5 câu khác
+  // Người lớn tạo phiên mới (câu ngẫu nhiên khác) rồi đưa iPad cho bé
+  adultNew(kind) {
+    const s = this.st();
+    if (kind === 'math') { const id = this.baiDefs().map(b => b.id).find(i => !s.passed[i] && this.mUnlocked(s, i)) || s.mBai || 1; this.openBai(id, ['Phiên mới nhé! Có 5 câu khác.']); }
+    else this.go(kind);
+  }
   newSession() { const s = this.st(); if (s.screen === 'add') this.openBai(s.mBai, ['Phiên mới nhé! Có 5 câu khác.']); }
   openBai(id, pre) {
     const s = this.st();
@@ -1295,7 +1297,7 @@ class Component extends DCLogic {
     const k = (s.mIdx || 0) + 1;
     const ovTitle = { pass: '100 điểm! Hải Yến qua Bài ' + s.mBai + ' rồi!', retry: 'Phiên này: ' + s.mScore + '/100 điểm', partDone: 'Xong 2 câu dễ! +' + s.mGain + ' điểm', q: 'Hải Yến đúng rồi! +' + s.mGain + ' điểm' }[ov] || '';
     const ovSub = { pass: next ? 'Đã mở Bài ' + next.id + ': ' + next.name : 'Con đã làm xong cả 3 bài cộng và trừ!', retry: 'Cần đủ 100 điểm (5 câu đúng ngay) mới qua bài. Phiên mới có 5 câu khác.', partDone: 'Phiên này: ' + s.mScore + '/100. Giờ sang 3 câu khó: chỉ có số, 4 đáp án.', q: 'Câu ' + k + '/5 · Phiên này: ' + s.mScore + '/100 điểm' }[ov] || '';
-    const ovBtn = { pass: next ? 'Sang Bài ' + next.id + ' →' : 'Về danh sách bài', retry: 'Làm phiên mới →', partDone: 'Sang câu khó →', q: 'Câu tiếp theo →' }[ov] || '';
+    const ovBtn = { pass: next ? 'Tiếp tục →' : 'Về danh sách bài', retry: 'Làm lại →', partDone: 'Sang câu khó →', q: 'Câu tiếp theo →' }[ov] || '';
     return {
       mHead: 'Phiên ' + (s.mSid || 1) + ' · Câu ' + k + '/5 · ' + (easy ? 'Dễ' : 'Khó'), mDots: dots,
       mTotal: (s.mScore || 0) + '/100 điểm', mBar: 'display: block; height: 100%; width: ' + (s.mScore || 0) + '%; background: ' + ((s.mScore || 0) >= 100 ? '#1F7A45' : '#2563EB') + '; border-radius: 6px',
@@ -1487,7 +1489,7 @@ class Component extends DCLogic {
       spellProgress: 'Từ ' + (s.spellIdx + 1) + '/' + words.length, spellNextLabel: spellLast ? 'Làm lại bài' : 'Từ tiếp →',
       nextSpell: () => this.resetQ({ spellIdx: spellLast ? 0 : s.spellIdx + 1 }),
       gateChoices: gateChoices, gateMsg: s.gate === 'no' ? 'Chưa đúng, thử lại nhé.' : '',
-      skills: skills, tols: tols, tolNote: tolNotes[s.tol], calm: s.calm, toggleCalm: () => this.setState({ calm: !s.calm }),
+      skills: skills, adultSess: [['math', 'Cộng và trừ', 'Bài ' + (this.baiDefs().map(b => b.id).find(i => !s.passed[i] && this.mUnlocked(s, i)) || s.mBai || 1) + ' · 5 câu mới'], ['eo', 'Số chẵn, số lẻ', '10 câu mới'], ['sort', 'So sánh, xếp số', '9 câu mới']].map(x => ({ label: x[1], sub: x[2], pick: () => this.adultNew(x[0]) })), tols: tols, tolNote: tolNotes[s.tol], calm: s.calm, toggleCalm: () => this.setState({ calm: !s.calm }),
       calmLabel: s.calm ? 'Bật' : 'Tắt', calmPill: 'font-size: 14px; font-weight: 900; padding: 4px 12px; border-radius: 10px; background: ' + (s.calm ? '#1F7A45' : '#D5DEEA') + '; color: ' + (s.calm ? '#FFFFFF' : '#0F172A')
     }, this.mathView(s, seg, chip), this.dashView(s, chip), this.eoSortView(s), this.cheerView(s));
   }
