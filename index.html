@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F4F7FB">
+<title>Bé Vui Học – bản mô phỏng (Toán, Tiếng Việt lớp 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+button:focus-visible{outline:4px solid #E8A317;outline-offset:3px}
+a{color:#2459D6}a:hover{color:#1A43A6}
+</style>
+<style>
+html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#stage{position:absolute;left:0;top:0;width:1194px;height:834px;transform-origin:0 0}
+#rotate{display:none;position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:#1E2A3A;color:#fff;font:700 15px/1.3 Nunito,system-ui,sans-serif;text-align:center}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:800 22px Nunito,system-ui,sans-serif;color:#2459D6}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="loading">Đang mở Bé Vui Học…</div>
+<div id="rotate">Xoay ngang thiết bị để màn hình to và dễ bấm hơn.</div>
+<template id="tpl">
+
+<div style="width: 1194px; height: 834px; box-sizing: border-box; background: #F4F7FB; border-radius: 28px; overflow: hidden; position: relative; font-family: 'Nunito', system-ui, sans-serif; color: #1E2A3A; display: flex; flex-direction: column">
+
+  <div style="height: 88px; flex-shrink: 0; display: flex; align-items: center; gap: 16px; padding: 0 28px; box-sizing: border-box">
+    <sc-if value="{{hasBack}}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{goBack}}" aria-label="Quay lại" style="width: 64px; height: 64px; border-radius: 20px; border: 2px solid #D5DEEA; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1E2A3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+    </sc-if>
+    <h1 style="margin: 0; font-size: 30px; font-weight: 900">{{title}}</h1>
+    <div style="flex: 1"></div>
+    <sc-if value="{{isAdd}}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{newSession}}" aria-label="{{newSessAria}}" style="height: 56px; padding: 0 18px; border-radius: 20px; border: 2px solid #BFD0F5; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 900; color: #2459D6">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2459D6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+        {{newSessLabel}}
+      </button>
+    </sc-if>
+    <div style="height: 56px; padding: 0 20px; border-radius: 28px; background: #FFFFFF; border: 2px solid #F1DFA8; display: flex; align-items: center; gap: 8px; font-size: 26px; font-weight: 800">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#E8A317" stroke="#B07A0C" stroke-width="1.2" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
+      <span>{{stars}} sao</span>
+    </div>
+    <button onClick="{{replay}}" aria-label="Nghe lại" style="width: 64px; height: 64px; border-radius: 20px; border: none; background: #2459D6; cursor: pointer; display: flex; align-items: center; justify-content: center">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></svg>
+    </button>
+    <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{goParent}}" style="height: 64px; padding: 0 20px; border-radius: 20px; border: 2px solid #D5DEEA; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; color: #4F5B6B">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F5B6B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+        Người lớn
+      </button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{showMascot}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; align-items: center; gap: 16px; padding: 0 28px 16px; flex-shrink: 0">
+      <svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 30L18 6l18 14z" fill="#F0A04B"/><path d="M66 30L62 6 44 20z" fill="#F0A04B"/><circle cx="40" cy="44" r="30" fill="#F6B76A"/><circle cx="29" cy="40" r="4.5" fill="#1E2A3A"/><circle cx="51" cy="40" r="4.5" fill="#1E2A3A"/><path d="M33 52q7 7 14 0" stroke="#1E2A3A" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="22" cy="51" r="4" fill="#F28B82" opacity=".6"/><circle cx="58" cy="51" r="4" fill="#F28B82" opacity=".6"/></svg>
+      <div style="flex: 1; min-height: 64px; box-sizing: border-box; background: #FFFFFF; border-radius: 24px; border: 2px solid #E1E8F2; padding: 14px 24px; font-size: 26px; font-weight: 700; line-height: 1.35; display: flex; align-items: center">{{say}}</div>
+    </div>
+  </sc-if>
+
+  <div style="flex: 1; min-height: 0; padding: 0 28px 28px; box-sizing: border-box; display: flex">
+
+    <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 1; display: flex; gap: 32px">
+        <button onClick="{{goMath}}" style="flex: 1; border: none; border-radius: 40px; background: #2459D6; color: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
+          <span style="font-size: 120px; font-weight: 900; line-height: 1">1 + 2</span>
+          <span style="font-size: 52px; font-weight: 900">Toán</span>
+          <span style="font-size: 24px; font-weight: 700">Cộng trừ, chẵn lẻ, xếp số</span>
+        </button>
+        <button onClick="{{goSpell}}" style="flex: 1; border: none; border-radius: 40px; background: #1F7A45; color: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
+          <span style="font-size: 120px; font-weight: 900; line-height: 1">a ă â</span>
+          <span style="font-size: 52px; font-weight: 900">Tiếng Việt</span>
+          <span style="font-size: 24px; font-weight: 700">Âm, vần, đánh vần</span>
+        </button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isMap}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; background: #FFFFFF; border-radius: 32px; border: 2px solid #E1E8F2; display: flex; flex-direction: column; justify-content: center; padding: 32px; gap: 28px">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; position: relative">
+          <div style="position: absolute; left: 80px; right: 80px; top: 64px; height: 8px; border-radius: 4px; background: #E1E8F2"></div>
+          <sc-for list="{{nodes}}" as="n" hint-placeholder-count="5">
+            <div style="width: 190px; display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative">
+              <button onClick="{{n.pick}}" disabled="{{n.locked}}" aria-label="{{n.aria}}" style="{{n.circle}}">{{n.code}}</button>
+              <span style="font-size: 22px; font-weight: 800; text-align: center; line-height: 1.25">{{n.name}}</span>
+              <span style="{{n.chip}}">{{n.status}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin: 0; text-align: center; font-size: 18px; color: #4F5B6B">T1 Cộng và trừ: 3 bài trong phạm vi 10. Mỗi phiên 5 câu (2 dễ + 3 khó), đủ 100 điểm mới mở bài sau. T2 và T3 mở sẵn để xem thử.</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isMList}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; display: flex; gap: 24px; min-height: 0">
+        <div style="flex: 1; min-width: 0; background: #FFFFFF; border-radius: 32px; border: 2px solid #E1E8F2; padding: 18px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+            <span style="font-size: 24px; font-weight: 900">Cộng và trừ trong phạm vi 10</span>
+            <span style="font-size: 15px; font-weight: 700; color: #4F5B6B">132 phép tính</span>
+          </div>
+          <sc-for list="{{mList1}}" as="b" hint-placeholder-count="5">
+            <button onClick="{{b.pick}}" aria-label="{{b.aria}}" style="{{b.style}}">
+              <span style="{{b.badge}}">{{b.num}}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 21px; font-weight: 900">{{b.name}}</span>
+                <span style="font-size: 15px; font-weight: 700; color: #4F5B6B">Ví dụ: {{b.ex}} · {{b.size}}</span>
+              </span>
+              <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
+                <span style="{{b.chip}}">{{b.status}}</span>
+                <span style="display: block; width: 120px; height: 10px; border-radius: 5px; background: #E1E8F2; overflow: hidden"><span style="{{b.bar}}"></span></span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="flex: 1; background: #EEF3FC; border-radius: 28px; padding: 16px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.4">
+            <span style="font-size: 19px; font-weight: 900">Cách qua bài</span>
+            <span>Mỗi phiên bốc ngẫu nhiên 5 câu: 2 câu dễ (số nhỏ, có táo để đếm, 3 đáp án) và 3 câu khó (số lớn hơn, chỉ có số, 4 đáp án).</span>
+            <span>Đúng ngay: +20 điểm. Đúng sau gợi ý: +10 điểm. Không trừ điểm. Phiên đủ 100 điểm mới mở bài sau; chưa đủ thì làm phiên mới với câu khác.</span>
+            <button onClick="{{toggleUnlock}}" style="margin-top: auto; min-height: 48px; border-radius: 14px; border: 2px dashed #9AA7B8; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; font-size: 16px; font-weight: 800; color: #1E2A3A; cursor: pointer">Người duyệt: mở khóa mọi bài <span style="{{unlockPill}}">{{unlockLabel}}</span></button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isAdd}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; display: flex; gap: 24px; min-width: 0; min-height: 0">
+        <div style="flex: 1; min-width: 0; background: #FFFFFF; border-radius: 32px; border: 2px solid #E1E8F2; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px 22px 18px; box-sizing: border-box; gap: 8px">
+          <div style="align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <span style="font-size: 20px; font-weight: 900; color: #2459D6; background: #E6EEFC; border-radius: 14px; padding: 6px 14px; white-space: nowrap">{{mHead}}</span>
+            <div style="display: flex; align-items: center; gap: 14px">
+              <div style="display: flex; gap: 6px"><sc-for list="{{mDots}}" as="d" hint-placeholder-count="5"><span style="{{d.style}}">{{d.label}}</span></sc-for></div>
+              <span style="display: block; width: 120px; height: 12px; border-radius: 6px; background: #E1E8F2; overflow: hidden"><span style="{{mBar}}"></span></span>
+              <span style="font-size: 20px; font-weight: 900; white-space: nowrap">{{mTotal}}</span>
+            </div>
+          </div>
+
+          <sc-if value="{{showFull}}" hint-placeholder-val="{{ false }}">
+            <div style="{{fullStyle}}">{{fullText}}</div>
+          </sc-if>
+          <sc-if value="{{showStepDone}}" hint-placeholder-val="{{ false }}">
+            <div style="font-size: 26px; font-weight: 900; color: #1F7A45; background: #E3F3E9; border-radius: 14px; padding: 4px 16px">{{stepDoneText}}</div>
+          </sc-if>
+          <sc-if value="{{showStep}}" hint-placeholder-val="{{ false }}">
+            <div style="font-size: 52px; font-weight: 900; letter-spacing: 2px; line-height: 1.1">{{stepText}}</div>
+          </sc-if>
+
+          <sc-if value="{{showApples}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+              <div style="display: flex; align-items: center; gap: 8px">
+                <sc-for list="{{apples}}" as="a" hint-placeholder-count="5">
+                  <sc-if value="{{a.sep}}" hint-placeholder-val="{{ false }}"><span style="font-size: 48px; font-weight: 900; color: #4F5B6B; padding: 0 4px">{{a.sepText}}</span></sc-if>
+                  <button onClick="{{a.pick}}" disabled="{{a.gone}}" aria-label="Quả táo" style="{{a.style}}">
+                    <svg width="{{a.icon}}" height="{{a.icon}}" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14c-4-3-14-3-15 8s6 20 11 20c2 0 3-1 4-1s2 1 4 1c5 0 12-9 11-20s-11-11-15-8z" fill="#D94B3D"/><path d="M24 14c0-4 2-7 6-8" stroke="#6B4A2B" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M27 9c3-3 8-2 9 0-3 2-7 3-9 0z" fill="#3E9B5B"/></svg>
+                    <sc-if value="{{a.counted}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -12px; right: -12px; width: 34px; height: 34px; border-radius: 17px; background: #2459D6; color: #FFFFFF; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{a.num}}</span></sc-if>
+                  </button>
+                </sc-for>
+                <sc-if value="{{noApple}}" hint-placeholder-val="{{ false }}"><span style="font-size: 24px; font-weight: 800; color: #4F5B6B">Không có quả táo nào.</span></sc-if>
+              </div>
+              <span style="font-size: 19px; font-weight: 700; color: #4F5B6B">{{appleHint}} · đã đếm: {{counted}}</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{showEq2}}" hint-placeholder-val="{{ true }}">
+            <div style="{{eq2Style}}">{{eq2Text}}</div>
+          </sc-if>
+
+          <sc-if value="{{showFrame}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+              <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 8px; border: 3px solid #1E2A3A; border-radius: 14px; background: #FFFFFF">
+                <sc-for list="{{frame}}" as="c" hint-placeholder-count="10">
+                  <div style="width: 54px; height: 54px; border-radius: 10px; background: #F4F7FB; display: flex; align-items: center; justify-content: center"><div style="{{c.dot}}"></div></div>
+                </sc-for>
+              </div>
+              <span style="font-size: 18px; font-weight: 700; color: #4F5B6B">{{frameCaption}}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{showHelper}}" hint-placeholder-val="{{ false }}">
+            <div style="font-size: 24px; font-weight: 800; color: #2459D6; background: #E6EEFC; border-radius: 14px; padding: 8px 16px; text-align: center">{{helperText}}</div>
+          </sc-if>
+
+          <div style="display: flex; gap: 20px">
+            <sc-for list="{{mChoices}}" as="ch" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+                <button onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.v}}</button>
+                <span style="font-size: 15px; font-weight: 800; color: #1F7A45; min-height: 20px">{{ch.note}}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{mOverlayOn}}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; inset: 0; border-radius: 30px; background: rgba(255,255,255,0.96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; box-sizing: border-box; text-align: center">
+              <svg width="104" height="104" viewBox="0 0 24 24" fill="#E8A317" stroke="#B07A0C" stroke-width="0.8" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
+              <div style="font-size: 44px; font-weight: 900">{{ovTitle}}</div>
+              <div style="font-size: 22px; font-weight: 700; color: #4F5B6B">{{ovSub}}</div>
+              <div style="display: flex; gap: 20px">
+                <button onClick="{{mContinue}}" style="height: 84px; padding: 0 28px; border-radius: 28px; border: none; background: #2459D6; color: #FFFFFF; font-size: 26px; font-weight: 900; cursor: pointer">{{ovBtn}}</button>
+                <sc-if value="{{ovPass}}" hint-placeholder-val="{{ false }}"><button onClick="{{newSession}}" style="height: 84px; padding: 0 24px; border-radius: 28px; border: 2px solid #BFD0F5; background: #FFFFFF; color: #2459D6; font-size: 24px; font-weight: 900; cursor: pointer">Phiên mới</button></sc-if>
+                <sc-if value="{{ovShowList}}" hint-placeholder-val="{{ true }}"><button onClick="{{goMList}}" style="height: 84px; padding: 0 24px; border-radius: 28px; border: 2px solid #D5DEEA; background: #FFFFFF; color: #1E2A3A; font-size: 24px; font-weight: 900; cursor: pointer">Danh sách bài</button></sc-if>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px">
+          <div style="background: #FFFFFF; border-radius: 24px; border: 2px solid #E1E8F2; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px">
+            <div style="font-size: 17px; font-weight: 900">Thang gợi ý khi chưa đúng</div>
+            <sc-for list="{{ladder}}" as="l" hint-placeholder-count="3">
+              <div style="{{l.style}}"><span style="font-weight: 900">{{l.n}}</span><span>{{l.label}}</span></div>
+            </sc-for>
+            <div style="font-size: 14px; color: #4F5B6B; line-height: 1.35">Đúng ngay +20 điểm, đúng sau gợi ý +10 điểm. Không âm báo lỗi, không trừ điểm.</div>
+          </div>
+          <button onClick="{{openMic}}" style="height: 80px; flex-shrink: 0; border-radius: 28px; border: none; background: #C25E0A; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 26px; font-weight: 900">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>
+            Bấm để nói
+          </button>
+          <sc-if value="{{micOpen}}" hint-placeholder-val="{{ false }}">
+            <div style="border: 2px dashed #9AA7B8; border-radius: 20px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF">
+              <div style="font-size: 15px; font-weight: 800; color: #4F5B6B">Giả lập kết quả nhận diện giọng nói</div>
+              <sc-for list="{{voiceOpts}}" as="o" hint-placeholder-count="3">
+                <button onClick="{{o.pick}}" style="min-height: 44px; border-radius: 14px; border: 2px solid #D5DEEA; background: #F4F7FB; font-size: 18px; font-weight: 800; color: #1E2A3A; cursor: pointer; text-align: left; padding: 0 14px">{{o.label}}</button>
+              </sc-for>
+              <sc-if value="{{hasVoiceResult}}" hint-placeholder-val="{{ false }}">
+                <div style="font-size: 15px; line-height: 1.4; color: #1E2A3A; background: #EEF3FC; border-radius: 12px; padding: 8px 12px">{{voiceResult}}</div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isEO}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; background: #FFFFFF; border-radius: 32px; border: 2px solid #E1E8F2; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 28px 28px">
+        <div style="align-self: stretch"><span style="font-size: 20px; font-weight: 900; color: #2459D6; background: #E6EEFC; border-radius: 14px; padding: 6px 14px">{{eoProgress}}</span></div>
+        <div style="display: flex; align-items: center; gap: 44px">
+          <div style="font-size: 130px; font-weight: 900; line-height: 1; min-width: 100px; text-align: center">{{eoN}}</div>
+          <div style="display: flex; gap: 16px; align-items: flex-start">
+            <sc-for list="{{pairs}}" as="p" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px; border-radius: 38px; border: 2px solid #D5DEEA">
+                <div style="{{p.top}}"></div>
+                <sc-if value="{{p.bottom}}" hint-placeholder-val="{{ true }}"><div style="width: 56px; height: 56px; border-radius: 28px; background: #2459D6"></div></sc-if>
+                <sc-if value="{{p.lonely}}" hint-placeholder-val="{{ false }}"><div style="width: 60px; min-height: 56px; font-size: 13px; font-weight: 800; color: #A34E08; text-align: center; line-height: 1.2; display: flex; align-items: center">đứng một mình</div></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; gap: 28px">
+          <button onClick="{{pickEven}}" style="width: 330px; height: 160px; border-radius: 36px; border: none; background: #2459D6; color: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+            <svg width="68" height="40" viewBox="0 0 68 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#FFFFFF"/><circle cx="48" cy="20" r="14" fill="#FFFFFF"/></svg>
+            <span style="font-size: 40px; font-weight: 900">Số chẵn</span>
+          </button>
+          <button onClick="{{pickOdd}}" style="width: 330px; height: 160px; border-radius: 36px; border: none; background: #C25E0A; color: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+            <svg width="96" height="40" viewBox="0 0 96 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#FFFFFF"/><circle cx="48" cy="20" r="14" fill="#FFFFFF"/><circle cx="80" cy="20" r="12" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="4 3"/></svg>
+            <span style="font-size: 40px; font-weight: 900">Số lẻ</span>
+          </button>
+          <sc-if value="{{eoOk}}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{nextEO}}" style="width: 220px; height: 160px; border-radius: 36px; border: 3px solid #1F7A45; background: #E3F3E9; color: #1F7A45; cursor: pointer; font-size: 30px; font-weight: 900">{{eoNextLabel}}</button>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isSort}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; background: #FFFFFF; border-radius: 32px; border: 2px solid #E1E8F2; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 32px 24px; position: relative">
+        <div style="display: flex; gap: 12px; justify-content: center; align-items: center; position: relative">
+          <span style="position: absolute; left: 0; font-size: 20px; font-weight: 900; color: #2459D6; background: #E6EEFC; border-radius: 14px; padding: 6px 14px">{{sortProgress}}</span>
+          <sc-for list="{{dirs}}" as="d" hint-placeholder-count="2">
+            <button onClick="{{d.pick}}" style="{{d.style}}">{{d.label}}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 24px; justify-content: center; align-items: flex-end; min-height: 120px">
+          <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+            <button onClick="{{c.pick}}" disabled="{{c.placed}}" aria-label="Thẻ số {{c.v}}" style="{{c.style}}">
+              <sc-if value="{{c.towers}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-direction: column-reverse; gap: 3px">
+                  <sc-for list="{{c.blocks}}" as="b" hint-placeholder-count="3"><div style="width: 26px; height: 9px; border-radius: 3px; background: #F0A04B"></div></sc-for>
+                </div>
+              </sc-if>
+              <span style="font-size: 58px; font-weight: 900; line-height: 1">{{c.v}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 16px; justify-content: center; align-items: flex-end">
+          <sc-for list="{{slots}}" as="s" hint-placeholder-count="4">
+            <div style="{{s.style}}">{{s.label}}</div>
+          </sc-for>
+        </div>
+        <div style="text-align: center; font-size: 18px; color: #4F5B6B">Bậc thang đi lên = bé đến lớn · đi xuống = lớn đến bé. Chọn sai thì thẻ hiện tháp khối để so.</div>
+        <sc-if value="{{sortDone}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 0; border-radius: 30px; background: rgba(255,255,255,0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
+            <svg width="110" height="110" viewBox="0 0 24 24" fill="#E8A317" stroke="#B07A0C" stroke-width="0.8" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
+            <div style="font-size: 48px; font-weight: 900">Giỏi quá! +1 sao</div>
+            <div style="display: flex; gap: 20px">
+              <button onClick="{{nextSort}}" style="height: 88px; padding: 0 36px; border-radius: 28px; border: none; background: #2459D6; color: #FFFFFF; font-size: 28px; font-weight: 900; cursor: pointer">{{sortNextLabel}}</button>
+              <button onClick="{{goMath}}" style="height: 88px; padding: 0 36px; border-radius: 28px; border: 2px solid #D5DEEA; background: #FFFFFF; color: #1E2A3A; font-size: 28px; font-weight: 900; cursor: pointer">Về bản đồ</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isSpell}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; display: flex; gap: 24px; min-width: 0">
+        <div style="flex: 1; min-width: 0; background: #FFFFFF; border-radius: 32px; border: 2px solid #E1E8F2; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 24px 22px; position: relative">
+          <span style="position: absolute; left: 24px; top: 18px; font-size: 20px; font-weight: 900; color: #2459D6; background: #E6EEFC; border-radius: 14px; padding: 6px 14px">{{spellProgress}}</span>
+          <div style="display: flex; align-items: center; gap: 24px">
+            <sc-if value="{{isW0}}" hint-placeholder-val="{{ true }}"><svg width="120" height="90" viewBox="0 0 130 100" role="img" aria-label="Cái bàn"><rect x="8" y="22" width="114" height="16" rx="4" fill="#B5793F"/><rect x="18" y="38" width="12" height="54" rx="3" fill="#8C5A2B"/><rect x="100" y="38" width="12" height="54" rx="3" fill="#8C5A2B"/><rect x="40" y="10" width="26" height="12" rx="3" fill="#2459D6"/></svg></sc-if>
+            <sc-if value="{{isW1}}" hint-placeholder-val="{{ false }}"><svg width="120" height="90" viewBox="0 0 130 100" role="img" aria-label="Hoa lan"><path d="M65 95V55" stroke="#3E9B5B" stroke-width="5" stroke-linecap="round"/><path d="M65 75q-22-4-30-20q20 0 30 20z" fill="#3E9B5B"/><ellipse cx="65" cy="24" rx="12" ry="20" fill="#B46BD6"/><ellipse cx="46" cy="42" rx="20" ry="11" fill="#B46BD6"/><ellipse cx="84" cy="42" rx="20" ry="11" fill="#B46BD6"/><ellipse cx="65" cy="52" rx="10" ry="14" fill="#8E44B5"/><circle cx="65" cy="40" r="6" fill="#F5D04B"/></svg></sc-if>
+            <sc-if value="{{isW2}}" hint-placeholder-val="{{ false }}"><svg width="120" height="90" viewBox="0 0 130 100" role="img" aria-label="Cán chổi"><rect x="58" y="4" width="14" height="62" rx="5" fill="#C25E0A"/><path d="M40 66h50l10 30H30z" fill="#E8C468"/><path d="M45 72v22M55 72v22M65 72v22M75 72v22M85 72v22" stroke="#B89434" stroke-width="2"/></svg></sc-if>
+            <sc-if value="{{isW3}}" hint-placeholder-val="{{ false }}"><svg width="120" height="90" viewBox="0 0 130 100" role="img" aria-label="Hai bạn nhỏ"><circle cx="42" cy="28" r="16" fill="#F6C89A"/><rect x="24" y="48" width="36" height="44" rx="14" fill="#2459D6"/><circle cx="88" cy="28" r="16" fill="#F6C89A"/><rect x="70" y="48" width="36" height="44" rx="14" fill="#C25E0A"/><path d="M58 64h14" stroke="#F6C89A" stroke-width="8" stroke-linecap="round"/><circle cx="37" cy="27" r="2" fill="#1E2A3A"/><circle cx="47" cy="27" r="2" fill="#1E2A3A"/><circle cx="83" cy="27" r="2" fill="#1E2A3A"/><circle cx="93" cy="27" r="2" fill="#1E2A3A"/></svg></sc-if>
+            <sc-if value="{{isW4}}" hint-placeholder-val="{{ false }}"><svg width="120" height="90" viewBox="0 0 130 100" role="img" aria-label="Chùm nhãn"><path d="M65 4v16" stroke="#6B4A2B" stroke-width="4"/><path d="M65 12q16-10 28 0q-14 8-28 0z" fill="#3E9B5B"/><circle cx="50" cy="34" r="13" fill="#C9A26B"/><circle cx="78" cy="34" r="13" fill="#C9A26B"/><circle cx="64" cy="52" r="13" fill="#B88F57"/><circle cx="40" cy="58" r="13" fill="#C9A26B"/><circle cx="88" cy="58" r="13" fill="#C9A26B"/><circle cx="64" cy="78" r="13" fill="#B88F57"/></svg></sc-if>
+            <span style="font-size: 100px; font-weight: 900; line-height: 1">{{word}}</span>
+          </div>
+          <div style="display: flex; gap: 18px">
+            <sc-for list="{{parts}}" as="p" hint-placeholder-count="3">
+              <button onClick="{{p.pick}}" style="{{p.style}}">
+                <span style="font-size: 58px; font-weight: 900; line-height: 1.1">{{p.ch}}</span>
+                <span style="font-size: 17px; font-weight: 800; color: #4F5B6B">{{p.role}}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center">
+            <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+              <span style="{{s.style}}">{{s.t}}</span>
+              <sc-if value="{{s.dash}}" hint-placeholder-val="{{ true }}"><span style="font-size: 28px; color: #7A8696">–</span></sc-if>
+            </sc-for>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center">
+            <button onClick="{{playSpell}}" style="height: 72px; padding: 0 28px; border-radius: 24px; border: none; background: #2459D6; color: #FFFFFF; font-size: 24px; font-weight: 900; cursor: pointer; display: flex; align-items: center; gap: 10px">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+              Nghe đánh vần
+            </button>
+            <div style="display: flex; gap: 6px; border-radius: 20px; background: #F4F7FB; padding: 6px">
+              <sc-for list="{{speeds}}" as="sp" hint-placeholder-count="3">
+                <button onClick="{{sp.pick}}" style="{{sp.style}}">{{sp.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{spellNotOk}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; gap: 14px; align-items: center">
+              <span style="font-size: 18px; font-weight: 800; color: #4F5B6B">Chưa nói được? Chạm vào từ cô đọc:</span>
+              <sc-for list="{{touchOpts}}" as="o" hint-placeholder-count="2">
+                <button onClick="{{o.pick}}" style="min-width: 120px; height: 64px; padding: 0 18px; border-radius: 20px; border: 3px solid #D5DEEA; background: #F4F7FB; font-size: 32px; font-weight: 900; color: #1E2A3A; cursor: pointer">{{o.label}}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{spellOk}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 16px; align-items: center">
+              <span style="font-size: 26px; font-weight: 900; color: #1F7A45">Giỏi quá! +1 sao</span>
+              <button onClick="{{nextSpell}}" style="height: 64px; padding: 0 28px; border-radius: 20px; border: 3px solid #1F7A45; background: #E3F3E9; color: #1F7A45; font-size: 26px; font-weight: 900; cursor: pointer">{{spellNextLabel}}</button>
+            </div>
+          </sc-if>
+        </div>
+        <div style="width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="background: #FFFFFF; border-radius: 24px; border: 2px solid #E1E8F2; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.4">
+            <div style="font-size: 18px; font-weight: 900">Mô hình tiếng: 3 ô màu</div>
+            <div><span style="color: #2459D6; font-weight: 900">Xanh dương</span> = âm đầu</div>
+            <div><span style="color: #1F7A45; font-weight: 900">Xanh lá</span> = vần</div>
+            <div><span style="color: #C25E0A; font-weight: 900">Cam</span> = thanh</div>
+            <div style="color: #4F5B6B">Chạm vào ô để nghe riêng phần đó.</div>
+          </div>
+          <button onClick="{{openMic}}" style="height: 84px; border-radius: 28px; border: none; background: #C25E0A; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 26px; font-weight: 900">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>
+            Con đọc nào
+          </button>
+          <sc-if value="{{micOpen}}" hint-placeholder-val="{{ false }}">
+            <div style="border: 2px dashed #9AA7B8; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF">
+              <div style="font-size: 15px; font-weight: 800; color: #4F5B6B">Giả lập kết quả nhận diện giọng nói</div>
+              <sc-for list="{{voiceOpts}}" as="o" hint-placeholder-count="3">
+                <button onClick="{{o.pick}}" style="min-height: 44px; border-radius: 14px; border: 2px solid #D5DEEA; background: #F4F7FB; font-size: 18px; font-weight: 800; color: #1E2A3A; cursor: pointer; text-align: left; padding: 0 14px">{{o.label}}</button>
+              </sc-for>
+              <sc-if value="{{hasVoiceResult}}" hint-placeholder-val="{{ false }}">
+                <div style="font-size: 16px; line-height: 1.4; color: #1E2A3A; background: #EEF3FC; border-radius: 12px; padding: 8px 12px">{{voiceResult}}</div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isGate}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; display: flex; align-items: center; justify-content: center">
+        <div style="width: 560px; background: #FFFFFF; border-radius: 32px; border: 2px solid #E1E8F2; padding: 36px; display: flex; flex-direction: column; align-items: center; gap: 20px">
+          <div style="font-size: 26px; font-weight: 900">Dành cho người lớn</div>
+          <div style="font-size: 20px; color: #4F5B6B; text-align: center">Chọn kết quả đúng để vào: 3 × 4 = ?</div>
+          <div style="display: flex; gap: 16px">
+            <sc-for list="{{gateChoices}}" as="g" hint-placeholder-count="3">
+              <button onClick="{{g.pick}}" style="width: 120px; height: 88px; border-radius: 24px; border: 2px solid #D5DEEA; background: #F4F7FB; font-size: 36px; font-weight: 900; color: #1E2A3A; cursor: pointer">{{g.v}}</button>
+            </sc-for>
+          </div>
+          <div style="font-size: 18px; color: #4F5B6B; min-height: 24px">{{gateMsg}}</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isParent}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; min-width: 0">
+        <div style="background: #FFFFFF; border-radius: 24px; border: 2px solid #E1E8F2; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-size: 20px; font-weight: 900">Bản đồ kỹ năng của Minh</div>
+          <sc-for list="{{skills}}" as="k" hint-placeholder-count="7">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; border-bottom: 1px solid #EEF2F7">
+              <span style="font-size: 16px; font-weight: 700">{{k.name}}</span>
+              <span style="{{k.chip}}">{{k.status}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background: #FFFFFF; border-radius: 24px; border: 2px solid #E1E8F2; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+          <div style="font-size: 20px; font-weight: 900">Kết quả Cộng và trừ</div>
+          <div style="background: #F4F7FB; border-radius: 16px; padding: 12px 14px; font-size: 18px; font-weight: 900">{{pSummary}}</div>
+          <div style="font-size: 16px; line-height: 1.45">{{pVerdict}}</div>
+          <button onClick="{{goDash}}" style="margin-top: auto; min-height: 64px; border-radius: 20px; border: none; background: #2459D6; color: #FFFFFF; font-size: 20px; font-weight: 900; cursor: pointer">Xem bảng kết quả học tập →</button>
+          <div style="background: #FDF3E7; border-radius: 16px; padding: 12px 14px; font-size: 16px; line-height: 1.45"><b>Gợi ý kèm con:</b> tối nay con đếm bát đũa và xếp thành từng đôi.</div>
+        </div>
+        <div style="background: #FFFFFF; border-radius: 24px; border: 2px solid #E1E8F2; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+          <div style="font-size: 20px; font-weight: 900">Cài đặt hỗ trợ</div>
+          <div style="font-size: 16px; font-weight: 800">Mức dễ dãi khi chấm giọng nói</div>
+          <div style="display: flex; gap: 8px">
+            <sc-for list="{{tols}}" as="t" hint-placeholder-count="3">
+              <button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+            </sc-for>
+          </div>
+          <div style="font-size: 14px; color: #4F5B6B; line-height: 1.4">{{tolNote}}</div>
+          <div style="font-size: 16px; font-weight: 800">Tốc độ đọc mẫu</div>
+          <div style="display: flex; gap: 8px">
+            <sc-for list="{{speeds}}" as="sp" hint-placeholder-count="3">
+              <button onClick="{{sp.pick}}" style="{{sp.style}}">{{sp.label}}</button>
+            </sc-for>
+          </div>
+          <button onClick="{{toggleCalm}}" aria-pressed="{{calm}}" style="min-height: 56px; border-radius: 16px; border: 2px solid #D5DEEA; background: #F4F7FB; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; cursor: pointer; font-size: 16px; font-weight: 800; color: #1E2A3A; text-align: left">
+            <span>Giảm kích thích (tắt nhạc nền)</span>
+            <span style="{{calmPill}}">{{calmLabel}}</span>
+          </button>
+          <div style="font-size: 14px; color: #4F5B6B">Giới hạn: 15 phút mỗi ngày, nghỉ vận động sau 10 phút.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isDash}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+          <div style="display: flex; gap: 8px">
+            <sc-for list="{{dTabs}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px">
+            <span style="font-size: 14px; font-weight: 800; color: #4F5B6B">Nguồn:</span>
+            <sc-for list="{{dSrcs}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+          </div>
+          <div style="display: flex; gap: 8px; border: 2px dashed #9AA7B8; border-radius: 14px; padding: 4px 6px">
+            <button onClick="{{simFive}}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; border: none; background: #2459D6; color: #FFFFFF; font-size: 15px; font-weight: 900; cursor: pointer">Tạo 5 phiên thử</button>
+            <button onClick="{{clearData}}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; border: 2px solid #D5DEEA; background: #FFFFFF; color: #1E2A3A; font-size: 15px; font-weight: 800; cursor: pointer">Xóa dữ liệu</button>
+          </div>
+        </div>
+
+        <sc-if value="{{dOverview}}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+            <sc-for list="{{dTiles}}" as="k" hint-placeholder-count="4">
+              <div style="background: #FFFFFF; border: 2px solid #E1E8F2; border-radius: 20px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 34px; font-weight: 900; line-height: 1.1">{{k.v}}</span>
+                <span style="font-size: 16px; font-weight: 800">{{k.l}}</span>
+                <span style="font-size: 14px; color: #4F5B6B">{{k.sub}}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="flex: 1; min-height: 0; display: flex; gap: 14px">
+            <div style="flex: 1.6; min-width: 0; background: #FFFFFF; border: 2px solid #E1E8F2; border-radius: 22px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px">
+              <div style="font-size: 19px; font-weight: 900; margin-bottom: 4px">Độ hiểu bài theo từng bài</div>
+              <div style="display: grid; grid-template-columns: minmax(0, 1fr) 70px 58px 92px 34px 54px 96px; gap: 8px; font-size: 13px; font-weight: 800; color: #4F5B6B; padding-bottom: 4px; border-bottom: 2px solid #EEF2F7">
+                <span>Bài</span><span>Phiên</span><span>Câu</span><span>Đúng ngay</span><span>Sai</span><span>Cao nhất</span><span>Mức hiểu</span>
+              </div>
+              <sc-for list="{{dBai}}" as="b" hint-placeholder-count="6">
+                <div style="display: grid; grid-template-columns: minmax(0, 1fr) 70px 58px 92px 34px 54px 96px; gap: 8px; align-items: center; min-height: 50px; border-bottom: 1px solid #EEF2F7; font-size: 15px; font-weight: 700">
+                  <span style="font-weight: 800">{{b.name}}</span><span>{{b.sessions}}</span><span>{{b.n}}</span>
+                  <span style="display: flex; flex-direction: column; gap: 3px"><span>{{b.rate}}</span><span style="display: block; height: 8px; border-radius: 4px; background: #E1E8F2; overflow: hidden"><span style="{{b.bar}}"></span></span></span>
+                  <span>{{b.wrongs}}</span><span>{{b.best}}</span><span><span style="{{b.chip}}">{{b.level}}</span></span>
+                </div>
+              </sc-for>
+              <div style="font-size: 13px; color: #4F5B6B; margin-top: 6px; line-height: 1.4">Mức hiểu: Đã hiểu ≥ 80% câu đúng ngay · Đang hiểu 50–79% · Chưa hiểu dưới 50% · cần ít nhất 5 câu.</div>
+            </div>
+            <div style="flex: 1; min-width: 0; background: #EEF3FC; border-radius: 22px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px">
+              <div style="font-size: 19px; font-weight: 900">Nhận xét và đánh giá</div>
+              <sc-for list="{{dAssess}}" as="a" hint-placeholder-count="4">
+                <div style="font-size: 16px; line-height: 1.45; background: #FFFFFF; border-radius: 14px; padding: 8px 12px">{{a.t}}</div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{dFacts}}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; display: flex; gap: 14px">
+            <div style="flex: 1; min-width: 0; background: #FFFFFF; border: 2px solid #E1E8F2; border-radius: 22px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+              <div style="font-size: 19px; font-weight: 900">Câu bị sai nhiều nhất</div>
+              <sc-if value="{{dNoWrong}}" hint-placeholder-val="{{ false }}"><div style="font-size: 16px; color: #4F5B6B">Chưa có câu nào bị sai.</div></sc-if>
+              <sc-for list="{{dWrong}}" as="w" hint-placeholder-count="7">
+                <div style="display: flex; align-items: center; gap: 12px; min-height: 58px; border-bottom: 1px solid #EEF2F7">
+                  <span style="font-size: 26px; font-weight: 900; width: 170px; flex-shrink: 0">{{w.expr}}</span>
+                  <span style="flex: 1; font-size: 15px; font-weight: 700; color: #4F5B6B">{{w.info}}</span>
+                  <span style="{{w.chip}}">{{w.status}}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+              <div style="background: #FFFFFF; border: 2px solid #E1E8F2; border-radius: 22px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+                <div style="font-size: 19px; font-weight: 900">Theo loại phép tính <span style="font-size: 14px; font-weight: 700; color: #4F5B6B">(% đúng ngay)</span></div>
+                <sc-for list="{{dCats}}" as="c" hint-placeholder-count="6">
+                  <div style="display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 34px">
+                    <span style="font-size: 15px; font-weight: 800">{{c.name}}</span>
+                    <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 13px; font-weight: 700; color: #4F5B6B">{{c.info}}</span><span style="display: block; height: 9px; border-radius: 5px; background: #E1E8F2; overflow: hidden"><span style="{{c.bar}}"></span></span></span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="flex: 1; min-height: 0; overflow: hidden; background: #FFFFFF; border: 2px solid #E1E8F2; border-radius: 22px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+                <div style="font-size: 19px; font-weight: 900">Câu đã đúng</div>
+                <div style="font-size: 14px; font-weight: 700; color: #4F5B6B">{{dRightCount}}</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                  <sc-for list="{{dRight}}" as="r" hint-placeholder-count="12"><span style="font-size: 15px; font-weight: 800; background: #E3F3E9; color: #1F7A45; border-radius: 10px; padding: 4px 10px">{{r.t}}</span></sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{dSessions}}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; background: #FFFFFF; border: 2px solid #E1E8F2; border-radius: 22px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px">
+            <div style="font-size: 19px; font-weight: 900; margin-bottom: 4px">8 phiên gần nhất</div>
+            <div style="display: grid; grid-template-columns: 50px 64px 104px 50px 120px 76px 96px minmax(0, 1fr); gap: 10px; font-size: 13px; font-weight: 800; color: #4F5B6B; padding-bottom: 4px; border-bottom: 2px solid #EEF2F7">
+              <span>Phiên</span><span>Bài</span><span>Thời gian</span><span>Nguồn</span><span>5 câu (D D K K K)</span><span>Điểm</span><span>Kết quả</span><span>Các phép tính</span>
+            </div>
+            <sc-if value="{{dNoSess}}" hint-placeholder-val="{{ false }}"><div style="font-size: 16px; color: #4F5B6B; padding: 10px 0">Chưa có phiên nào.</div></sc-if>
+            <sc-for list="{{dSess}}" as="x" hint-placeholder-count="8">
+              <div style="display: grid; grid-template-columns: 50px 64px 104px 50px 120px 76px 96px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 56px; border-bottom: 1px solid #EEF2F7; font-size: 15px; font-weight: 700">
+                <span style="font-weight: 900">{{x.id}}</span><span>{{x.bai}}</span><span>{{x.time}}</span><span>{{x.src}}</span>
+                <span style="display: flex; gap: 5px"><sc-for list="{{x.dots}}" as="d" hint-placeholder-count="5"><span style="{{d.style}}"></span></sc-for></span>
+                <span style="font-weight: 900">{{x.score}}</span><span><span style="{{x.chip}}">{{x.status}}</span></span>
+                <span style="font-size: 14px; color: #4F5B6B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{x.plan}}</span>
+              </div>
+            </sc-for>
+            <div style="font-size: 13px; color: #4F5B6B; margin-top: 6px">Chấm xanh: đúng ngay (+20) · chấm vàng: đúng sau gợi ý (+10). Một phiên = 2 câu dễ + 3 câu khó bốc ngẫu nhiên.</div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</template>
+<script>
+(function () {
+  var W = 1194, H = 834, stage = document.getElementById('stage');
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    stage.style.transform = 'translate(' + ((window.innerWidth - W * s) / 2) + 'px,' + ((window.innerHeight - H * s) / 2) + 'px) scale(' + s + ')';
+    document.getElementById('rotate').style.display = window.innerHeight > window.innerWidth * 1.1 ? 'block' : 'none';
+  }
+  window.addEventListener('resize', fit); window.addEventListener('orientationchange', function () { setTimeout(fit, 200); }); fit();
+})();
+class DCLogic { constructor() { this.props = {}; this.state = null; } setState(p) { this.state = Object.assign({}, this.state || {}, p); schedule(); } forceUpdate() { schedule(); } }
+class Component extends DCLogic {
+  componentWillUnmount() { this.stopAll(); }
+  componentDidMount() {
+    try {
+      fetch('audio-vi.json').then(r => r.json()).then(m => {
+        this.audioData = m; this.setState({ audioReady: 'ok' });
+        if (this.pending) { const p = this.pending; this.pending = null; this.speak(p[0], p[1]); }
+      }).catch(() => this.setState({ audioReady: 'fail' }));
+    } catch (e) { this.setState({ audioReady: 'fail' }); }
+  }
+  audioMap() { return this.audioData || {}; }
+  W(n) { return ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười'][n]; }
+
+  // ---------- Cộng và trừ: 3 bài trong phạm vi 10; mỗi phiên 2 câu dễ + 3 câu khó ngẫu nhiên ----------
+  baiDefs() {
+    return [
+      { id: 1, group: 2, name: 'Cộng trong phạm vi 10', ex: '6 + 3' },
+      { id: 2, group: 2, name: 'Trừ trong phạm vi 10', ex: '9 − 4' },
+      { id: 3, group: 2, name: 'Cộng, trừ lẫn lộn', ex: '7 − 3, 4 + 5' }
+    ];
+  }
+  nBai() { return 3; }
+  lastOf2() { return 3; }
+  bai(id) { return this.baiDefs()[id - 1]; }
+  baiTitle(id) { return 'Bài ' + id + ': ' + this.bai(id).name + '.'; }
+  calc(x, op, y) { return op === '+' ? x + y : x - y; }
+  mk(nums, ops) {
+    const mid = this.calc(nums[0], ops[0], nums[1]);
+    const ans = nums.length === 3 ? this.calc(mid, ops[1], nums[2]) : mid;
+    return { nums: nums, ops: ops, mid: mid, ans: ans, key: nums[0] + ops[0] + nums[1] + (nums.length === 3 ? ops[1] + nums[2] : '') };
+  }
+  pool(id) {
+    const out = [];
+    if (id === 1) for (let a = 0; a <= 10; a++) for (let b = 0; a + b <= 10; b++) out.push(this.mk([a, b], ['+']));
+    if (id === 2) for (let a = 0; a <= 10; a++) for (let b = 0; b <= a; b++) out.push(this.mk([a, b], ['-']));
+    if (id === 3) return this.pool(1).concat(this.pool(2));
+    return out;
+  }
+  level(f) { return Math.max(f.nums[0], f.mid, f.ans, f.nums[0] + (f.ops[0] === '+' ? f.nums[1] : 0)) * 100 + f.nums.reduce((x, y) => x + y, 0); }
+  // Câu dễ = nửa kho có số nhỏ hơn, câu khó = nửa còn lại
+  partPool(id, part) {
+    const all = this.pool(id).slice().sort((x, y) => this.level(x) - this.level(y) || (x.key < y.key ? -1 : 1));
+    const half = Math.ceil(all.length / 2);
+    return part === 'easy' ? all.slice(0, half) : all.slice(half);
+  }
+  rand() {
+    this.seedV = ((this.seedV === undefined ? Date.now() : this.seedV) + 0x6D2B79F5) | 0;
+    let t = this.seedV;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(this.rand() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  // Bốc ngẫu nhiên, không lặp: ra hết cả kho của phần đó mới trộn lại
+  drawFact(id, part) {
+    this.queues = this.queues || {};
+    const k = id + part;
+    if (!this.queues[k] || this.queues[k].length === 0) this.queues[k] = this.shuffle(this.partPool(id, part));
+    return this.queues[k].shift();
+  }
+  makePlan(id) {
+    const e1 = this.drawFact(id, 'easy'), e2 = this.drawFact(id, 'easy');
+    const easy = this.level(e1) <= this.level(e2) ? [e1, e2] : [e2, e1];
+    const hard = [this.drawFact(id, 'hard'), this.drawFact(id, 'hard'), this.drawFact(id, 'hard')].sort((x, y) => this.level(x) - this.level(y));
+    return easy.concat(hard);
+  }
+  opW(op) { return op === '+' ? 'cộng' : 'trừ'; }
+  opS(op) { return op === '+' ? '+' : '−'; }
+  exprT(f) { const t = [f.nums[0], this.opW(f.ops[0]), f.nums[1]]; if (f.nums.length === 3) t.push(this.opW(f.ops[1]), f.nums[2]); return t; }
+  exprS(f) { return f.nums[0] + ' ' + this.opS(f.ops[0]) + ' ' + f.nums[1] + (f.nums.length === 3 ? ' ' + this.opS(f.ops[1]) + ' ' + f.nums[2] : ''); }
+  stepwise(s) { return !!s.mQ && s.mQ.nums.length === 3 && s.mPart === 'easy'; }
+  sub(s) {
+    const f = s.mQ; if (!f) return null;
+    if (f.nums.length === 2) return { x: f.nums[0], op: f.ops[0], y: f.nums[1], r: f.ans };
+    if (!this.stepwise(s)) return null;
+    return s.mStep === 1 ? { x: f.nums[0], op: f.ops[0], y: f.nums[1], r: f.mid } : { x: f.mid, op: f.ops[1], y: f.nums[2], r: f.ans };
+  }
+  curAns(s) { const u = this.sub(s); return u ? u.r : s.mQ.ans; }
+  mPrompt(s) {
+    const f = s.mQ;
+    if (this.stepwise(s)) { const u = this.sub(s); return (s.mStep === 1 ? ['Mình tính từ trái sang phải.'] : []).concat([u.x, this.opW(u.op), u.y, 'bằng mấy?']); }
+    return this.exprT(f).concat(['bằng mấy?']);
+  }
+  subModel(u) {
+    if (u.op === '+') {
+      if (u.y === 0) return ['Cô làm mẫu nhé:', 'Cộng với không thì vẫn bằng', u.x, 'Giờ con chọn lại.'];
+      if (u.x === 0) return ['Cô làm mẫu nhé:', 'Không cộng số nào cũng bằng chính số đó.', 'Là', u.r, 'Giờ con chọn lại.'];
+      const big = Math.max(u.x, u.y), seq = [];
+      for (let k = big + 1; k <= u.r; k++) seq.push(k);
+      return ['Cô làm mẫu nhé:'].concat(u.x < u.y ? ['Lấy số lớn hơn:'] : []).concat([big, 'đếm tiếp']).concat(seq).concat(['Là', u.r, 'Giờ con chọn lại.']);
+    }
+    if (u.y === 0) return ['Cô làm mẫu nhé:', 'Trừ đi không thì vẫn bằng', u.x, 'Giờ con chọn lại.'];
+    if (u.x === u.y) return ['Cô làm mẫu nhé:', 'Số nào trừ đi chính nó cũng bằng không.', 'Giờ con chọn lại.'];
+    const seq = [];
+    for (let k = u.x - 1; k >= u.r; k--) seq.push(k);
+    return ['Cô làm mẫu nhé:', u.x, 'đếm lùi'].concat(seq).concat(['Còn', u.r, 'Giờ con chọn lại.']);
+  }
+  mHint(s, h) {
+    const f = s.mQ, u = this.sub(s);
+    if (h === 1) return ['Mình nghe lại nhé.'].concat(this.mPrompt(s));
+    if (u) {
+      if (h === 2) return [u.op === '+' ? 'Con nhìn khung 10 ô. Đếm tất cả các chấm nhé.' : 'Con nhìn khung 10 ô. Đếm các chấm còn lại nhé.'];
+      return this.subModel(u);
+    }
+    if (h === 2) return ['Mình tính từ trái sang phải.', f.nums[0], this.opW(f.ops[0]), f.nums[1], 'bằng', f.mid, 'Rồi', f.mid, this.opW(f.ops[1]), f.nums[2], 'bằng mấy?'];
+    return ['Cô làm mẫu nhé:', f.nums[0], this.opW(f.ops[0]), f.nums[1], 'bằng', f.mid, 'Rồi', f.mid, this.opW(f.ops[1]), f.nums[2], 'bằng', f.ans, 'Giờ con chọn lại.'];
+  }
+  mOpts(r, n) {
+    const c = [r];
+    [1, -1, 2, -2, 3, -3, 4, -4].forEach(d => { const v = r + d; if (c.length < n && v >= 0 && v <= 10) c.push(v); });
+    return this.shuffle(c);
+  }
+  mUnlocked(s, id) { return s.unlockAll || id === 1 || !!s.passed[id - 1]; }
+  mTokens() {
+    return ['cộng', 'trừ', 'bằng', 'bằng mấy?', 'Đúng rồi!', 'Mình nghe lại nhé.', 'Mình tính từ trái sang phải.', 'Rồi', 'Giờ tính tiếp:',
+      'Cô làm mẫu nhé:', 'đếm tiếp', 'đếm lùi', 'Là', 'Còn', 'Giờ con chọn lại.', 'Lấy số lớn hơn:',
+      'Cộng với không thì vẫn bằng', 'Không cộng số nào cũng bằng chính số đó.', 'Trừ đi không thì vẫn bằng', 'Số nào trừ đi chính nó cũng bằng không.',
+      'Con nhìn khung 10 ô. Đếm tất cả các chấm nhé.', 'Con nhìn khung 10 ô. Đếm các chấm còn lại nhé.',
+      'Con được 20 điểm!', 'Con được 10 điểm!', 'Phần dễ.', 'Phần khó.', 'Xong 2 câu dễ rồi! Giờ mình làm 3 câu khó nhé.', 'Con được 100 điểm! Con qua bài rồi!',
+      'Con làm xong phiên rồi! Cần đủ 100 điểm mới qua bài. Mình làm phiên mới nhé.',
+      'Con chọn bài nhé. Làm lần lượt từ bài 1 đến bài 3.', 'Phiên mới nhé! Có 5 câu khác.', 'Bài này chưa mở. Con làm xong bài trước nhé.'];
+  }
+  // ---- nhật ký học tập ----
+  logGet() { if (!this.logData) { let d = null; try { d = JSON.parse(window.localStorage.getItem('bvh-log-v1') || 'null'); } catch (e) {} this.logData = d && d.sessions ? d : { sessions: [], questions: [], events: [] }; } return this.logData; }
+  logPassed() { const o = {}; this.logGet().sessions.forEach(x => { if (x.status === 'pass') o[x.bai] = true; }); return o; }
+  logBest() { const o = {}; this.logGet().sessions.forEach(x => { if (x.status !== 'doing') o[x.bai] = Math.max(o[x.bai] || 0, x.score); }); return o; }
+  logSave() { try { window.localStorage.setItem('bvh-log-v1', JSON.stringify(this.logData)); } catch (e) {} }
+  nowT() { return Date.now(); }
+  logSessionStart(id, plan, sim, t) {
+    const L = this.logGet();
+    const sid = L.sessions.length ? L.sessions[L.sessions.length - 1].sid + 1 : 1;
+    L.sessions.push({ sid: sid, bai: id, start: t || this.nowT(), end: 0, score: 0, status: 'doing', sim: !!sim, plan: plan.map(f => f.key), res: [] });
+    return sid;
+  }
+  logEvent(sid, f, part, step, value, ok, sim, t) { this.logGet().events.push({ sid: sid, key: f.key, part: part, step: step, v: value, ok: ok, sim: !!sim, t: t || this.nowT() }); }
+  logQuestion(sid, bai, f, part, wrongs, hint, stepWrongs, gain, sim, t) {
+    const L = this.logGet();
+    L.questions.push({ sid: sid, bai: bai, key: f.key, ans: f.ans, part: part, n: f.nums.length, ops: f.ops.join(''), hasZero: f.nums.indexOf(0) >= 0, big: Math.max.apply(null, f.nums.concat([f.mid, f.ans])) >= 7, wrongs: wrongs, hint: hint, w1: stepWrongs[0], w2: stepWrongs[1], first: wrongs === 0, gain: gain, sim: !!sim, t: t || this.nowT() });
+    const S = L.sessions.find(x => x.sid === sid);
+    if (S) { S.score += gain; S.res.push(wrongs === 0 ? 'first' : 'hint'); }
+  }
+  logSessionEnd(sid, t) { const S = this.logGet().sessions.find(x => x.sid === sid); if (S && S.status === 'doing') { S.end = t || this.nowT(); S.status = S.score >= 100 ? 'pass' : 'done'; } this.logSave(); }
+  logAbandon() {
+    const S = this.logGet().sessions.find(x => x.status === 'doing' && !x.sim);
+    if (S) { S.status = 'left'; S.end = this.nowT(); this.logSave(); }
+  }
+  // Phiên mới: bỏ phiên đang làm (ghi là bỏ dở nếu chưa xong) và bốc ngẫu nhiên 5 câu khác
+  newSession() { const s = this.st(); if (s.screen === 'add') this.openBai(s.mBai, ['Phiên mới nhé! Có 5 câu khác.']); }
+  openBai(id, pre) {
+    const s = this.st();
+    if (!this.mUnlocked(s, id)) { this.tell(['Bài này chưa mở. Con làm xong bài trước nhé.'], {}); return; }
+    this.logAbandon();
+    const plan = this.makePlan(id);
+    const sid = this.logSessionStart(id, plan, false);
+    this.stopAll();
+    this.setState({ screen: 'add', mBai: id, mPlan: plan, mIdx: 0, mScore: 0, mRes: [], mSid: sid, gate: '' });
+    this.mNext(0, (pre || []).concat([this.baiTitle(id), 'Phần dễ.']));
+  }
+  mNext(idx, lead) {
+    const s = this.st();
+    const f = s.mPlan[idx];
+    const part = idx < 2 ? 'easy' : 'hard';
+    const patch = { mIdx: idx, mPart: part, mQ: f, mStep: 1, mWrongs: 0, mStepWrongs: [0, 0], hint: 0, mOverlay: '', mGain: 0, counted: 0, micOpen: false, voice: '', heard: '', say: '' };
+    const ns = Object.assign({}, s, patch);
+    patch.mChoices = this.mOpts(this.curAns(ns), part === 'easy' ? 3 : 4);
+    this.stopAll();
+    this.setState(patch);
+    this.speak((lead || []).concat(this.mPrompt(Object.assign(ns, patch))));
+  }
+  mContinue() {
+    const s = this.st();
+    if (s.mOverlay === 'pass') { const nx = s.mBai + 1; if (nx <= this.nBai()) this.openBai(nx); else this.go('mlist'); return; }
+    if (s.mOverlay === 'retry') { this.openBai(s.mBai); return; }
+    this.mNext(s.mIdx + 1, s.mOverlay === 'partDone' ? ['Phần khó.'] : []);
+  }
+  pickM(v, heard) {
+    const s = this.st(); if (s.mOverlay || !s.mQ) return;
+    const f = s.mQ, r = this.curAns(s);
+    const vx = { voice: heard ? (v === r ? 'ok' : 'wrong') : s.voice, heard: heard || s.heard };
+    this.logEvent(s.mSid, f, s.mPart, s.mStep, v, v === r, false);
+    if (v !== r) {
+      const h = Math.min(s.hint + 1, 3);
+      const sw = s.mStepWrongs.slice(); sw[s.mStep - 1]++;
+      this.tell(this.mHint(s, h), Object.assign({ hint: h, mWrongs: s.mWrongs + 1, mStepWrongs: sw, mHintMax: Math.max(s.mHintMax || 0, h) }, vx));
+      return;
+    }
+    if (this.stepwise(s) && s.mStep === 1) {
+      const ns = Object.assign({}, s, { mStep: 2 });
+      this.tell(['Đúng rồi!', f.nums[0], this.opW(f.ops[0]), f.nums[1], 'bằng', f.mid, 'Giờ tính tiếp:'].concat(this.mPrompt(ns)),
+        Object.assign({ mStep: 2, hint: 0, counted: 0, mChoices: this.mOpts(this.curAns(ns), 3) }, vx));
+      return;
+    }
+    const gain = s.mWrongs ? 10 : 20;
+    this.logQuestion(s.mSid, s.mBai, f, s.mPart, s.mWrongs, s.mHintMax || 0, s.mStepWrongs, gain, false);
+    const score = s.mScore + gain;
+    const res = s.mRes.concat([s.mWrongs ? 'hint' : 'first']);
+    const say = ['Đúng rồi!'].concat(this.exprT(f)).concat(['bằng', f.ans, gain === 20 ? 'Con được 20 điểm!' : 'Con được 10 điểm!']);
+    const patch = Object.assign({ mScore: score, mRes: res, mGain: gain, mOverlay: 'q', mHintMax: 0 }, vx);
+    if (s.mIdx === 1) { patch.mOverlay = 'partDone'; say.push('Xong 2 câu dễ rồi! Giờ mình làm 3 câu khó nhé.'); }
+    if (s.mIdx === 4) {
+      this.logSessionEnd(s.mSid);
+      const best = Object.assign({}, s.best); best[s.mBai] = Math.max(best[s.mBai] || 0, score); patch.best = best;
+      if (score >= 100) { patch.mOverlay = 'pass'; const passed = Object.assign({}, s.passed); passed[s.mBai] = true; patch.passed = passed; patch.stars = s.stars + 1; say.push('Con được 100 điểm! Con qua bài rồi!'); }
+      else { patch.mOverlay = 'retry'; say.push('Con làm xong phiên rồi! Cần đủ 100 điểm mới qua bài. Mình làm phiên mới nhé.'); }
+    }
+    this.tell(say, patch);
+  }
+  // ---- học sinh mô phỏng: tạo phiên thử để kiểm tra bảng kết quả ----
+  simAnswer(f, part, step, sid, t) {
+    // xác suất đúng ngay giảm khi: phép trừ, có số 0, số lớn
+    let p = 0.92;
+    if (f.ops.indexOf('-') >= 0) p -= 0.14;
+    if (f.nums.indexOf(0) >= 0) p -= 0.12;
+    if (Math.max.apply(null, f.nums.concat([f.mid, f.ans])) >= 7) p -= 0.12;
+    if (step === 2) p -= 0.08;
+    let wrongs = 0;
+    const ansS = f.nums.length === 3 && part === 'easy' ? (step === 1 ? f.mid : f.ans) : f.ans;
+    while (this.rand() > p + wrongs * 0.25 && wrongs < 4) { wrongs++; this.logEvent(sid, f, part, step, this.wrongNum(ansS), false, true, t); }
+    this.logEvent(sid, f, part, step, ansS, true, true, t);
+    return wrongs;
+  }
+  simSessions(count) {
+    const s = this.st();
+    const passed = Object.assign({}, s.passed), best = Object.assign({}, s.best);
+    const prev = this.logGet().sessions.reduce((m, x) => Math.max(m, x.end || x.start), 0);
+    let t = Math.max(this.nowT() - count * 6 * 60000, prev + 60000);
+    let stars = s.stars;
+    for (let k = 0; k < count; k++) {
+      let id = 1; while (id < this.nBai() && passed[id]) id++;
+      const plan = this.makePlan(id);
+      const sid = this.logSessionStart(id, plan, true, t);
+      plan.forEach((f, i) => {
+        const part = i < 2 ? 'easy' : 'hard';
+        const sw = [this.simAnswer(f, part, 1, sid, t), 0];
+        if (f.nums.length === 3 && part === 'easy') sw[1] = this.simAnswer(f, part, 2, sid, t);
+        const w = sw[0] + sw[1];
+        this.logQuestion(sid, id, f, part, w, Math.min(w, 3), sw, w ? 10 : 20, true, t);
+        t += 50000;
+      });
+      this.logSessionEnd(sid, t);
+      const S = this.logGet().sessions.find(x => x.sid === sid);
+      best[id] = Math.max(best[id] || 0, S.score);
+      if (S.score >= 100 && !passed[id]) { passed[id] = true; stars++; }
+      t += 60000;
+    }
+    this.setState({ passed: passed, best: best, stars: stars, logRev: (s.logRev || 0) + 1 });
+  }
+  clearLog() { this.logData = { sessions: [], questions: [], events: [] }; this.logSave(); this.setState({ passed: {}, best: {}, logRev: (this.st().logRev || 0) + 1 }); }
+  // ---------- Chẵn lẻ, xếp số, tiếng Việt ----------
+  eoNums() { return [6, 7, 4, 9, 3, 8]; }
+  sortSets() { return [[7, 2, 9, 4], [5, 1, 8, 3], [6, 10, 2, 4]]; }
+  words() {
+    return [
+      { w: 'bàn', parts: ['b', 'an', 'ˋ'], tone: 'thanh huyền', steps: ['bờ', 'an', 'ban', 'huyền', 'bàn'], near: 'ban', alt: 'ban' },
+      { w: 'lan', parts: ['l', 'an', '–'], tone: 'thanh ngang', steps: ['lờ', 'an', 'lan'], near: 'làn', alt: 'làn' },
+      { w: 'cán', parts: ['c', 'an', 'ˊ'], tone: 'thanh sắc', steps: ['cờ', 'an', 'can', 'sắc', 'cán'], near: 'can', alt: 'can' },
+      { w: 'bạn', parts: ['b', 'an', '.'], tone: 'thanh nặng', steps: ['bờ', 'an', 'ban', 'nặng', 'bạn'], near: 'ban', alt: 'bán' },
+      { w: 'nhãn', parts: ['nh', 'an', '~'], tone: 'thanh ngã', steps: ['nhờ', 'an', 'nhan', 'ngã', 'nhãn'], near: 'nhan', alt: 'nhàn' }
+    ];
+  }
+  eoPrompt(n) { return 'Có ' + n + ' bạn. Ghép đôi nhé. ' + n + ' là số chẵn hay số lẻ?'; }
+  eoOk(n) { return 'Đúng rồi! ' + n + ' là số ' + (n % 2 === 0 ? 'chẵn. Bạn nào cũng có đôi.' : 'lẻ. Còn 1 bạn đứng một mình.'); }
+  sortOrder(set, dir) { return set.slice().sort((x, y) => dir === 'up' ? x - y : y - x); }
+  sortPrompt(dir) { return dir === 'up' ? 'Xếp số từ bé đến lớn nhé.' : 'Xếp số từ lớn đến bé nhé.'; }
+  sortHint(dir) { return dir === 'up' ? 'Gần đúng rồi! Con tìm số bé nhất còn lại nhé.' : 'Gần đúng rồi! Con tìm số lớn nhất còn lại nhé.'; }
+  sortOk(set, dir) { return 'Con xếp đúng rồi! ' + this.sortOrder(set, dir).join(', ') + '.'; }
+  fixed() {
+    return { home: 'Chào bé Minh! Hôm nay con học gì nào?', map: 'Con chọn bài nhé. Bài sáng màu là bài hôm nay.', unsure: 'Cô chưa nghe rõ. Con nói to hơn một chút nhé?', lessonDone: 'Con làm xong bài rồi! Giỏi quá!', eoHint: 'Con xem lại nhé: có bạn nào đứng một mình không?', spell: 'Con nghe cô đánh vần nhé. Rồi con đọc theo.' };
+  }
+  spellOkT(w) { return 'Đúng rồi! Con đọc: ' + w.w + '.'; }
+  spellNearT(w) { return 'Con đọc gần đúng rồi. Nghe cô đọc nhé: ' + w.w + '.'; }
+  spellAgainT(w) { return 'Mình nghe lại nhé: ' + w.w + '.'; }
+  partSay(w, i) { return i === 0 ? w.steps[0] : i === 1 ? 'an' : (w.steps.length === 5 ? w.steps[3] : 'thanh ngang'); }
+  allPhrases() {
+    const out = [], f = this.fixed();
+    Object.keys(f).forEach(k => out.push(f[k]));
+    for (let n = 0; n <= 10; n++) out.push(this.W(n));
+    this.mTokens().forEach(t => out.push(t));
+    this.baiDefs().forEach(b => out.push(this.baiTitle(b.id)));
+    this.eoNums().forEach(n => { out.push(this.eoPrompt(n)); out.push(this.eoOk(n)); });
+    ['up', 'down'].forEach(d => { out.push(this.sortPrompt(d)); out.push(this.sortHint(d)); this.sortSets().forEach(s => out.push(this.sortOk(s, d))); });
+    this.words().forEach(w => { w.steps.forEach(x => out.push(x)); [0, 1, 2].forEach(i => out.push(this.partSay(w, i))); out.push(this.spellOkT(w)); out.push(this.spellNearT(w)); out.push(this.spellAgainT(w)); });
+    return Array.from(new Set(out));
+  }
+  st() {
+    return Object.assign({ screen: 'home', stars: 12, hint: 0, done: false, counted: 0, micOpen: false, voice: '', heard: '', say: '',
+      mBai: 1, mPart: 'easy', mQ: null, mStep: 1, mPlan: [], mIdx: 0, mScore: 0, mRes: [], mSid: 0, mWrongs: 0, mStepWrongs: [0, 0], mHintMax: 0, mOverlay: '', mGain: 0, mChoices: [], best: this.logBest(), passed: this.logPassed(), unlockAll: false, dashTab: 'overview', dashSrc: 'all', logRev: 0,
+      eoIdx: 0, eoPick: '', sortIdx: 0, sortDir: 'up', placed: [], spellIdx: 0, spellStep: -1, spellOk: false, speed: 'Chậm', gate: '', tol: 1, calm: false, audioReady: '' }, this.state || {});
+  }
+  stopAll() {
+    if (this.timer) { clearTimeout(this.timer); this.timer = null; }
+    this.seq = (this.seq || 0) + 1;
+    if (this.audio) { try { this.audio.onended = null; this.audio.onerror = null; this.audio.pause(); } catch (e) {} this.audio = null; }
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  // t: một câu, hoặc mảng các mảnh (số được đọc bằng chữ) phát nối tiếp nhau
+  speak(t, onEnd) {
+    this.stopAll();
+    const list = (Array.isArray(t) ? t : [t]).filter(x => x !== '' && x !== null && x !== undefined);
+    if (!list.length) return;
+    if (!this.audioData && this.st().audioReady !== 'fail') { this.pending = [t, onEnd]; return; }
+    const mySeq = this.seq;
+    const sp = this.st().speed;
+    const rate = sp === 'Chậm' ? 0.9 : sp === 'Vừa' ? 1 : 1.15;
+    const play = i => {
+      if (this.seq !== mySeq) return;
+      if (i >= list.length) { if (onEnd) onEnd(); return; }
+      const tok = typeof list[i] === 'number' ? this.W(list[i]) : list[i];
+      const next = () => { if (this.seq === mySeq) this.timer = setTimeout(() => play(i + 1), 60); };
+      const url = this.audioMap()[tok];
+      if (url) {
+        try {
+          // dùng lại một trình phát duy nhất: Safari trên iPad cho phát tiếp các mảnh nối nhau
+          const a = this.player || (this.player = new Audio());
+          a.onended = next;
+          a.onerror = next;
+          a.src = url;
+          a.defaultPlaybackRate = rate;
+          a.playbackRate = rate;
+          this.audio = a;
+          const p = a.play();
+          if (p && p.catch) p.catch(() => { this.timer = setTimeout(next, 500); });
+        } catch (e) { this.timer = setTimeout(next, 500); }
+        return;
+      }
+      try {
+        const ss = window.speechSynthesis;
+        const v = ss ? ss.getVoices().find(x => /^vi/i.test(x.lang)) : null;
+        if (v) { const u = new SpeechSynthesisUtterance(tok); u.voice = v; u.lang = v.lang; u.rate = 0.8 * rate; u.onend = next; ss.speak(u); return; }
+      } catch (e) {}
+      this.timer = setTimeout(next, 500);
+    };
+    play(0);
+  }
+  sayText(t) {
+    if (!Array.isArray(t)) return t || '';
+    const cap = y => typeof y === 'string' && y.charAt(0) !== y.charAt(0).toLowerCase();
+    return t.map((x, i) => String(x) + (typeof x !== 'number' ? '' : typeof t[i + 1] === 'number' ? ',' : cap(t[i + 1]) ? '.' : '')).join(' ').replace(/\s+([.,:!?])/g, '$1');
+  }
+  go(screen) {
+    this.stopAll();
+    const cur = this.st();
+    if (cur.screen === 'add' && screen !== 'add') this.logAbandon();
+    const patch = { screen: screen, hint: 0, done: false, counted: 0, micOpen: false, voice: '', heard: '', say: '', eoPick: '', placed: [], spellStep: -1, spellOk: false, gate: (screen === 'parent' && cur.screen === 'dash') || screen === 'dash' ? cur.gate : '' };
+    this.setState(patch);
+    this.speak(this.defaultSay(Object.assign(this.st(), patch)));
+  }
+  tell(say, extra, onEnd) { this.setState(Object.assign({ say: say }, extra || {})); this.speak(say, onEnd); }
+  resetQ(extra) {
+    this.stopAll();
+    const patch = Object.assign({ hint: 0, done: false, counted: 0, micOpen: false, voice: '', heard: '', say: '', eoPick: '', placed: [], spellStep: -1, spellOk: false }, extra || {});
+    this.setState(patch);
+    this.speak(this.defaultSay(Object.assign(this.st(), patch)));
+  }
+  defaultSay(s) {
+    const f = this.fixed();
+    if (s.screen === 'home') return f.home;
+    if (s.screen === 'map') return f.map;
+    if (s.screen === 'mlist') return ['Con chọn bài nhé. Làm lần lượt từ bài 1 đến bài 3.'];
+    if (s.screen === 'add') return s.mQ ? this.mPrompt(s) : '';
+    if (s.screen === 'eo') return this.eoPrompt(this.eoNums()[s.eoIdx]);
+    if (s.screen === 'sort') return this.sortPrompt(s.sortDir);
+    if (s.screen === 'spell') return f.spell;
+    return '';
+  }
+  wrongNum(r) { return r > 1 ? r - 1 : r + 1; }
+  voiceSim(kind) {
+    const s = this.st();
+    if (kind === 'unsure') { this.tell(this.fixed().unsure, { voice: 'unsure', heard: '' }); return; }
+    if (s.screen === 'add') { const r = this.curAns(s); const n = kind === 'ok' ? r : this.wrongNum(r); this.pickM(n, this.W(n)); return; }
+    const w = this.words()[s.spellIdx];
+    if (kind === 'ok') this.spellRight({ voice: 'ok', heard: w.w });
+    else this.tell(this.spellNearT(w), { voice: 'near', heard: w.near });
+  }
+  spellRight(extra) {
+    const s = this.st(); if (s.spellOk) return;
+    const w = this.words()[s.spellIdx];
+    const last = s.spellIdx === this.words().length - 1;
+    this.tell(this.spellOkT(w), Object.assign({ spellOk: true, stars: s.stars + 1, spellStep: w.steps.length - 1 }, extra || {}), last ? () => this.speak(this.fixed().lessonDone) : null);
+  }
+  pickEO(kind) {
+    const s = this.st(); const n = this.eoNums()[s.eoIdx]; const even = n % 2 === 0;
+    if (s.eoPick === 'ok') return;
+    if ((kind === 'even') === even) this.tell(this.eoOk(n), { eoPick: 'ok', stars: s.stars + 1 });
+    else this.tell(this.fixed().eoHint, { eoPick: 'hint' });
+  }
+  pickSort(v) {
+    const s = this.st(); if (s.done) return;
+    const set = this.sortSets()[s.sortIdx];
+    const order = this.sortOrder(set, s.sortDir);
+    if (v === order[s.placed.length]) {
+      const placed = s.placed.concat([v]);
+      if (placed.length === set.length) this.tell(this.sortOk(set, s.sortDir), { placed: placed, done: true, stars: s.stars + 1 });
+      else { this.setState({ placed: placed }); this.speak(this.W(v)); }
+    } else {
+      this.tell(this.sortHint(s.sortDir), { hint: 1 });
+    }
+  }
+  playSpell() {
+    const w = this.words()[this.st().spellIdx];
+    const run = i => {
+      this.setState({ spellStep: i });
+      this.speak(w.steps[i], () => { if (i + 1 < w.steps.length) this.timer = setTimeout(() => run(i + 1), 350); });
+    };
+    run(0);
+  }
+  mathView(s, seg, chip) {
+    const f = s.mQ || this.mk([0, 0], ['+']);
+    const u = this.sub(s);
+    const easy = s.mPart === 'easy';
+    const total = u ? (u.op === '+' ? u.x + u.y : u.x) : 0;
+    const sz = total > 6 ? 58 : 80;
+    const sepAt = u ? (u.op === '+' ? u.x : u.r) : 0;
+    const countable = u ? u.r : 0;
+    const countApple = () => { const c = Math.min(this.st().counted + 1, countable); this.setState({ counted: c }); this.speak([c]); };
+    const apples = Array.from({ length: total }, (_, i) => {
+      const gone = u.op === '-' && i >= u.r;
+      return { sep: i === sepAt && i > 0, sepText: this.opS(u.op), gone: gone, counted: !gone && i < s.counted, num: i + 1, pick: countApple, icon: sz - 22,
+        style: 'width: ' + sz + 'px; height: ' + sz + 'px; border-radius: ' + (sz / 3.3) + 'px; border: 2px ' + (gone ? 'dashed #C9B3AE' : 'solid #F1D6D2') + '; background: ' + (gone ? '#FFFFFF' : '#FFF6F4') + '; cursor: ' + (gone ? 'default' : 'pointer') + '; position: relative; display: flex; align-items: center; justify-content: center; padding: 0; opacity: ' + (gone ? '0.35' : '1') };
+    });
+    const frame = Array.from({ length: 10 }, (_, i) => {
+      let dot = 'width: 0; height: 0';
+      if (u && u.op === '+') { if (i < u.x) dot = 'width: 44px; height: 44px; border-radius: 22px; background: #2459D6'; else if (i < u.x + u.y) dot = 'width: 44px; height: 44px; border-radius: 22px; background: #C25E0A'; }
+      else if (u) { if (i < u.r) dot = 'width: 44px; height: 44px; border-radius: 22px; background: #2459D6'; else if (i < u.x) dot = 'width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; border: 4px dashed #C25E0A'; }
+      return { dot: dot };
+    });
+    const r = s.mQ ? this.curAns(s) : 0;
+    const choices = (s.mChoices || []).map(v => {
+      const model = s.hint >= 3 && v === r;
+      return { v: v, note: model ? 'Cô làm mẫu' : '', pick: () => this.pickM(v),
+        style: 'width: ' + (easy ? 150 : 132) + 'px; height: 112px; border-radius: 30px; font-size: 58px; font-weight: 900; cursor: pointer; color: #1E2A3A; background: ' + (model ? '#E3F3E9' : '#F4F7FB') + '; border: ' + (model ? '5px solid #1F7A45' : '3px solid #D5DEEA') };
+    });
+    const ladder = ['Nghe lại câu hỏi', 'Gợi ý bằng hình / từng bước', 'Cô làm mẫu từng bước'].map((label, i) => {
+      const on = s.hint === i + 1, past = s.hint > i + 1;
+      return { n: (i + 1) + '.', label: label, style: 'display: flex; gap: 10px; align-items: center; min-height: 34px; padding: 3px 12px; border-radius: 12px; font-size: 16px; font-weight: 700; background: ' + (on ? '#2459D6' : past ? '#E6EEFC' : '#F4F7FB') + '; color: ' + (on ? '#FFFFFF' : '#1E2A3A') };
+    });
+    const dots = [0, 1, 2, 3, 4].map(i => {
+      const res = (s.mRes || [])[i], cur = i === s.mIdx && !res;
+      const bg = res === 'first' ? '#1F7A45' : res === 'hint' ? '#E8A317' : cur ? '#FFFFFF' : '#EEF2F7';
+      const fg = res ? '#FFFFFF' : cur ? '#2459D6' : '#5F6B7A';
+      return { label: i < 2 ? 'D' : 'K', style: 'width: 34px; height: 34px; border-radius: 17px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; box-sizing: border-box; background: ' + bg + '; color: ' + fg + '; border: ' + (cur ? '3px solid #2459D6' : '2px solid ' + (res ? bg : '#D5DEEA')) };
+    });
+    const three = f.nums.length === 3;
+    const stepwise = this.stepwise(s);
+    const ov = s.mOverlay;
+    const next = s.mBai < this.nBai() ? this.bai(s.mBai + 1) : null;
+    const k = (s.mIdx || 0) + 1;
+    const ovTitle = { pass: '100 điểm! Con qua Bài ' + s.mBai + ' rồi!', retry: 'Phiên này: ' + s.mScore + '/100 điểm', partDone: 'Xong 2 câu dễ! +' + s.mGain + ' điểm', q: 'Đúng rồi! +' + s.mGain + ' điểm' }[ov] || '';
+    const ovSub = { pass: next ? 'Đã mở Bài ' + next.id + ': ' + next.name : 'Con đã làm xong cả 3 bài cộng và trừ!', retry: 'Cần đủ 100 điểm (5 câu đúng ngay) mới qua bài. Phiên mới có 5 câu khác.', partDone: 'Phiên này: ' + s.mScore + '/100. Giờ sang 3 câu khó: chỉ có số, 4 đáp án.', q: 'Câu ' + k + '/5 · Phiên này: ' + s.mScore + '/100 điểm' }[ov] || '';
+    const ovBtn = { pass: next ? 'Sang Bài ' + next.id + ' →' : 'Về danh sách bài', retry: 'Làm phiên mới →', partDone: 'Sang câu khó →', q: 'Câu tiếp theo →' }[ov] || '';
+    return {
+      mHead: 'Phiên ' + (s.mSid || 1) + ' · Câu ' + k + '/5 · ' + (easy ? 'Dễ' : 'Khó'), mDots: dots,
+      mTotal: (s.mScore || 0) + '/100 điểm', mBar: 'display: block; height: 100%; width: ' + (s.mScore || 0) + '%; background: ' + ((s.mScore || 0) >= 100 ? '#1F7A45' : '#2459D6') + '; border-radius: 6px',
+      showApples: easy && !!u, apples: apples, noApple: easy && !!u && total === 0, counted: s.counted,
+      appleHint: u && u.op === '-' ? 'Quả mờ là quả bớt đi. Chạm đếm quả còn lại' : 'Chạm vào từng quả để đếm',
+      showFull: three, fullText: this.exprS(f) + ' = ?', fullStyle: 'font-size: ' + (stepwise ? 34 : 84) + 'px; font-weight: 900; letter-spacing: 2px; line-height: 1.1; color: ' + (stepwise ? '#4F5B6B' : '#1E2A3A'),
+      showStep: stepwise, stepText: u ? 'Bước ' + s.mStep + ': ' + u.x + ' ' + this.opS(u.op) + ' ' + u.y + ' = ?' : '',
+      showStepDone: stepwise && s.mStep === 2, stepDoneText: 'Bước 1: ' + f.nums[0] + ' ' + this.opS(f.ops[0]) + ' ' + f.nums[1] + ' = ' + f.mid + ' ✓',
+      showEq2: !three, eq2Text: this.exprS(f) + ' = ?', eq2Style: 'font-size: ' + (easy ? 64 : 104) + 'px; font-weight: 900; letter-spacing: 3px; line-height: 1.1',
+      showFrame: !easy && !!u && s.hint >= 2, frame: frame, frameCaption: u ? (u.op === '+' ? 'Khung 10 ô: ' + u.x + ' chấm xanh thêm ' + u.y + ' chấm cam' : 'Khung 10 ô: ' + u.x + ' chấm, bớt đi ' + u.y + ' chấm viền cam') : '',
+      showHelper: three && !easy && s.hint >= 2, helperText: 'Tính từ trái sang phải: ' + f.nums[0] + ' ' + this.opS(f.ops[0]) + ' ' + f.nums[1] + ' = ' + f.mid + ', rồi ' + f.mid + ' ' + this.opS(f.ops[1]) + ' ' + f.nums[2] + ' = ?',
+      mChoices: choices, ladder: ladder,
+      mOverlayOn: !!ov, ovTitle: ovTitle, ovSub: ovSub, ovBtn: ovBtn, mContinue: () => this.mContinue(),
+      goMList: () => this.go('mlist'), ovPass: ov === 'pass', ovShowList: !(ov === 'pass' && !next), newSession: () => this.newSession(),
+      newSessLabel: 'Phiên mới', newSessAria: 'Phiên mới: bốc ngẫu nhiên 5 câu khác của bài ' + s.mBai
+    };
+  }
+  pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
+  fmtT(t) { const d = new Date(t); const p = x => (x < 10 ? '0' : '') + x; return p(d.getHours()) + ':' + p(d.getMinutes()) + ' ' + p(d.getDate()) + '/' + p(d.getMonth() + 1); }
+  keyS(k) { return k.replace(/-/g, ' − ').replace(/\+/g, ' + '); }
+  // Tổng hợp nhật ký → số liệu cho trang kết quả
+  dashData(src) {
+    const L = this.logGet();
+    const keep = x => src === 'real' ? !x.sim : src === 'sim' ? x.sim : true;
+    const S = L.sessions.filter(keep), Q = L.questions.filter(keep), E = L.events.filter(keep);
+    const first = Q.filter(q => q.first).length;
+    const level = (n, rate) => n === 0 ? 'Chưa làm' : n < 5 ? 'Ít dữ liệu' : rate >= 80 ? 'Đã hiểu' : rate >= 50 ? 'Đang hiểu' : 'Chưa hiểu';
+    const perBai = this.baiDefs().map(b => {
+      const q = Q.filter(x => x.bai === b.id), ss = S.filter(x => x.bai === b.id && x.status !== 'doing');
+      const rate = this.pct(q.filter(x => x.first).length, q.length);
+      return { id: b.id, name: b.name, sessions: ss.length, n: q.length, rate: rate, wrongs: q.reduce((a, x) => a + x.wrongs, 0), best: ss.reduce((a, x) => Math.max(a, x.score), 0), passed: ss.some(x => x.status === 'pass'), level: level(q.length, rate) };
+    });
+    const byKey = {};
+    Q.forEach(q => { const o = byKey[q.key] = byKey[q.key] || { key: q.key, shown: 0, wrongs: 0, first: 0, last: null }; o.shown++; o.wrongs += q.wrongs; if (q.first) o.first++; o.last = q; });
+    const facts = Object.keys(byKey).map(k => byKey[k]);
+    const wrongFacts = facts.filter(o => o.wrongs > 0).sort((a, b) => b.wrongs - a.wrongs || b.shown - a.shown || (a.key < b.key ? -1 : 1));
+    const rightFacts = facts.filter(o => o.wrongs === 0).sort((a, b) => b.shown - a.shown || (a.key < b.key ? -1 : 1));
+    const fixedFacts = wrongFacts.filter(o => o.last.first);
+    const cats = [
+      ['Phép cộng', q => q.ops === '+'], ['Phép trừ', q => q.ops === '-'], ['Có số 0', q => q.hasZero], ['Số lớn (7–10)', q => q.big],
+      ['Câu dễ (có hình)', q => q.part === 'easy'], ['Câu khó (chỉ có số)', q => q.part === 'hard']
+    ].map(c => { const q = Q.filter(c[1]); return { name: c[0], n: q.length, rate: this.pct(q.filter(x => x.first).length, q.length), wrongs: q.reduce((a, x) => a + x.wrongs, 0) }; });
+    const step = Q.filter(q => q.n === 3 && q.part === 'easy').reduce((a, q) => [a[0] + q.w1, a[1] + q.w2], [0, 0]);
+    const half = Math.floor(Q.length / 2);
+    const trend = Q.length >= 10 ? [this.pct(Q.slice(0, half).filter(q => q.first).length, half), this.pct(Q.slice(half).filter(q => q.first).length, Q.length - half)] : null;
+    return { S: S, Q: Q, E: E, first: first, rate: this.pct(first, Q.length), wrongEv: E.filter(e => !e.ok).length, perBai: perBai, facts: facts, wrongFacts: wrongFacts, rightFacts: rightFacts, fixedFacts: fixedFacts, cats: cats, step: step, trend: trend };
+  }
+  assess(D) {
+    if (!D.Q.length) return ['Chưa có dữ liệu. Cho bé làm một phiên ở mục Cộng và trừ, hoặc bấm “Tạo 5 phiên thử”.'];
+    const out = [];
+    const verdict = D.rate >= 80 ? 'Bé hiểu bài tốt' : D.rate >= 50 ? 'Bé đang hiểu dần' : 'Bé cần ôn thêm';
+    out.push(verdict + ': qua ' + D.S.filter(x => x.status !== 'doing').length + ' phiên, ' + D.Q.length + ' câu, bé đúng ngay ' + D.rate + '% số câu. Trung bình ' + (Math.round(10 * D.E.length / D.Q.length) / 10).toString().replace('.', ',') + ' lượt bấm mỗi câu.');
+    const cs = D.cats.filter(c => c.n >= 3).slice().sort((a, b) => b.rate - a.rate);
+    if (cs.length >= 2 && cs[0].rate !== cs[cs.length - 1].rate) {
+      const weak = cs[cs.length - 1];
+      out.push('Mạnh nhất: ' + cs[0].name.toLowerCase() + ' (' + cs[0].rate + '% đúng ngay). Yếu nhất: ' + weak.name.toLowerCase() + ' (' + weak.rate + '%).');
+      const tip = { 'Phép cộng': 'Ôn đếm tiếp từ số lớn hơn, dùng táo hoặc ngón tay.', 'Phép trừ': 'Ôn phép trừ bằng đồ vật thật: bớt đi rồi đếm phần còn lại.', 'Có số 0': 'Ôn riêng phép tính với số 0: một cái đĩa trống là “không quả”.', 'Số lớn (7–10)': 'Dùng khung 10 ô cho các số từ 7 đến 10, đếm ô trống để tìm kết quả.', 'Câu dễ (có hình)': 'Cho bé chạm đếm từng quả táo, nói to từng số.', 'Câu khó (chỉ có số)': 'Cho bé dùng khung 10 ô hoặc ngón tay khi chỉ có số.' }[weak.name];
+      if (weak.rate < 80) out.push('Gợi ý: ' + tip);
+    }
+    if (D.wrongFacts.length) { const w = D.wrongFacts[0]; out.push('Câu sai nhiều nhất: ' + this.keyS(w.key) + ' (sai ' + w.wrongs + ' lượt / ra ' + w.shown + ' lần)' + (w.last.first ? ', lần gần nhất đã đúng ngay.' : ', lần gần nhất vẫn cần gợi ý.')); }
+    if (D.trend) out.push(D.trend[1] > D.trend[0] ? 'Tiến bộ: tỷ lệ đúng ngay tăng từ ' + D.trend[0] + '% (nửa đầu) lên ' + D.trend[1] + '% (nửa sau).' : D.trend[1] < D.trend[0] ? 'Lưu ý: tỷ lệ đúng ngay giảm từ ' + D.trend[0] + '% xuống ' + D.trend[1] + '% ở nửa sau (bài khó hơn hoặc bé mệt).' : 'Tỷ lệ đúng ngay giữ ở mức ' + D.trend[0] + '%.');
+    return out;
+  }
+  dashView(s, chip) {
+    void s.logRev;
+    const src = s.dashSrc || 'all';
+    const D = this.dashData(src);
+    const tab = s.dashTab || 'overview';
+    const lvChip = l => l === 'Đã hiểu' ? chip('#E3F3E9', '#1F7A45') : l === 'Đang hiểu' ? chip('#E6EEFC', '#2459D6') : l === 'Chưa hiểu' ? chip('#FDF0E4', '#A34E08') : chip('#EEF2F7', '#4F5B6B');
+    const bar = (v, c) => 'display: block; height: 100%; width: ' + v + '%; background: ' + c + '; border-radius: 5px';
+    const rc = v => v >= 80 ? '#1F7A45' : v >= 50 ? '#2459D6' : '#C25E0A';
+    const tabBtn = (id, label) => ({ label: label, pick: () => this.setState({ dashTab: id }), style: 'min-height: 44px; padding: 0 18px; border-radius: 14px; font-size: 17px; font-weight: 900; cursor: pointer; border: 2px solid ' + (tab === id ? '#2459D6' : '#D5DEEA') + '; background: ' + (tab === id ? '#2459D6' : '#FFFFFF') + '; color: ' + (tab === id ? '#FFFFFF' : '#1E2A3A') });
+    const srcBtn = (id, label) => ({ label: label, pick: () => this.setState({ dashSrc: id }), style: 'min-height: 40px; padding: 0 12px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; border: 2px solid ' + (src === id ? '#1E2A3A' : '#D5DEEA') + '; background: ' + (src === id ? '#1E2A3A' : '#FFFFFF') + '; color: ' + (src === id ? '#FFFFFF' : '#1E2A3A') });
+    const done = D.S.filter(x => x.status !== 'doing');
+    const tiles = [
+      { v: String(done.length), l: 'phiên đã làm', sub: done.filter(x => x.status === 'pass').length + ' phiên đạt 100' },
+      { v: String(D.E.length), l: 'lượt trả lời', sub: (D.E.length - D.wrongEv) + ' đúng · ' + D.wrongEv + ' sai' },
+      { v: D.rate + '%', l: 'câu đúng ngay', sub: D.first + '/' + D.Q.length + ' câu' },
+      { v: String(D.facts.length), l: 'phép tính khác nhau', sub: D.rightFacts.length + ' luôn đúng · ' + D.wrongFacts.length + ' từng sai' }
+    ];
+    const baiRows = D.perBai.map(b => ({ name: b.id + ' · ' + b.name, sessions: b.sessions ? b.sessions + ' phiên' : '–', n: b.n ? b.n + ' câu' : '–', rate: b.n ? b.rate + '%' : '–', wrongs: b.n ? String(b.wrongs) : '–', best: b.sessions ? b.best + (b.passed ? ' ✓' : '') : '–', level: b.level, chip: lvChip(b.level), bar: bar(b.n ? b.rate : 0, rc(b.rate)) }));
+    const wrongList = D.wrongFacts.slice(0, 7).map(o => ({ expr: this.keyS(o.key) + ' = ' + o.last.ans, info: 'Ra ' + o.shown + ' lần · sai ' + o.wrongs + ' lượt · đúng ngay ' + o.first + ' lần', status: o.last.first ? 'Đã sửa được' : 'Còn sai', chip: o.last.first ? chip('#E3F3E9', '#1F7A45') : chip('#FDF0E4', '#A34E08') }));
+    const rightChips = D.rightFacts.slice(0, 18).map(o => ({ t: this.keyS(o.key) + (o.shown > 1 ? ' ×' + o.shown : '') }));
+    const catRows = D.cats.map(c => ({ name: c.name, info: c.n ? c.rate + '% · ' + c.n + ' câu · ' + c.wrongs + ' lượt sai' : 'chưa có câu', bar: bar(c.n ? c.rate : 0, rc(c.rate)) }));
+    const sessRows = done.slice().reverse().slice(0, 8).map(x => ({
+      id: '#' + x.sid, bai: 'Bài ' + x.bai, time: this.fmtT(x.start), src: x.sim ? 'Thử' : 'Thật', score: x.score + '/100',
+      status: x.status === 'pass' ? 'Qua bài' : x.status === 'left' ? 'Bỏ dở' : 'Chưa đủ', chip: x.status === 'pass' ? chip('#E3F3E9', '#1F7A45') : x.status === 'left' ? chip('#EEF2F7', '#4F5B6B') : chip('#FDF0E4', '#A34E08'),
+      dots: [0, 1, 2, 3, 4].map(i => ({ style: 'width: 18px; height: 18px; border-radius: 9px; background: ' + (x.res[i] === 'first' ? '#1F7A45' : x.res[i] === 'hint' ? '#E8A317' : '#E1E8F2') })),
+      plan: x.plan.map(k => this.keyS(k)).join(' · ')
+    }));
+    return {
+      dTabs: [tabBtn('overview', 'Tổng quan'), tabBtn('facts', 'Theo phép tính'), tabBtn('sessions', 'Các phiên')],
+      dSrcs: [srcBtn('all', 'Tất cả'), srcBtn('real', 'Phiên thật'), srcBtn('sim', 'Phiên thử')],
+      dOverview: tab === 'overview', dFacts: tab === 'facts', dSessions: tab === 'sessions',
+      dTiles: tiles, dBai: baiRows, dAssess: this.assess(D).map(t => ({ t: t })),
+      dWrong: wrongList, dHasWrong: wrongList.length > 0, dNoWrong: wrongList.length === 0, dRight: rightChips, dRightCount: D.rightFacts.length + ' phép tính luôn đúng ngay' + (D.fixedFacts.length ? ' · ' + D.fixedFacts.length + ' câu từng sai nay đã đúng' : ''),
+      dCats: catRows, dSess: sessRows, dHasSess: sessRows.length > 0, dNoSess: sessRows.length === 0,
+      simFive: () => this.simSessions(5), clearData: () => this.clearLog(),
+      goDash: () => this.go('dash'),
+      pSummary: D.Q.length ? D.Q.length + ' câu · đúng ngay ' + D.rate + '% · ' + D.wrongEv + ' lượt sai' : 'Chưa có dữ liệu',
+      pVerdict: this.assess(D)[0]
+    };
+  }
+  renderVals() {
+    const s = this.st();
+    const sayRaw = s.say || this.defaultSay(s);
+    const say = this.sayText(sayRaw);
+    const titles = { home: 'Bé Vui Học', map: 'Toán', mlist: 'Cộng và trừ trong phạm vi 10', add: 'Bài ' + s.mBai + ': ' + this.bai(s.mBai).name, eo: 'Số chẵn, số lẻ', sort: 'Xếp số', spell: 'Tiếng Việt · Vần an', parent: 'Khu người lớn', dash: 'Bảng kết quả học tập · Cộng và trừ' };
+    const back = { map: 'home', mlist: 'map', add: 'mlist', eo: 'map', sort: 'map', spell: 'home', parent: 'home', dash: 'parent' };
+    const seg = (on, w) => 'min-height: 44px; ' + (w ? 'flex: 1; ' : '') + 'padding: 0 14px; border-radius: 12px; border: 2px solid ' + (on ? '#2459D6' : '#D5DEEA') + '; background: ' + (on ? '#2459D6' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#1E2A3A') + '; font-size: 16px; font-weight: 800; cursor: pointer';
+    const chip = (bg, fg) => 'font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 10px; background: ' + bg + '; color: ' + fg + '; white-space: nowrap';
+    const passedIn = ids => ids.filter(i => s.passed[i]).length;
+
+    const nodeDefs = [
+      { code: 'T0', name: 'Số và đếm', status: 'Đã đạt', kind: 'done', to: '' },
+      { code: 'T1', name: 'Cộng và trừ', status: 'Qua ' + passedIn([1, 2, 3]) + '/3 bài', kind: s.passed[3] ? 'done' : 'now', to: 'mlist' },
+      { code: 'T2', name: 'Số chẵn, số lẻ', status: 'Mở để xem thử', kind: 'open', to: 'eo' },
+      { code: 'T3', name: 'So sánh, xếp số', status: 'Mở để xem thử', kind: 'open', to: 'sort' }
+    ];
+    const nodes = nodeDefs.map(n => {
+      const bg = n.kind === 'now' ? '#2459D6' : n.kind === 'done' ? '#1F7A45' : n.kind === 'lock' ? '#EEF2F7' : '#FFFFFF';
+      const fg = n.kind === 'now' || n.kind === 'done' ? '#FFFFFF' : n.kind === 'lock' ? '#5F6B7A' : '#2459D6';
+      const bd = n.kind === 'open' ? '4px solid #2459D6' : n.kind === 'now' ? '6px solid #BFD0F5' : '4px solid transparent';
+      return Object.assign({}, n, {
+        locked: n.kind === 'lock', aria: n.code + ' ' + n.name + ' – ' + n.status,
+        pick: () => { if (n.to) this.go(n.to); },
+        circle: 'width: 128px; height: 128px; border-radius: 64px; border: ' + bd + '; background: ' + bg + '; color: ' + fg + '; font-size: 40px; font-weight: 900; cursor: ' + (n.kind === 'lock' ? 'not-allowed' : n.to ? 'pointer' : 'default') + '; position: relative; box-sizing: border-box',
+        chip: n.kind === 'done' ? chip('#E3F3E9', '#1F7A45') : n.kind === 'now' ? chip('#E6EEFC', '#2459D6') : chip('#EEF2F7', '#4F5B6B')
+      });
+    });
+
+    const baiItem = b => {
+      const open = this.mUnlocked(s, b.id), passed = !!s.passed[b.id], tot = s.best[b.id] || 0;
+      const nS = this.logGet().sessions.filter(x => x.bai === b.id && x.status !== 'doing').length;
+      const status = passed ? 'Đã qua · 100' : !open ? 'Khóa' : nS > 0 ? nS + ' phiên · cao nhất ' + tot : 'Mở';
+      return { num: b.id, name: b.name, ex: b.ex, status: status, size: this.pool(b.id).length + ' phép tính', aria: 'Bài ' + b.id + ' ' + b.name + ' – ' + status,
+        pick: () => this.openBai(b.id),
+        chip: passed ? chip('#E3F3E9', '#1F7A45') : !open ? chip('#EEF2F7', '#4F5B6B') : chip('#E6EEFC', '#2459D6'),
+        bar: 'display: block; height: 100%; width: ' + tot + '%; background: ' + (passed ? '#1F7A45' : '#2459D6') + '; border-radius: 5px',
+        badge: 'width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; background: ' + (passed ? '#1F7A45' : open ? '#2459D6' : '#E1E8F2') + '; color: ' + (open || passed ? '#FFFFFF' : '#5F6B7A'),
+        style: 'min-height: 84px; width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-radius: 22px; border: 2px solid ' + (open ? '#BFD0F5' : '#E1E8F2') + '; background: ' + (open ? '#FFFFFF' : '#F4F7FB') + '; color: ' + (open ? '#1E2A3A' : '#5F6B7A') + '; cursor: ' + (open ? 'pointer' : 'not-allowed') + '; text-align: left; font-family: inherit' };
+    };
+    const mList1 = this.baiDefs().filter(b => b.group === 2).map(baiItem);
+    
+
+    const words = this.words();
+    const w = words[s.spellIdx];
+    const mr = s.screen === 'add' && s.mQ ? this.curAns(s) : 0;
+    const voiceOpts = s.screen === 'spell'
+      ? [{ label: 'Bé đọc “' + w.w + '”', pick: () => this.voiceSim('ok') }, { label: 'Bé đọc “' + w.near + '” (sai dấu)', pick: () => this.voiceSim('near') }, { label: 'Không nghe rõ', pick: () => this.voiceSim('unsure') }]
+      : [{ label: 'Bé nói “' + this.W(mr) + '”', pick: () => this.voiceSim('ok') }, { label: 'Bé nói “' + this.W(this.wrongNum(mr)) + '”', pick: () => this.voiceSim('wrong') }, { label: 'Không nghe rõ', pick: () => this.voiceSim('unsure') }];
+    const verdict = { ok: 'Đúng → khen, cộng điểm', wrong: 'Chưa đúng → lên 1 bậc gợi ý', near: 'Gần đúng → nghe mẫu rồi đọc lại', unsure: 'Không chắc → hỏi lại, không tính điểm' };
+    const voiceResult = s.voice ? ((s.heard ? 'App nghe được: “' + s.heard + '”. ' : '') + 'Chấm: ' + verdict[s.voice] + '.') : '';
+
+    const eoList = this.eoNums();
+    const n = eoList[s.eoIdx];
+    const showLonely = s.eoPick !== '' && n % 2 === 1;
+    const pairs = Array.from({ length: Math.ceil(n / 2) }, (_, i) => {
+      const bottom = 2 * i + 1 < n; const lone = !bottom;
+      return { bottom: bottom, lonely: lone && showLonely, top: 'width: 56px; height: 56px; border-radius: 28px; box-sizing: border-box; background: ' + (lone && showLonely ? '#C25E0A' : '#2459D6') + (lone && showLonely ? '; outline: 5px solid #F6C9A2' : '') };
+    });
+    const eoLast = s.eoIdx === eoList.length - 1;
+
+    const set = this.sortSets()[s.sortIdx];
+    const sortLast = s.sortIdx === this.sortSets().length - 1;
+    const dirs = [['up', 'Bé đến lớn ↗'], ['down', 'Lớn đến bé ↘']].map(d => ({ label: d[1], pick: () => this.resetQ({ sortDir: d[0] }), style: 'min-height: 56px; padding: 0 24px; border-radius: 18px; font-size: 22px; font-weight: 900; cursor: pointer; border: 3px solid ' + (s.sortDir === d[0] ? '#2459D6' : '#D5DEEA') + '; background: ' + (s.sortDir === d[0] ? '#2459D6' : '#FFFFFF') + '; color: ' + (s.sortDir === d[0] ? '#FFFFFF' : '#1E2A3A') }));
+    const cards = set.map(v => {
+      const placed = s.placed.indexOf(v) >= 0;
+      return { v: v, placed: placed, towers: s.hint >= 1, blocks: Array.from({ length: v }, (_, i) => i), pick: () => this.pickSort(v),
+        style: 'width: 120px; min-height: 120px; padding: 12px 0; box-sizing: border-box; border-radius: 26px; border: 3px solid #D5DEEA; background: #FFFFFF; color: #1E2A3A; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; cursor: pointer; visibility: ' + (placed ? 'hidden' : 'visible') };
+    });
+    const hs = s.sortDir === 'up' ? [84, 120, 156, 192] : [192, 156, 120, 84];
+    const slots = hs.map((h, i) => {
+      const v = s.placed[i];
+      return { label: v === undefined ? '' : String(v), style: 'width: 120px; height: ' + h + 'px; border-radius: 20px 20px 8px 8px; display: flex; align-items: flex-start; justify-content: center; padding-top: 12px; box-sizing: border-box; font-size: 48px; font-weight: 900; ' + (v === undefined ? 'border: 3px dashed #B8C4D4; background: #F4F7FB; color: #1E2A3A' : 'border: 3px solid #1F7A45; background: #E3F3E9; color: #1F7A45') };
+    });
+
+    const five = w.steps.length === 5;
+    const stepOn = five ? [[0], [1], [0, 1], [2], [0, 1, 2]] : [[0], [1], [0, 1, 2]];
+    const cur = s.spellStep >= 0 && s.spellStep < stepOn.length ? stepOn[s.spellStep] : [];
+    const pc = [{ c: '#2459D6', t: '#E6EEFC', role: 'âm đầu' }, { c: '#1F7A45', t: '#E3F3E9', role: 'vần' }, { c: '#C25E0A', t: '#FDF0E4', role: w.tone }];
+    const parts = [0, 1, 2].map(i => {
+      const on = cur.indexOf(i) >= 0;
+      const stepIdx = i === 0 ? 0 : i === 1 ? 1 : (five ? 3 : 2);
+      return { ch: w.parts[i], role: pc[i].role, pick: () => { this.setState({ spellStep: stepIdx }); this.speak(this.partSay(w, i)); },
+        style: 'width: 160px; height: 128px; border-radius: 26px; border: 4px solid ' + pc[i].c + '; background: ' + (on ? pc[i].t : '#FFFFFF') + '; color: ' + pc[i].c + '; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; transform: ' + (on ? 'translateY(-6px)' : 'none') };
+    });
+    const steps = w.steps.map((t, i) => ({ t: t, dash: i < w.steps.length - 1, style: 'font-size: 28px; font-weight: 900; padding: 6px 14px; border-radius: 14px; background: ' + (s.spellStep === i ? '#2459D6' : '#F4F7FB') + '; color: ' + (s.spellStep === i ? '#FFFFFF' : '#1E2A3A') }));
+    const speeds = ['Chậm', 'Vừa', 'Bình thường'].map(x => ({ label: x, style: seg(s.speed === x), pick: () => this.setState({ speed: x }) }));
+    const touchOpts = (s.spellIdx % 2 === 0 ? [w.w, w.alt] : [w.alt, w.w]).map(x => ({ label: x, pick: () => { if (x === w.w) this.spellRight({}); else this.tell(this.spellAgainT(w), { spellStep: -1 }); } }));
+    const spellLast = s.spellIdx === words.length - 1;
+
+    const gateChoices = [7, 12, 34].map(v => ({ v: v, pick: () => this.setState({ gate: v === 12 ? 'ok' : 'no' }) }));
+    const t1s = s.passed[3] ? 'Đã đạt' : 'Đang học · qua ' + passedIn([1, 2, 3]) + '/3 bài';
+    const skillDefs = [['T0 Số và đếm', 'Đã đạt'], ['T1 Cộng và trừ', t1s], ['T2 Chẵn, lẻ', 'Cần ôn'], ['T3 So sánh, xếp số', 'Đang học · Cụ thể'], ['V2 Âm và chữ', 'Đã đạt'], ['V4 Vần', 'Đang học']];
+    const skills = skillDefs.map(k => ({ name: k[0], status: k[1], chip: k[1] === 'Đã đạt' ? chip('#E3F3E9', '#1F7A45') : k[1] === 'Cần ôn' ? chip('#FDF0E4', '#A34E08') : k[1] === 'Chưa học' ? chip('#EEF2F7', '#4F5B6B') : chip('#E6EEFC', '#2459D6') }));
+    const tolNotes = { 1: 'Mức 1: chấp nhận sai dấu thanh và âm gần giống ở câu hỏi Toán.', 2: 'Mức 2: chấp nhận âm gần giống, dấu thanh phải đúng.', 3: 'Mức 3: phải đọc đúng hoàn toàn.' };
+    const tols = [1, 2, 3].map(t => ({ label: 'Mức ' + t, style: seg(s.tol === t, true), pick: () => this.setState({ tol: t }) }));
+
+    return Object.assign({
+      title: titles[s.screen], stars: s.stars, say: say,
+      hasBack: s.screen !== 'home', isHome: s.screen === 'home', isMap: s.screen === 'map', isMList: s.screen === 'mlist', isAdd: s.screen === 'add', isEO: s.screen === 'eo', isSort: s.screen === 'sort', isSpell: s.screen === 'spell',
+      isGate: s.screen === 'parent' && s.gate !== 'ok', isParent: s.screen === 'parent' && s.gate === 'ok', showMascot: s.screen !== 'parent' && s.screen !== 'dash', isDash: s.screen === 'dash',
+      goBack: () => this.go(back[s.screen] || 'home'), goMath: () => this.go('map'), goSpell: () => this.go('spell'), goParent: () => this.go('parent'),
+      replay: () => this.speak(sayRaw),
+      nodes: nodes, mList1: mList1, unlockAll: s.unlockAll, unlockLabel: s.unlockAll ? 'Bật' : 'Tắt',
+      unlockPill: 'font-size: 14px; font-weight: 900; padding: 4px 12px; border-radius: 10px; background: ' + (s.unlockAll ? '#1F7A45' : '#D5DEEA') + '; color: ' + (s.unlockAll ? '#FFFFFF' : '#1E2A3A'),
+      toggleUnlock: () => this.setState({ unlockAll: !s.unlockAll }),
+      micOpen: s.micOpen, openMic: () => this.setState({ micOpen: !s.micOpen }), voiceOpts: voiceOpts, hasVoiceResult: voiceResult !== '', voiceResult: voiceResult,
+      eoN: n, pairs: pairs, eoOk: s.eoPick === 'ok', eoProgress: 'Số ' + (s.eoIdx + 1) + '/' + eoList.length, eoNextLabel: eoLast ? 'Làm lại' : 'Số tiếp →',
+      pickEven: () => this.pickEO('even'), pickOdd: () => this.pickEO('odd'), nextEO: () => this.resetQ({ eoIdx: eoLast ? 0 : s.eoIdx + 1 }),
+      dirs: dirs, cards: cards, slots: slots, sortDone: s.done && s.screen === 'sort', sortProgress: 'Bộ ' + (s.sortIdx + 1) + '/' + this.sortSets().length, sortNextLabel: sortLast ? 'Làm lại từ đầu' : 'Bộ số khác →',
+      nextSort: () => this.resetQ({ sortIdx: sortLast ? 0 : s.sortIdx + 1 }),
+      word: w.w, isW0: s.spellIdx === 0, isW1: s.spellIdx === 1, isW2: s.spellIdx === 2, isW3: s.spellIdx === 3, isW4: s.spellIdx === 4,
+      parts: parts, steps: steps, speeds: speeds, playSpell: () => this.playSpell(), touchOpts: touchOpts, spellOk: s.spellOk, spellNotOk: !s.spellOk,
+      spellProgress: 'Từ ' + (s.spellIdx + 1) + '/' + words.length, spellNextLabel: spellLast ? 'Làm lại bài' : 'Từ tiếp →',
+      nextSpell: () => this.resetQ({ spellIdx: spellLast ? 0 : s.spellIdx + 1 }),
+      gateChoices: gateChoices, gateMsg: s.gate === 'no' ? 'Chưa đúng, thử lại nhé.' : '',
+      skills: skills, tols: tols, tolNote: tolNotes[s.tol], calm: s.calm, toggleCalm: () => this.setState({ calm: !s.calm }),
+      calmLabel: s.calm ? 'Bật' : 'Tắt', calmPill: 'font-size: 14px; font-weight: 900; padding: 4px 12px; border-radius: 10px; background: ' + (s.calm ? '#1F7A45' : '#D5DEEA') + '; color: ' + (s.calm ? '#FFFFFF' : '#1E2A3A')
+    }, this.mathView(s, seg, chip), this.dashView(s, chip));
+  }
+}
+
+var comp, tplRoot, queued = false;
+function schedule() { if (!queued) { queued = true; Promise.resolve().then(function () { queued = false; render(); }); } }
+function look(scope, p) { p = p.trim(); if (p === 'true') return true; if (p === 'false') return false; return p.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, scope); }
+var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+function whole(v) { var m = /^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/.exec(v); return m ? m[1] : null; }
+var SVGNS = 'http://www.w3.org/2000/svg';
+function fill(str, scope) { return str.replace(HOLE, function (_, p) { var v = look(scope, p); return v == null ? '' : v; }); }
+function build(node, scope, parent, inSvg) {
+  if (node.nodeType === 3) { parent.appendChild(document.createTextNode(fill(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  var tag = node.tagName.toLowerCase();
+  if (tag === 'sc-if') { if (look(scope, whole(node.getAttribute('value')))) node.childNodes.forEach(function (ch) { build(ch, scope, parent, inSvg); }); return; }
+  if (tag === 'sc-for') { var list = look(scope, whole(node.getAttribute('list'))) || [], as = node.getAttribute('as'); list.forEach(function (item, i) { var s = Object.assign({}, scope); s[as] = item; s.$index = i; node.childNodes.forEach(function (ch) { build(ch, s, parent, inSvg); }); }); return; }
+  var svg = inSvg || tag === 'svg';
+  var el = svg ? document.createElementNS(SVGNS, node.tagName) : document.createElement(tag);
+  for (var k = 0; k < node.attributes.length; k++) {
+    var at = node.attributes[k], w = whole(at.value);
+    if (/^on/i.test(at.name) && w) { (function (fn, ev) { if (typeof fn === 'function') el.addEventListener(ev, function () { fn(); }); })(look(scope, w), at.name.slice(2).toLowerCase()); continue; }
+    if (at.name === 'disabled') { if (w ? look(scope, w) : true) el.setAttribute('disabled', ''); continue; }
+    var val = w ? look(scope, w) : fill(at.value, scope);
+    if (val === false || val == null) continue;
+    el.setAttribute(at.name, String(val));
+  }
+  node.childNodes.forEach(function (ch) { build(ch, scope, el, svg); });
+  parent.appendChild(el);
+}
+function render() {
+  var vals = comp.renderVals(), stage = document.getElementById('stage');
+  stage.innerHTML = '';
+  tplRoot.childNodes.forEach(function (ch) { build(ch, vals, stage, false); });
+}
+tplRoot = document.getElementById('tpl').content;
+comp = new Component();
+render();
+document.getElementById('loading').style.display = 'none';
+comp.componentDidMount();
+</script>
+</body>
+</html>
