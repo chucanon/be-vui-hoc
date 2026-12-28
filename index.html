@@ -403,7 +403,7 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
     <sc-if value="{{isParent}}" hint-placeholder-val="{{ false }}">
       <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; min-width: 0">
         <div style="background: #FFFFFF; border-radius: 24px; border: 2px solid #E1E8F2; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-          <div style="font-size: 20px; font-weight: 900">Bản đồ kỹ năng của Minh</div>
+          <div style="font-size: 20px; font-weight: 900">Bản đồ kỹ năng của Hải Yến</div>
           <sc-for list="{{skills}}" as="k" hint-placeholder-count="7">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; border-bottom: 1px solid #EEF2F7">
               <span style="font-size: 16px; font-weight: 700">{{k.name}}</span>
@@ -828,7 +828,7 @@ class Component extends DCLogic {
   sortHint(dir) { return dir === 'up' ? 'Gần đúng rồi! Con tìm số bé nhất còn lại nhé.' : 'Gần đúng rồi! Con tìm số lớn nhất còn lại nhé.'; }
   sortOk(set, dir) { return 'Con xếp đúng rồi! ' + this.sortOrder(set, dir).join(', ') + '.'; }
   fixed() {
-    return { home: 'Chào bé Minh! Hôm nay con học gì nào?', map: 'Con chọn bài nhé. Bài sáng màu là bài hôm nay.', unsure: 'Cô chưa nghe rõ. Con nói to hơn một chút nhé?', lessonDone: 'Con làm xong bài rồi! Giỏi quá!', eoHint: 'Con xem lại nhé: có bạn nào đứng một mình không?', spell: 'Con nghe cô đánh vần nhé. Rồi con đọc theo.' };
+    return { home: 'Chào bé Nguyễn Hải Yến! Hôm nay con học gì nào?', map: 'Con chọn bài nhé. Bài sáng màu là bài hôm nay.', unsure: 'Cô chưa nghe rõ. Con nói to hơn một chút nhé?', lessonDone: 'Con làm xong bài rồi! Giỏi quá!', eoHint: 'Con xem lại nhé: có bạn nào đứng một mình không?', spell: 'Con nghe cô đánh vần nhé. Rồi con đọc theo.' };
   }
   spellOkT(w) { return 'Đúng rồi! Con đọc: ' + w.w + '.'; }
   spellNearT(w) { return 'Con đọc gần đúng rồi. Nghe cô đọc nhé: ' + w.w + '.'; }
