@@ -565,7 +565,7 @@ class Component extends DCLogic {
   componentWillUnmount() { this.stopAll(); }
   componentDidMount() {
     try {
-      fetch('audio-vi.json').then(r => r.json()).then(m => {
+      fetch('audio-vi.json?v=be5abf3a12').then(r => r.json()).then(m => {
         this.audioData = m; this.setState({ audioReady: 'ok' });
         if (this.pending) { const p = this.pending; this.pending = null; this.speak(p[0], p[1]); }
       }).catch(() => this.setState({ audioReady: 'fail' }));
