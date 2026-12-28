@@ -677,7 +677,7 @@ class Component extends DCLogic {
   componentWillUnmount() { this.stopAll(); }
   componentDidMount() {
     try {
-      fetch('audio-vi.json?v=8e6c631581').then(r => r.json()).then(m => {
+      fetch('audio-vi.json?v=0e1c9240c1').then(r => r.json()).then(m => {
         this.audioData = m; this.setState({ audioReady: 'ok' });
         if (this.pending) { const p = this.pending; this.pending = null; this.speak(p[0], p[1]); }
       }).catch(() => this.setState({ audioReady: 'fail' }));
@@ -933,7 +933,7 @@ class Component extends DCLogic {
     ];
   }
   fixed() {
-    return { home: 'Chào bé Nguyễn Hải Yến! Hôm nay con học gì nào?', map: 'Con chọn bài nhé. Bài sáng màu là bài hôm nay.', unsure: 'Cô chưa nghe rõ. Con nói to hơn một chút nhé?', lessonDone: 'Con làm xong bài rồi! Giỏi quá!', eoHint: 'Mình ghép đôi nhé. Có bạn nào đứng một mình không?', spell: 'Con nghe cô đánh vần nhé. Rồi con đọc theo.' };
+    return { home: 'Chào bé Nguyễn Hải Yến! Hôm nay con học gì nào?', map: 'Con chọn bài nhé. Bài sáng màu là bài hôm nay.', unsure: 'Cô chưa nghe rõ. Con nói to hơn một chút nhé?', lessonDone: 'Con làm xong bài rồi! Giỏi quá!', eoHint: 'Mình ghép đôi nhé. Có bạn nào đứng một mình không? Nếu không có bạn nào đứng một mình thì là số chẵn. Nếu có bạn đứng một mình thì là số lẻ.', spell: 'Con nghe cô đánh vần nhé. Rồi con đọc theo.' };
   }
   spellOkT(w) { return 'Con đọc đúng: ' + w.w + '.'; }
   spellNearT(w) { return 'Con đọc gần đúng rồi. Nghe cô đọc nhé: ' + w.w + '.'; }
@@ -962,8 +962,8 @@ class Component extends DCLogic {
     if (this.audio) { try { this.audio.onended = null; this.audio.onerror = null; this.audio.pause(); } catch (e) {} this.audio = null; }
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
   }
-  // bài chẵn lẻ đọc nhanh hơn 1,4 lần (câu ngắn, lặp lại nhiều)
-  speechRate() { const s = this.st(); return (s.speed === 'Chậm' ? 0.9 : s.speed === 'Vừa' ? 1 : 1.15) * (s.screen === 'eo' ? 1.4 : 1); }
+  // chẵn lẻ đọc nhanh 1,19 lần (1,4 giảm 15%); so sánh, xếp số nhanh 1,2 lần
+  speechRate() { const s = this.st(); return (s.speed === 'Chậm' ? 0.9 : s.speed === 'Vừa' ? 1 : 1.15) * (s.screen === 'eo' ? 1.19 : s.screen === 'sort' ? 1.2 : 1); }
   // t: một câu, hoặc mảng các mảnh (số được đọc bằng chữ) phát nối tiếp nhau
   speak(t, onEnd) {
     this.stopAll();
@@ -1188,7 +1188,7 @@ class Component extends DCLogic {
       return { bottom: bottom, lonely: lone, top: 'width: 52px; height: 52px; border-radius: 26px; box-sizing: border-box; background: ' + (lone ? '#C25E0A; outline: 5px solid #F6C9A2' : '#2563EB') };
     });
     const eoClear = s.eoWrong >= 2 || s.eoPick === 'ok';
-    const eoCaption = !eoClear ? 'Mỗi đôi có 2 bạn. Có bạn nào đứng một mình không?' : n === 1 ? 'Chỉ có 1 bạn, không ai ghép đôi → 1 là số lẻ' : even ? 'Bạn nào cũng có đôi → ' + n + ' là số chẵn' : 'Còn 1 bạn đứng một mình → ' + n + ' là số lẻ';
+    const eoCaption = !eoClear ? 'Có bạn nào đứng một mình không? Không có → số chẵn. Có → số lẻ.' : n === 1 ? 'Chỉ có 1 bạn, không ai ghép đôi → 1 là số lẻ' : even ? 'Bạn nào cũng có đôi → ' + n + ' là số chẵn' : 'Còn 1 bạn đứng một mình → ' + n + ' là số lẻ';
     const btn = (bg, on) => 'width: 330px; height: 150px; border-radius: 36px; border: none; background: ' + bg + '; color: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px' + (on ? glow : '');
     const eoLast = s.eoIdx + 1 >= plan.length;
     const eoK = s.eoRes.filter(x => x === 'ok').length;
