@@ -94,6 +94,29 @@ h1{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;letter-sp
 .confetti{position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:4px;opacity:0;animation:burst 1.4s cubic-bezier(.15,.75,.3,1) both}
 .cheer.big .confetti{animation-duration:2s}
 @keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) scale(.3) rotate(0)}75%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 140px)) rotate(var(--rot)) scale(1)}}
+/* Ôn tập: bảng "Cô giải thích" - từng dòng, từng chấm hiện lần lượt; chấm bị bớt thì gạch chéo sau */
+.rv-ex{animation:exin .45s var(--out) both}
+@keyframes exin{from{opacity:0;filter:blur(8px);transform:translateX(24px)}to{opacity:1;filter:none;transform:none}}
+.ex-in{animation:blurin .4s var(--out) both}
+.ex-line{font-size:30px;font-weight:900;color:#0F172A;text-align:center}
+.ex-note{font-size:18px;font-weight:800;color:#B45309;white-space:nowrap}
+.exd{display:inline-block;width:22px;height:22px;border-radius:11px;position:relative;animation:countin .3s var(--out) both}
+.exd.x::after{content:'';position:absolute;inset:-3px;opacity:0;background:linear-gradient(45deg,transparent 42%,#DC2626 42%,#DC2626 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#DC2626 42%,#DC2626 58%,transparent 58%);animation:xin .25s var(--out) forwards;animation-delay:var(--xd)}
+@keyframes xin{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+.nlc{height:44px;border-radius:10px;background:#F1F5FD;border:2px solid #DBEAFE;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;font-family:'Baloo 2','Nunito',sans-serif;color:#475569;box-sizing:border-box}
+.nl-hi{animation:nlhi .4s var(--out) both}
+@keyframes nlhi{0%{background:#F1F5FD;border-color:#DBEAFE;color:#475569;transform:none}50%{transform:scale(1.18)}100%{background:#BFDBFE;border-color:#2563EB;color:#1D4ED8;transform:none}}
+.nl-ans{animation:nlans .5s var(--spring) both}
+@keyframes nlans{0%{background:#F1F5FD;border-color:#DBEAFE;color:#475569;transform:none}50%{transform:scale(1.3)}100%{background:#16A34A;border-color:#15803D;color:#FFFFFF;transform:none}}
+.hop{grid-row:1;height:24px;margin:0 18px;border:3px dashed #F59E0B;border-bottom:none;border-radius:40px 40px 0 0;position:relative;animation:blurin .4s var(--out) both}
+.hop b{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-size:18px;color:#C2410C}
+.trihl{opacity:0;animation:trishow 1.3s var(--io) both}
+@keyframes trishow{0%{opacity:0}20%,80%{opacity:.9}100%{opacity:0}}
+.exbadge{opacity:0;animation:fadein .3s var(--out) forwards}
+@keyframes fadein{to{opacity:1}}
+.exnum{width:40px;height:40px;border-radius:20px;background:#EC4899;color:#FFFFFF;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0;animation:countin .35s var(--out) forwards}
+.cow-hl{animation:cowhl .9s var(--io) 3}
+@keyframes cowhl{50%{stroke:#F59E0B;stroke-width:7px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style>
 <style>
@@ -162,15 +185,133 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
     <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
       <div class="scr-in pop-in" style="flex: 1; display: flex; gap: 32px; padding-bottom: 10px">
         <button class="clay" onClick="{{goMath}}" style="flex: 1; border: none; border-radius: 44px; background: linear-gradient(160deg, #3B82F6, #2563EB); color: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
-          <span style="font-size: 120px; font-weight: 900; line-height: 1">1 + 2</span>
+          <span style="font-size: 104px; font-weight: 900; line-height: 1">1 + 2</span>
           <span style="font-size: 52px; font-weight: 900">Toán</span>
           <span style="font-size: 24px; font-weight: 700">Cộng trừ, chẵn lẻ, xếp số</span>
         </button>
         <button class="clay" onClick="{{goSpell}}" style="flex: 1; border: none; border-radius: 44px; background: linear-gradient(160deg, #34D399, #16A34A); color: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
-          <span style="font-size: 120px; font-weight: 900; line-height: 1">a ă â</span>
+          <span style="font-size: 104px; font-weight: 900; line-height: 1">a ă â</span>
           <span style="font-size: 52px; font-weight: 900">Tiếng Việt</span>
           <span style="font-size: 24px; font-weight: 700">Âm, vần, đánh vần</span>
         </button>
+        <button class="clay" onClick="{{goReview}}" style="flex: 1; border: none; border-radius: 44px; background: linear-gradient(160deg, #FDBA74, #F97316); color: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
+          <svg width="112" height="104" viewBox="0 0 24 22" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="18" rx="3" fill="rgba(255,255,255,0.22)"/><path d="M9 2.5h6v3H9z" fill="#FFFFFF"/><path d="M8 11l2.5 2.5L16 8"/><path d="M8 17h8"/></svg>
+          <span style="font-size: 52px; font-weight: 900">Ôn tập</span>
+          <span style="font-size: 24px; font-weight: 700">Bài ôn cuối học kì I</span>
+        </button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isRvList}}" hint-placeholder-val="{{ false }}">
+      <div class="scr-in panel" style="flex: 1; background: #FFFFFF; border-radius: 36px; border: 3px solid #DBEAFE; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px">
+        <div style="font-size: 24px; font-weight: 800; color: #475569">Ôn tập cuối học kì I · Toán lớp 1</div>
+        <div class="pop-in" style="display: flex; flex-direction: column; gap: 18px">
+          <button class="clay" onClick="{{openRv1}}" style="min-height: 150px; border: none; border-radius: 32px; background: linear-gradient(150deg, #FDBA74, #F97316); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 26px; padding: 0 34px; text-align: left">
+            <span style="width: 96px; height: 96px; border-radius: 28px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 900; flex-shrink: 0">1</span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 40px; font-weight: 900">Bài tập 1</span>
+              <span style="font-size: 22px; font-weight: 700">{{rvListSub}}</span>
+              <span style="display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.35); overflow: hidden; margin-top: 4px"><span style="{{rvListBar}}"></span></span>
+            </span>
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <div style="min-height: 110px; border-radius: 32px; border: 3px dashed #CBD5E1; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #94A3B8">Bài tập 2 · sắp có</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isRv}}" hint-placeholder-val="{{ false }}">
+      <div class="scr-in panel" style="flex: 1; min-height: 0; background: #FFFFFF; border-radius: 36px; border: 3px solid #DBEAFE; padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 10px; position: relative">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <span style="font-size: 20px; font-weight: 900; color: #C2410C; background: #FFEDD5; border-radius: 14px; padding: 6px 14px; white-space: nowrap">{{rvHead}}</span>
+          <span style="font-size: 20px; font-weight: 900; color: #2563EB; background: #DBEAFE; border-radius: 14px; padding: 6px 14px; white-space: nowrap">{{rvCount}}</span>
+          <div class="dots" style="flex: 1; display: flex; gap: 3px"><sc-for list="{{rvDots}}" as="d" hint-placeholder-count="36"><span style="{{d.style}}"></span></sc-for></div>
+        </div>
+        <div style="flex: 1; min-height: 0; display: flex; gap: 20px">
+          <div class="q-in" data-k="{{rvKey}}" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+            <div class="baloo" style="font-size: 40px; font-weight: 800; line-height: 1.25; text-align: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; max-width: 100%">
+              <sc-for list="{{rvToks}}" as="t" hint-placeholder-count="3">
+                <sc-if value="{{t.isTxt}}" hint-placeholder-val="{{ true }}"><span>{{t.t}}</span></sc-if>
+                <sc-if value="{{t.isBlank}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; min-width: 84px; height: 56px; border-radius: 14px; border: 3px dashed #F59E0B; background: #FFF7ED"></span></sc-if>
+                <sc-if value="{{t.isSq}}" hint-placeholder-val="{{ false }}"><svg width="46" height="46" viewBox="0 0 46 46" aria-label="hình vuông"><rect x="5" y="5" width="36" height="36" rx="3" fill="#BFDBFE" stroke="#0F172A" stroke-width="3"/></svg></sc-if>
+                <sc-if value="{{t.isCi}}" hint-placeholder-val="{{ false }}"><svg width="46" height="46" viewBox="0 0 46 46" aria-label="hình tròn"><circle cx="23" cy="23" r="18" fill="#FBCFE8" stroke="#0F172A" stroke-width="3"/></svg></sc-if>
+                <sc-if value="{{t.isTr}}" hint-placeholder-val="{{ false }}"><svg width="50" height="46" viewBox="0 0 50 46" aria-label="hình tam giác"><path d="M25 5L46 41H4z" fill="#BBF7D0" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/></svg></sc-if>
+                <sc-if value="{{t.isRe}}" hint-placeholder-val="{{ false }}"><svg width="70" height="46" viewBox="0 0 70 46" aria-label="hình chữ nhật"><rect x="4" y="9" width="62" height="28" rx="3" fill="#FED7AA" stroke="#0F172A" stroke-width="3"/></svg></sc-if>
+              </sc-for>
+            </div>
+            <sc-if value="{{rvLegend}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; gap: 22px; align-items: center; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 20px; padding: 8px 20px; font-size: 32px; font-weight: 900" class="baloo">
+                <span style="display: flex; align-items: center; gap: 6px"><svg width="40" height="40" viewBox="0 0 46 46" aria-label="hình vuông"><rect x="5" y="5" width="36" height="36" rx="3" fill="#BFDBFE" stroke="#0F172A" stroke-width="3"/></svg>= 2</span>
+                <span style="display: flex; align-items: center; gap: 6px"><svg width="40" height="40" viewBox="0 0 46 46" aria-label="hình tròn"><circle cx="23" cy="23" r="18" fill="#FBCFE8" stroke="#0F172A" stroke-width="3"/></svg>= 1</span>
+                <span style="display: flex; align-items: center; gap: 6px"><svg width="44" height="40" viewBox="0 0 50 46" aria-label="hình tam giác"><path d="M25 5L46 41H4z" fill="#BBF7D0" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/></svg>= 8</span>
+                <span style="display: flex; align-items: center; gap: 6px"><svg width="60" height="40" viewBox="0 0 70 46" aria-label="hình chữ nhật"><rect x="4" y="9" width="62" height="28" rx="3" fill="#FED7AA" stroke="#0F172A" stroke-width="3"/></svg>= 3</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{rvHasVis}}" hint-placeholder-val="{{ false }}">
+              <svg width="{{rvVisW}}" height="{{rvVisH}}" viewBox="{{rvVisBox}}" role="img" aria-label="Hình của bài"><sc-for list="{{rvVisEls}}" as="g" hint-placeholder-count="3"><sc-if value="{{g.isPoly}}" hint-placeholder-val="{{ false }}"><polygon points="{{g.pts}}" fill="{{g.fill}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" stroke-linejoin="round" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isCirc}}" hint-placeholder-val="{{ false }}"><circle cx="{{g.cx}}" cy="{{g.cy}}" r="{{g.r}}" fill="{{g.fill}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isEll}}" hint-placeholder-val="{{ false }}"><ellipse cx="{{g.cx}}" cy="{{g.cy}}" rx="{{g.rx}}" ry="{{g.ry}}" fill="{{g.fill}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isRect}}" hint-placeholder-val="{{ false }}"><rect x="{{g.x}}" y="{{g.y}}" width="{{g.w}}" height="{{g.h}}" rx="{{g.rx}}" fill="{{g.fill}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isLine}}" hint-placeholder-val="{{ false }}"><line x1="{{g.x1}}" y1="{{g.y1}}" x2="{{g.x2}}" y2="{{g.y2}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" stroke-linecap="round" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isPath}}" hint-placeholder-val="{{ false }}"><path d="{{g.d}}" fill="{{g.fill}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" stroke-linecap="round" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isText}}" hint-placeholder-val="{{ false }}"><text x="{{g.x}}" y="{{g.y}}" font-size="{{g.size}}" font-weight="900" text-anchor="middle" fill="{{g.fill}}" font-family="Baloo 2, Nunito, sans-serif" class="{{g.cls}}" style="{{g.style}}">{{g.t}}</text></sc-if></sc-for></svg>
+            </sc-if>
+            <sc-if value="{{rvIsMC}}" hint-placeholder-val="{{ true }}">
+              <div class="pop-in" style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center">
+                <sc-for list="{{rvChoices}}" as="c" hint-placeholder-count="4">
+                  <button class="{{c.cls}}" onClick="{{c.pick}}" aria-label="{{c.letter}}. {{c.label}}" style="{{c.style}}">{{c.label}}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{rvIsSort}}" hint-placeholder-val="{{ false }}">
+              <div class="pop-in" style="display: flex; gap: 16px; justify-content: center">
+                <sc-for list="{{rvSortCards}}" as="c" hint-placeholder-count="4">
+                  <button class="{{c.cls}}" onClick="{{c.pick}}" disabled="{{c.gone}}" aria-label="Số {{c.label}}" style="{{c.style}}">{{c.label}}</button>
+                </sc-for>
+              </div>
+              <div style="display: flex; align-items: center; gap: 14px">
+                <span style="font-size: 20px; font-weight: 800; color: #475569; width: 78px; text-align: right">{{rvSortArrow}}</span>
+                <sc-for list="{{rvSortSlots}}" as="sl" hint-placeholder-count="4"><span class="{{sl.cls}}" style="{{sl.style}}">{{sl.v}}</span></sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <sc-if value="{{rvExOn}}" hint-placeholder-val="{{ false }}">
+            <div class="rv-ex" data-k="{{rvExKey}}" style="width: 540px; flex-shrink: 0; background: #FFFBEB; border-radius: 28px; border: 3px solid #FDE68A; padding: 16px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 900; color: #B45309">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="#FDE047" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+                Cô giải thích
+              </div>
+              <sc-for list="{{rvExItems}}" as="e" hint-placeholder-count="2">
+                <sc-if value="{{e.isLine}}" hint-placeholder-val="{{ true }}"><div class="ex-in ex-line baloo" style="{{e.style}}">{{e.text}}</div></sc-if>
+                <sc-if value="{{e.isRow}}" hint-placeholder-val="{{ false }}">
+                  <div class="ex-in" style="{{e.style}}; display: flex; align-items: center; gap: 10px">
+                    <span class="baloo" style="width: 92px; flex-shrink: 0; font-size: 24px; font-weight: 900; text-align: right">{{e.label}}</span>
+                    <span style="display: flex; gap: 4px; flex-wrap: wrap; min-height: 22px"><sc-for list="{{e.dots}}" as="d" hint-placeholder-count="5"><i class="{{d.cls}}" style="{{d.style}}"></i></sc-for></span>
+                    <span class="ex-in ex-note" style="{{e.noteStyle}}">{{e.note}}</span>
+                  </div>
+                </sc-if>
+              </sc-for>
+              <sc-if value="{{rvHasNL}}" hint-placeholder-val="{{ false }}">
+                <div style="display: grid; grid-template-columns: repeat(11, 40px); column-gap: 4px; row-gap: 6px; margin-top: 18px; justify-content: center">
+                  <sc-for list="{{rvNL.hops}}" as="h" hint-placeholder-count="2"><span class="hop" style="{{h.style}}"><b>{{h.label}}</b></span></sc-for>
+                  <sc-for list="{{rvNL.cells}}" as="c" hint-placeholder-count="11"><span class="{{c.cls}}" style="{{c.style}}; grid-row: 2">{{c.n}}</span></sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{rvHasExFig}}" hint-placeholder-val="{{ false }}">
+                <svg width="{{rvExW}}" height="{{rvExH}}" viewBox="{{rvExBox}}" role="img" aria-label="Hình giải thích" style="align-self: center"><sc-for list="{{rvExEls}}" as="g" hint-placeholder-count="3"><sc-if value="{{g.isPoly}}" hint-placeholder-val="{{ false }}"><polygon points="{{g.pts}}" fill="{{g.fill}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" stroke-linejoin="round" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isCirc}}" hint-placeholder-val="{{ false }}"><circle cx="{{g.cx}}" cy="{{g.cy}}" r="{{g.r}}" fill="{{g.fill}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isEll}}" hint-placeholder-val="{{ false }}"><ellipse cx="{{g.cx}}" cy="{{g.cy}}" rx="{{g.rx}}" ry="{{g.ry}}" fill="{{g.fill}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isRect}}" hint-placeholder-val="{{ false }}"><rect x="{{g.x}}" y="{{g.y}}" width="{{g.w}}" height="{{g.h}}" rx="{{g.rx}}" fill="{{g.fill}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isLine}}" hint-placeholder-val="{{ false }}"><line x1="{{g.x1}}" y1="{{g.y1}}" x2="{{g.x2}}" y2="{{g.y2}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" stroke-linecap="round" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isPath}}" hint-placeholder-val="{{ false }}"><path d="{{g.d}}" fill="{{g.fill}}" stroke="{{g.stroke}}" stroke-width="{{g.sw}}" stroke-linecap="round" class="{{g.cls}}" style="{{g.style}}"/></sc-if><sc-if value="{{g.isText}}" hint-placeholder-val="{{ false }}"><text x="{{g.x}}" y="{{g.y}}" font-size="{{g.size}}" font-weight="900" text-anchor="middle" fill="{{g.fill}}" font-family="Baloo 2, Nunito, sans-serif" class="{{g.cls}}" style="{{g.style}}">{{g.t}}</text></sc-if></sc-for></svg>
+              </sc-if>
+              <sc-if value="{{rvHasTriNums}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; gap: 10px; justify-content: center"><sc-for list="{{rvTriNums}}" as="n" hint-placeholder-count="5"><span class="exnum baloo" style="{{n.style}}">{{n.n}}</span></sc-for></div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+        <sc-if value="{{rvShowNext}}" hint-placeholder-val="{{ false }}">
+          <button class="clay q-in" onClick="{{rvNext}}" style="position: absolute; right: 24px; bottom: 20px; height: 84px; padding: 0 34px; border-radius: 28px; border: 3px solid #15803D; background: #16A34A; color: #FFFFFF; font-size: 28px; font-weight: 900; cursor: pointer; z-index: 4">Câu tiếp theo →</button>
+        </sc-if>
+        <sc-if value="{{rvEnd}}" hint-placeholder-val="{{ false }}">
+          <div class="ov-in" style="position: absolute; inset: 0; z-index: 6; border-radius: 34px; background: rgba(255,255,255,0.96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
+            <svg class="star-bounce" width="100" height="100" viewBox="0 0 24 24" fill="#E8A317" stroke="#B07A0C" stroke-width="0.8" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
+            <div style="font-size: 44px; font-weight: 900">Hải Yến làm xong Bài tập 1!</div>
+            <div style="font-size: 26px; font-weight: 800; color: #475569">{{rvEndScore}}</div>
+            <div style="display: flex; gap: 5px; flex-wrap: wrap; max-width: 760px; justify-content: center"><sc-for list="{{rvEndDots}}" as="d" hint-placeholder-count="36"><span style="{{d.style}}"></span></sc-for></div>
+            <button class="clay" onClick="{{goRvList}}" style="height: 84px; padding: 0 40px; border-radius: 28px; border: none; background: #F97316; color: #FFFFFF; font-size: 28px; font-weight: 900; cursor: pointer">Về Ôn tập</button>
+          </div>
+        </sc-if>
       </div>
     </sc-if>
 
@@ -711,7 +852,7 @@ class Component extends DCLogic {
   componentWillUnmount() { this.stopAll(); }
   componentDidMount() {
     try {
-      fetch('audio-vi.json?v=5b38cc3049').then(r => r.json()).then(m => {
+      fetch('audio-vi.json?v=32287ca706').then(r => r.json()).then(m => {
         this.audioData = m; this.setState({ audioReady: 'ok' });
         if (this.pending) { const p = this.pending; this.pending = null; this.speak(p[0], p[1]); }
       }).catch(() => this.setState({ audioReady: 'fail' }));
@@ -1004,13 +1145,14 @@ class Component extends DCLogic {
     for (let n = 1; n <= 10; n++) out.push(this.eoAsk(n), this.eoOk(n), this.eoExplain(n));
     this.cmpPhrases().forEach(x => out.push(x));
     this.praises().forEach(x => out.push(x));
+    this.rvPhrases().forEach(x => out.push(x));
     this.words().forEach(w => { w.steps.forEach(x => out.push(x)); [0, 1, 2].forEach(i => out.push(this.partSay(w, i))); out.push(this.spellOkT(w)); out.push(this.spellNearT(w)); out.push(this.spellAgainT(w)); });
     return Array.from(new Set(out));
   }
   st() {
     return Object.assign({ screen: 'home', stars: 12, hint: 0, done: false, counted: 0, micOpen: false, voice: '', heard: '', say: '',
       mBai: 1, mPart: 'easy', mQ: null, mStep: 1, mPlan: [], mIdx: 0, mScore: 0, mRes: [], mSid: 0, mWrongs: 0, mStepWrongs: [0, 0], mHintMax: 0, mOverlay: '', mGain: 0, mChoices: [], best: this.logBest(), passed: this.logPassed(), unlockAll: false, dashTab: 'overview', dashSrc: 'all', logRev: 0,
-      eoPlan: [], eoIdx: 0, eoPick: '', eoWrong: 0, eoRes: [], eoEnd: false, cPlan: [], cIdx: 0, cWrong: 0, cOk: false, cRes: [], cEnd: false, cPicked: null, placed: [], spellIdx: 0, spellStep: -1, spellOk: false, speed: 'Chậm', gate: '', tol: 1, calm: false, audioReady: '' }, this.state || {});
+      rvIdx: 0, rvRes: [], rvWrong: 0, rvOk: false, rvPicked: '', rvPlaced: [], rvEx: 0, rvEnd: false, eoPlan: [], eoIdx: 0, eoPick: '', eoWrong: 0, eoRes: [], eoEnd: false, cPlan: [], cIdx: 0, cWrong: 0, cOk: false, cRes: [], cEnd: false, cPicked: null, placed: [], spellIdx: 0, spellStep: -1, spellOk: false, speed: 'Chậm', gate: '', tol: 1, calm: false, audioReady: '' }, this.state || {});
   }
   stopAll() {
     if (this.timer) { clearTimeout(this.timer); this.timer = null; }
@@ -1070,8 +1212,10 @@ class Component extends DCLogic {
     const patch = { screen: screen, hint: 0, done: false, counted: 0, micOpen: false, voice: '', heard: '', say: '', eoPick: '', placed: [], spellStep: -1, spellOk: false, gate: (screen === 'parent' && cur.screen === 'dash') || screen === 'dash' ? cur.gate : '' };
     if (screen === 'eo') Object.assign(patch, this.eoNew());
     if (screen === 'sort') Object.assign(patch, this.cmpNew());
+    let say0 = null;
+    if (screen === 'rv') { const r = this.rvEnter(); Object.assign(patch, r.patch); say0 = r.say; }
     this.setState(patch);
-    this.speak(this.defaultSay(Object.assign(this.st(), patch)));
+    this.speak(say0 || this.defaultSay(Object.assign(this.st(), patch)));
   }
   tell(say, extra, onEnd) { this.setState(Object.assign({ say: say }, extra || {})); this.speak(say, onEnd); }
   resetQ(extra) {
@@ -1085,6 +1229,7 @@ class Component extends DCLogic {
     if (s.screen === 'home') return f.home;
     if (s.screen === 'map') return f.map;
     if (s.screen === 'mlist') return ['Con chọn bài nhé. Làm bài 1 rồi đến bài 2.'];
+    if (s.screen === 'rvlist') return [this.rvFixed().rvList];
     if (s.screen === 'add') return s.mQ ? this.mPrompt(s) : '';
     if (s.screen === 'eo') return s.eoPlan.length ? (s.eoEnd ? this.eoSummary(s.eoRes.filter(x => x === 'ok').length) : this.eoAsk(s.eoPlan[s.eoIdx])) : '';
     if (s.screen === 'sort') return s.cPlan.length ? (s.cEnd ? this.cmpSummary(s.cRes.filter(x => x === 'ok').length) : this.cmpAsk(s.cPlan[s.cIdx])) : '';
@@ -1135,6 +1280,335 @@ class Component extends DCLogic {
       oddCls: 'clay' + (s.eoWrong >= 2 && s.eoPick !== 'ok' && (s.eoPlan[s.eoIdx] % 2 === 1) ? ' pulse' : '')
     };
   }
+  // ---------- Ôn tập: Bài tập 1 (theo đề ôn tập cuối học kì I, Toán lớp 1) ----------
+  // Mỗi câu: text (dấu _ là chỗ trống; [sq] [ci] [tr] [re] là hình), ask (lời cô đọc), choices, ans,
+  // ex = các bước giải thích hiện lần lượt: chuỗi = một dòng phép tính; [nhãn, chấm, ghi chú] = một hàng chấm
+  //   chấm: a xanh, b cam, g xanh lá (kết quả), x bị gạch (bớt đi); nl = tia số; fig = hình giải thích.
+  // why = lời giải thích cô đọc; câu cuối của why cũng là lời chốt khi bé làm đúng.
+  rvQs() {
+    if (this.rvCache) return this.rvCache;
+    const D = (n, k) => (k || 'a').repeat(n);
+    const mc = (o) => Object.assign({ kind: 'mc' }, o);
+    const sign = (id, head, l, r, ans, ex, why) => ({ kind: 'mc', id: id, head: head, text: l + ' _ ' + r, full: l + ' ' + ans + ' ' + r, ask: ['Con điền dấu lớn hơn, bé hơn hay bằng: ' + this.spk(l) + ' với ' + this.spk(r) + '.'], choices: ['>', '<', '='], ans: ans, ex: ex, why: why, sign: true });
+    const Q = [
+      mc({ id: 'p1-1a', head: 'Phần 1 · Bài 1a', text: 'Số lớn nhất trong các số: 1, 0, 10, 9 là:', ask: ['Số lớn nhất trong các số 1, 0, 10, 9 là số nào?'], choices: ['0', '9', '10', '1'], ans: '10',
+        ex: [['1', D(1), ''], ['0', '', 'không có chấm'], ['10', D(10, 'g'), 'nhiều nhất'], ['9', D(9), '']],
+        why: ['Mình xếp chấm cho từng số nhé.', 'Số 10 có nhiều chấm nhất.', 'Vậy số lớn nhất là 10.'] }),
+      mc({ id: 'p1-1b', head: 'Phần 1 · Bài 1b', text: 'Số bé nhất trong các số: 7, 2, 5, 3 là:', ask: ['Số bé nhất trong các số 7, 2, 5, 3 là số nào?'], choices: ['7', '0', '2', '3'], ans: '2',
+        ex: [['7', D(7), ''], ['2', D(2, 'g'), 'ít nhất'], ['5', D(5), ''], ['3', D(3), '']],
+        why: ['Mình xếp chấm cho từng số nhé.', 'Số 2 có ít chấm nhất.', 'Vậy số bé nhất là 2.'] }),
+      mc({ id: 'p1-2a', head: 'Phần 1 · Bài 2a', text: 'Số cần điền tiếp vào dãy số 0, 3, 6, _ là:', full: 'Dãy số: 0, 3, 6, 9', ask: ['Số cần điền tiếp vào dãy số 0, 3, 6 là số nào?'], choices: ['7', '8', '9', '10'], ans: '9',
+        nl: { hi: [0, 3, 6], hops: [[0, 3, '+3'], [3, 6, '+3'], [6, 9, '+3']], ans: 9 },
+        why: ['Từ 0 đến 3 là thêm 3. Từ 3 đến 6 cũng thêm 3.', '6 thêm 3 nữa là 9.', 'Vậy số tiếp theo là 9.'] }),
+      mc({ id: 'p1-2b', head: 'Phần 1 · Bài 2b', text: '6 > _ > 4', ask: ['Điền số vào chỗ chấm: 6 lớn hơn số nào, và số đó lớn hơn 4?'], choices: ['4', '5', '6', '7'], ans: '5',
+        nl: { hi: [4, 6], hops: [], ans: 5 },
+        why: ['Số cần tìm bé hơn 6 và lớn hơn 4.', 'Trên tia số, số đứng giữa 4 và 6 là 5.', 'Vậy điền số 5.'] }),
+      mc({ id: 'p1-3a', head: 'Phần 1 · Bài 3a', text: '_ − 8 = 2', ask: ['Điền vào chỗ chấm: số nào trừ 8 bằng 2?'], choices: ['10', '9', '6', '8'], ans: '10',
+        ex: ['2 + 8 = 10', ['10', D(8, 'x') + D(2, 'g'), 'bớt 8 còn 2']],
+        why: ['Số nào bớt đi 8 thì còn 2?', 'Mình lấy 2 cộng 8 bằng 10.', '10 bớt 8 còn 2. Vậy điền số 10.'] }),
+      mc({ id: 'p1-3b', head: 'Phần 1 · Bài 3b', text: '8 − 7 + 4 = _', ask: ['Kết quả phép tính 8 trừ 7 cộng 4 bằng mấy?'], choices: ['6', '7', '8', '5'], ans: '5',
+        ex: ['8 − 7 = 1', ['8', D(7, 'x') + D(1), 'còn 1'], '1 + 4 = 5', ['1 + 4', D(1) + D(4, 'b'), 'được 5']],
+        why: ['Mình tính từ trái sang phải.', '8 trừ 7 bằng 1.', '1 cộng 4 bằng 5. Vậy kết quả là 5.'] }),
+      mc({ id: 'p1-3c', head: 'Phần 1 · Bài 3c', text: '7 = 4 + _', ask: ['Số nào điền vào chỗ chấm: 7 bằng 4 cộng mấy?'], choices: ['2', '3', '4', '5'], ans: '3',
+        ex: [['7', D(4) + D(3, 'b'), '4 thêm 3']],
+        why: ['Có 7 chấm. 4 chấm xanh đã có sẵn.', 'Đếm tiếp các chấm cam: 5, 6, 7. Có 3 chấm.', 'Vậy 7 bằng 4 cộng 3.'] }),
+      sign('p1-4', 'Phần 1 · Bài 4', '6 + 3', '5 + 3', '>', ['6 + 3 = 9', '5 + 3 = 8', ['9', D(9, 'g'), 'nhiều hơn'], ['8', D(8), '']],
+        ['6 cộng 3 bằng 9. 5 cộng 3 bằng 8.', '9 nhiều chấm hơn 8, nên 9 lớn hơn 8.', 'Vậy điền dấu lớn hơn.']),
+      mc({ id: 'p1-5', head: 'Phần 1 · Bài 5', text: 'Hình bên có mấy hình tam giác?', ask: ['Hình bên có mấy hình tam giác?'], choices: ['5', '6', '7', '8'], ans: '5', vis: 'tri', fig: 'tri',
+        why: ['Mình đếm từng hình tam giác nhé.', 'Có 1 hình to, rồi 4 hình nhỏ hơn.', 'Tất cả có 5 hình tam giác.'] }),
+      { kind: 'sort', id: 'p2-1a1', head: 'Phần 2 · Bài 1a', text: 'Sắp xếp các số 8, 6, 0, 9 từ bé đến lớn:', nums: [8, 6, 0, 9], dir: 'up', ask: ['Con xếp các số 8, 6, 0, 9 theo thứ tự từ bé đến lớn nhé. Chạm số bé nhất trước.'],
+        ex: [['0', '', 'không có chấm'], ['6', D(6), ''], ['8', D(8), ''], ['9', D(9), '']],
+        why: ['Mình xếp chấm cho từng số.', 'Số ít chấm nhất đứng đầu: 0, rồi 6, 8, 9.', 'Từ bé đến lớn là: 0, 6, 8, 9.'] },
+      { kind: 'sort', id: 'p2-1a2', head: 'Phần 2 · Bài 1a', text: 'Sắp xếp các số 8, 6, 0, 9 từ lớn đến bé:', nums: [8, 6, 0, 9], dir: 'down', ask: ['Giờ con xếp từ lớn đến bé nhé. Chạm số lớn nhất trước.'],
+        ex: [['9', D(9), ''], ['8', D(8), ''], ['6', D(6), ''], ['0', '', 'không có chấm']],
+        why: ['Số nhiều chấm nhất đứng đầu: 9, rồi 8, 6, 0.', 'Từ lớn đến bé là: 9, 8, 6, 0.'] },
+      mc({ id: 'p2-1b1', head: 'Phần 2 · Bài 1b', text: '6 + 2 = _', ask: ['6 cộng 2 bằng mấy?'], choices: ['7', '8', '9', '6'], ans: '8',
+        ex: [['6 + 2', D(6) + D(2, 'b'), 'được 8']], why: ['6 chấm xanh, thêm 2 chấm cam.', 'Đếm tất cả: 8 chấm.', 'Vậy 6 cộng 2 bằng 8.'] }),
+      mc({ id: 'p2-1b2', head: 'Phần 2 · Bài 1b', text: '1 + 1 + 8 = _', ask: ['1 cộng 1 cộng 8 bằng mấy?'], choices: ['9', '10', '8', '7'], ans: '10',
+        ex: ['1 + 1 = 2', ['1 + 1', D(1) + D(1, 'b'), 'được 2'], '2 + 8 = 10', ['2 + 8', D(2) + D(8, 'b'), 'được 10']],
+        why: ['Mình tính từ trái sang phải.', '1 cộng 1 bằng 2.', '2 cộng 8 bằng 10. Vậy kết quả là 10.'] }),
+      mc({ id: 'p2-1b3', head: 'Phần 2 · Bài 1b', text: '9 − 2 + 1 = _', ask: ['9 trừ 2 cộng 1 bằng mấy?'], choices: ['6', '7', '8', '9'], ans: '8',
+        ex: ['9 − 2 = 7', ['9', D(7) + D(2, 'x'), 'còn 7'], '7 + 1 = 8', ['7 + 1', D(7) + D(1, 'b'), 'được 8']],
+        why: ['Mình tính từ trái sang phải.', '9 trừ 2 bằng 7.', '7 cộng 1 bằng 8. Vậy kết quả là 8.'] }),
+      mc({ id: 'p2-1b4', head: 'Phần 2 · Bài 1b', text: '5 − 0 = _', ask: ['5 trừ 0 bằng mấy?'], choices: ['0', '5', '4', '6'], ans: '5',
+        ex: [['5', D(5, 'g'), 'không bớt chấm nào']], why: ['5 chấm, không bớt chấm nào.', 'Vẫn còn 5 chấm.', 'Vậy 5 trừ 0 bằng 5.'] }),
+      mc({ id: 'p2-1b5', head: 'Phần 2 · Bài 1b', text: '7 − 3 − 2 = _', ask: ['7 trừ 3 trừ 2 bằng mấy?'], choices: ['2', '3', '4', '1'], ans: '2',
+        ex: ['7 − 3 = 4', ['7', D(4) + D(3, 'x'), 'còn 4'], '4 − 2 = 2', ['4', D(2, 'g') + D(2, 'x'), 'còn 2']],
+        why: ['Mình tính từ trái sang phải.', '7 trừ 3 bằng 4.', '4 trừ 2 bằng 2. Vậy kết quả là 2.'] }),
+      mc({ id: 'p2-1b6', head: 'Phần 2 · Bài 1b', text: '5 + 4 − 3 = _', ask: ['5 cộng 4 trừ 3 bằng mấy?'], choices: ['6', '7', '5', '8'], ans: '6',
+        ex: ['5 + 4 = 9', ['5 + 4', D(5) + D(4, 'b'), 'được 9'], '9 − 3 = 6', ['9', D(6, 'g') + D(3, 'x'), 'còn 6']],
+        why: ['Mình tính từ trái sang phải.', '5 cộng 4 bằng 9.', '9 trừ 3 bằng 6. Vậy kết quả là 6.'] }),
+      mc({ id: 'p2-2a', head: 'Phần 2 · Bài 2', text: '8 − _ = 0', ask: ['Điền số: 8 trừ mấy bằng 0?'], choices: ['0', '8', '7', '1'], ans: '8',
+        ex: [['8', D(8, 'x'), 'còn 0']], why: ['Có 8 chấm. Bớt bao nhiêu thì không còn chấm nào?', 'Bớt hết cả 8 chấm thì còn 0.', 'Vậy 8 trừ 8 bằng 0.'] }),
+      mc({ id: 'p2-2b', head: 'Phần 2 · Bài 2', text: '10 − 5 = _', ask: ['Điền số: 10 trừ 5 bằng mấy?'], choices: ['4', '5', '6', '3'], ans: '5',
+        ex: [['10', D(5, 'g') + D(5, 'x'), 'còn 5']], why: ['10 chấm, bớt đi 5 chấm.', 'Đếm số chấm còn lại: 5 chấm.', 'Vậy 10 trừ 5 bằng 5.'] }),
+      mc({ id: 'p2-2c', head: 'Phần 2 · Bài 2', text: '_ + 6 = 2 + 5', ask: ['Điền số: mấy cộng 6 bằng 2 cộng 5?'], choices: ['1', '2', '3', '7'], ans: '1',
+        ex: ['2 + 5 = 7', ['7', D(1, 'b') + D(6), '1 thêm 6']], why: ['Trước hết, 2 cộng 5 bằng 7.', 'Số nào cộng 6 bằng 7? 6 thêm 1 là 7.', 'Vậy điền số 1.'] }),
+      mc({ id: 'p2-2d', head: 'Phần 2 · Bài 2', text: '9 − _ = 2 + 2', ask: ['Điền số: 9 trừ mấy bằng 2 cộng 2?'], choices: ['4', '5', '6', '7'], ans: '5',
+        ex: ['2 + 2 = 4', ['9', D(4, 'g') + D(5, 'x'), 'bớt 5 còn 4']], why: ['Trước hết, 2 cộng 2 bằng 4.', '9 bớt mấy thì còn 4? Bớt 5 thì còn 4.', 'Vậy điền số 5.'] }),
+      sign('p2-3a', 'Phần 2 · Bài 3', '2 + 3', '5', '=', ['2 + 3 = 5', ['5', D(5), ''], ['5', D(5), 'bằng nhau']], ['2 cộng 3 bằng 5.', '5 và 5 bằng nhau.', 'Vậy điền dấu bằng.']),
+      sign('p2-3b', 'Phần 2 · Bài 3', '2 + 7', '9', '=', ['2 + 7 = 9', ['9', D(9), ''], ['9', D(9), 'bằng nhau']], ['2 cộng 7 bằng 9.', '9 và 9 bằng nhau.', 'Vậy điền dấu bằng.']),
+      sign('p2-3c', 'Phần 2 · Bài 3', '5', '4 + 1', '=', ['4 + 1 = 5', ['5', D(5), ''], ['5', D(5), 'bằng nhau']], ['4 cộng 1 bằng 5.', '5 và 5 bằng nhau.', 'Vậy điền dấu bằng.']),
+      sign('p2-3d', 'Phần 2 · Bài 3', '6 − 4', '2 + 1', '<', ['6 − 4 = 2', '2 + 1 = 3', ['2', D(2), 'ít hơn'], ['3', D(3, 'g'), '']], ['6 trừ 4 bằng 2. 2 cộng 1 bằng 3.', '2 ít chấm hơn 3, nên 2 bé hơn 3.', 'Vậy điền dấu bé hơn.']),
+      sign('p2-3e', 'Phần 2 · Bài 3', '8 − 3', '7 − 3', '>', ['8 − 3 = 5', '7 − 3 = 4', ['5', D(5, 'g'), 'nhiều hơn'], ['4', D(4), '']], ['8 trừ 3 bằng 5. 7 trừ 3 bằng 4.', '5 nhiều chấm hơn 4, nên 5 lớn hơn 4.', 'Vậy điền dấu lớn hơn.']),
+      sign('p2-3f', 'Phần 2 · Bài 3', '6 + 0', '7 − 0', '<', ['6 + 0 = 6', '7 − 0 = 7', ['6', D(6), 'ít hơn'], ['7', D(7, 'g'), '']], ['6 cộng 0 bằng 6. 7 trừ 0 bằng 7.', '6 ít chấm hơn 7, nên 6 bé hơn 7.', 'Vậy điền dấu bé hơn.']),
+      mc({ id: 'p2-4a', head: 'Phần 2 · Bài 4a', text: 'Viết phép tính thích hợp với hình:', ask: ['Con nhìn hình các chậu cây và chọn phép tính thích hợp nhé.'], choices: ['3 + 2 = 5', '3 + 3 = 6', '2 + 2 = 4'], ans: '3 + 2 = 5', vis: 'pots', wide: true,
+        ex: [['Cây hoa', D(3), '3 chậu'], ['Cây con', D(2, 'b'), '2 chậu'], ['Tất cả', D(3) + D(2, 'b'), '5 chậu'], '3 + 2 = 5'],
+        why: ['Có 3 chậu cây hoa và 2 chậu cây con.', 'Gộp lại: 3 cộng 2 bằng 5 chậu.', 'Phép tính là 3 cộng 2 bằng 5.'] }),
+      mc({ id: 'p2-4b', head: 'Phần 2 · Bài 4b', text: 'Viết phép tính thích hợp với hình:', ask: ['Con nhìn hình bắp cải và chọn phép tính thích hợp nhé.'], choices: ['4 + 5 = 9', '4 + 4 = 8', '5 − 4 = 1'], ans: '4 + 5 = 9', vis: 'cabbage', wide: true,
+        ex: [['Dưới đất', D(4), '4 bắp'], ['Trên xe', D(5, 'b'), '5 bắp'], ['Tất cả', D(4) + D(5, 'b'), '9 bắp'], '4 + 5 = 9'],
+        why: ['Dưới đất có 4 bắp cải. Trên xe có 5 bắp cải.', 'Gộp lại: 4 cộng 5 bằng 9 bắp cải.', 'Phép tính là 4 cộng 5 bằng 9.'] }),
+      mc({ id: 'p2-5a1', head: 'Phần 2 · Bài 5a', text: 'Mỗi con bò có _ cái chân.', ask: ['Mỗi con bò có mấy cái chân?'], choices: ['2', '4', '3', '1'], ans: '4', vis: 'cow', fig: 'cow-legs',
+        why: ['Mình đếm chân con bò nhé: 1, 2, 3, 4.', 'Con bò có 4 cái chân.'] }),
+      mc({ id: 'p2-5a2', head: 'Phần 2 · Bài 5a', text: 'Mỗi con bò có _ cái tai.', ask: ['Mỗi con bò có mấy cái tai?'], choices: ['1', '2', '3', '4'], ans: '2', vis: 'cow', fig: 'cow-ears',
+        why: ['Mình đếm tai con bò nhé: 1, 2.', 'Con bò có 2 cái tai.'] }),
+      mc({ id: 'p2-5a3', head: 'Phần 2 · Bài 5a', text: 'Mỗi con bò có _ cái đuôi.', ask: ['Mỗi con bò có mấy cái đuôi?'], choices: ['1', '2', '3', '4'], ans: '1', vis: 'cow', fig: 'cow-tail',
+        why: ['Con bò chỉ có 1 cái đuôi ở phía sau.', 'Con bò có 1 cái đuôi.'] }),
+      mc({ id: 'p2-5b1', head: 'Phần 2 · Bài 5b', text: 'Hình bên có _ khối lập phương.', ask: ['Hình bên có mấy khối lập phương?'], choices: ['3', '4', '5', '6'], ans: '4', vis: 'cubes', fig: 'cubes-cube',
+        why: ['Khối lập phương có các mặt đều là hình vuông.', 'Mình đếm: 1, 2, 3, 4.', 'Có 4 khối lập phương.'] }),
+      mc({ id: 'p2-5b2', head: 'Phần 2 · Bài 5b', text: 'Hình bên có _ khối hộp chữ nhật.', ask: ['Hình bên có mấy khối hộp chữ nhật?'], choices: ['2', '3', '4', '5'], ans: '3', vis: 'cubes', fig: 'cubes-box',
+        why: ['Khối hộp chữ nhật dài hơn, có mặt là hình chữ nhật.', 'Mình đếm: 1, 2, 3.', 'Có 3 khối hộp chữ nhật.'] }),
+      mc({ id: 'p2-5c1', head: 'Phần 2 · Bài 5c', text: '[sq] + [sq] = _', legend: true, ask: ['Con nhìn bảng hình. Hình vuông cộng hình vuông bằng mấy?'], choices: ['3', '4', '5', '6'], ans: '4',
+        ex: ['Hình vuông là 2', '2 + 2 = 4', ['2 + 2', D(2) + D(2, 'b'), 'được 4']], why: ['Hình vuông là 2.', '2 cộng 2 bằng 4.'] }),
+      mc({ id: 'p2-5c2', head: 'Phần 2 · Bài 5c', text: '[tr] − [re] = _', legend: true, ask: ['Hình tam giác trừ hình chữ nhật bằng mấy?'], choices: ['4', '5', '6', '11'], ans: '5',
+        ex: ['Tam giác là 8, hình chữ nhật là 3', '8 − 3 = 5', ['8', D(5, 'g') + D(3, 'x'), 'còn 5']], why: ['Hình tam giác là 8. Hình chữ nhật là 3.', '8 trừ 3 bằng 5.'] })
+    ];
+    Q.forEach(q => { q.ok = q.why[q.why.length - 1]; if (!q.full && q.kind === 'mc') q.full = q.text.replace('_', q.ans); });
+    this.rvCache = Q;
+    return Q;
+  }
+  spk(e) { return e.replace(/\+/g, 'cộng').replace(/−/g, 'trừ'); }
+  rvFixed() {
+    return { rvList: 'Con chọn bài ôn tập nhé.', rvIntro: 'Bài tập 1: ôn tập cuối học kì 1. Mình bắt đầu nhé.', rvWrong: 'Chưa đúng rồi. Cô giải thích nhé.',
+      rvLook: 'Con nhìn nút đang sáng nhé.', rvSortGood: 'Đúng rồi, chạm số tiếp theo.', rvEnd: 'Hải Yến làm xong Bài tập 1 rồi! Con giỏi quá!', rvAgain: 'Mình làm lại Bài tập 1 từ đầu nhé.' };
+  }
+  rvPhrases() {
+    const f = this.rvFixed(), out = Object.keys(f).map(k => f[k]);
+    this.rvQs().forEach(q => { q.ask.forEach(x => out.push(x)); q.why.forEach(x => out.push(x)); });
+    return out;
+  }
+  // tiến độ lưu trong máy để bé làm tiếp lần sau
+  rvLoad() { let d = null; try { d = JSON.parse(window.localStorage.getItem('bvh-rv1') || 'null'); } catch (e) {} return d && Array.isArray(d.res) ? d : { idx: 0, res: [] }; }
+  rvSave(idx, res) { try { window.localStorage.setItem('bvh-rv1', JSON.stringify({ idx: idx, res: res })); } catch (e) {} }
+  rvEnter() {
+    let d = this.rvLoad(), pre = [];
+    if (d.idx >= this.rvQs().length) { d = { idx: 0, res: [] }; this.rvSave(0, []); pre = [this.rvFixed().rvAgain]; }
+    else if (d.idx === 0) pre = [this.rvFixed().rvIntro];
+    return { patch: Object.assign({ rvIdx: d.idx, rvRes: d.res, rvEnd: false }, this.rvQReset()), say: pre.concat(this.rvQs()[d.idx].ask) };
+  }
+  rvQReset() { return { rvWrong: 0, rvOk: false, rvPicked: '', rvPlaced: [], rvEx: 0 }; }
+  rvCur(s) { return this.rvQs()[s.rvIdx] || null; }
+  rvSortOrder(q) { return q.nums.slice().sort((x, y) => q.dir === 'up' ? x - y : y - x); }
+  rvSolved(s, q) {
+    const ch = this.cheerUp(s.rvIdx === this.rvQs().length - 1);
+    const res = s.rvRes.concat([s.rvWrong ? 'help' : 'ok']);
+    this.rvSave(s.rvIdx, res);
+    this.tell([ch.word, q.ok], Object.assign({ rvOk: true, rvRes: res }, ch.patch));
+  }
+  rvWrongPick(s, q, label) {
+    const w = s.rvWrong + 1;
+    const say = w === 1 ? [this.rvFixed().rvWrong].concat(q.why) : [this.rvFixed().rvLook];
+    this.tell(say, { rvWrong: w, rvPicked: label + '#' + w, rvEx: w === 1 ? (s.rvEx || 0) + 1 : s.rvEx });
+  }
+  rvPick(label) {
+    const s = this.st(), q = this.rvCur(s);
+    if (!q || s.rvOk || s.rvEnd || q.kind !== 'mc') return;
+    if (label === q.ans) this.rvSolved(s, q); else this.rvWrongPick(s, q, label);
+  }
+  rvPickNum(n) {
+    const s = this.st(), q = this.rvCur(s);
+    if (!q || s.rvOk || s.rvEnd || q.kind !== 'sort' || s.rvPlaced.indexOf(n) >= 0) return;
+    const order = this.rvSortOrder(q), want = order[s.rvPlaced.length];
+    if (n !== want) { this.rvWrongPick(s, q, String(n)); return; }
+    const placed = s.rvPlaced.concat([n]);
+    if (placed.length === order.length) { this.setState({ rvPlaced: placed }); this.rvSolved(this.st(), q); }
+    else { this.setState({ rvPlaced: placed, rvPicked: '' }); this.speak([this.W(n)]); }
+  }
+  rvNext() {
+    const s = this.st();
+    if (!s.rvOk) return;
+    const nx = s.rvIdx + 1;
+    this.rvSave(nx, s.rvRes);
+    if (nx >= this.rvQs().length) {
+      const ch = this.cheerUp(true);
+      this.tell([this.rvFixed().rvEnd], Object.assign({ rvEnd: true, rvIdx: nx, stars: s.stars + 1 }, ch.patch));
+      return;
+    }
+    this.stopAll();
+    this.tell(this.rvQs()[nx].ask, Object.assign({ rvIdx: nx }, this.rvQReset()));
+  }
+  // ---- hình vẽ: danh sách phần tử SVG (đa giác, tròn, chữ...) để một khung SVG chung vẽ ra ----
+  rvIso(o, k) { return (X, Y, Z) => [Math.round((o[0] + (X - Y) * 0.866 * k) * 10) / 10, Math.round((o[1] + (X + Y) * 0.5 * k - Z * k) * 10) / 10]; }
+  rvPrism(P, X, Y, Z, a, b, c, col) {
+    const pts = arr => arr.map(p => P(p[0], p[1], p[2]).join(',')).join(' ');
+    const st = '#0F172A';
+    return [
+      { k: 'poly', pts: pts([[X, Y, Z + c], [X + a, Y, Z + c], [X + a, Y + b, Z + c], [X, Y + b, Z + c]]), fill: col[0], stroke: st, sw: 2 },
+      { k: 'poly', pts: pts([[X + a, Y, Z], [X + a, Y + b, Z], [X + a, Y + b, Z + c], [X + a, Y, Z + c]]), fill: col[1], stroke: st, sw: 2 },
+      { k: 'poly', pts: pts([[X, Y + b, Z], [X + a, Y + b, Z], [X + a, Y + b, Z + c], [X, Y + b, Z + c]]), fill: col[2], stroke: st, sw: 2 }
+    ];
+  }
+  rvBadge(x, y, n, delay, col) {
+    const st = 'animation-delay: ' + delay.toFixed(2) + 's';
+    return [{ k: 'circ', cx: x, cy: y, r: 15, fill: col || '#EC4899', stroke: '#FFFFFF', sw: 3, cls: 'exbadge', style: st },
+      { k: 'text', x: x, y: y + 7, t: String(n), size: 20, fill: '#FFFFFF', cls: 'exbadge', style: st }];
+  }
+  rvFig(name, explain) {
+    const E = [], T = (i) => 0.5 + i * 0.9;
+    if (name === 'tri') {
+      const A = [20, 12], B = [20, 196], C = [284, 196], Dp = [172, 196], Ep = [172, 12 + (172 - 20) * (184 / 264)];
+      const p = arr => arr.map(x => x.map(v => Math.round(v)).join(',')).join(' ');
+      if (explain) {
+        const tris = [[A, B, C], [A, B, Dp], [A, Dp, C], [A, Dp, Ep], [Ep, Dp, C]], cols = ['#93C5FD', '#FDBA74', '#86EFAC', '#F9A8D4', '#FDE047'];
+        tris.forEach((t, i) => E.push({ k: 'poly', pts: p(t), fill: cols[i], stroke: 'none', cls: 'trihl', style: 'animation-delay: ' + (0.4 + i * 1.3).toFixed(1) + 's' }));
+      }
+      E.push({ k: 'poly', pts: p([A, B, C]), fill: 'none', stroke: '#0F172A', sw: 4 });
+      E.push({ k: 'line', x1: A[0], y1: A[1], x2: Dp[0], y2: Dp[1], stroke: '#0F172A', sw: 4 });
+      E.push({ k: 'line', x1: Ep[0], y1: Math.round(Ep[1]), x2: Dp[0], y2: Dp[1], stroke: '#0F172A', sw: 4 });
+      return { box: '0 0 304 210', w: explain ? 330 : 300, h: explain ? 228 : 207, els: E };
+    }
+    if (name === 'pots') {
+      E.push({ k: 'rect', x: 12, y: 160, w: 436, h: 16, rx: 4, fill: '#78716C' }, { k: 'rect', x: 40, y: 176, w: 14, h: 24, fill: '#57534E' }, { k: 'rect', x: 406, y: 176, w: 14, h: 24, fill: '#57534E' });
+      for (let i = 0; i < 5; i++) {
+        const x = 26 + i * 84, flower = i % 2 === 0;
+        if (flower) {
+          E.push({ k: 'line', x1: x + 34, y1: 118, x2: x + 34, y2: 84, stroke: '#78350F', sw: 5 });
+          E.push({ k: 'circ', cx: x + 34, cy: 58, r: 32, fill: '#65A30D', stroke: '#3F6212', sw: 2 });
+          [[-14, -10], [10, -16], [16, 6], [-6, 10], [-18, 10], [2, -2]].forEach(d => E.push({ k: 'circ', cx: x + 34 + d[0], cy: 58 + d[1], r: 5, fill: '#F472B6' }));
+        } else {
+          E.push({ k: 'line', x1: x + 34, y1: 118, x2: x + 34, y2: 82, stroke: '#4D7C0F', sw: 4 });
+          E.push({ k: 'ell', cx: x + 24, cy: 92, rx: 11, ry: 6, fill: '#84CC16' }, { k: 'ell', cx: x + 44, cy: 86, rx: 11, ry: 6, fill: '#84CC16' }, { k: 'ell', cx: x + 34, cy: 78, rx: 6, ry: 9, fill: '#84CC16' });
+        }
+        E.push({ k: 'poly', pts: [[x, 116], [x + 68, 116], [x + 60, 160], [x + 8, 160]].map(q => q.join(',')).join(' '), fill: '#C2410C', stroke: '#7C2D12', sw: 2 });
+        if (explain) E.push.apply(E, this.rvBadge(x + 34, 140, flower ? i / 2 + 1 : (i + 1) / 2, flower ? T(i / 2) : T(3 + (i - 1) / 2), flower ? '#2563EB' : '#F59E0B'));
+      }
+      return { box: '0 0 460 204', w: 430, h: 191, els: E };
+    }
+    if (name === 'cabbage') {
+      E.push({ k: 'rect', x: 0, y: 186, w: 460, h: 8, rx: 4, fill: '#A8A29E' });
+      const cab = (cx, cy, n, d, col) => { E.push({ k: 'circ', cx: cx, cy: cy, r: 21, fill: '#4D7C0F', stroke: '#365314', sw: 2 }, { k: 'circ', cx: cx, cy: cy, r: 12, fill: '#A3E635' }, { k: 'path', d: 'M' + (cx - 12) + ' ' + cy + ' Q' + cx + ' ' + (cy - 14) + ' ' + (cx + 12) + ' ' + cy, stroke: '#365314', sw: 2, fill: 'none' }); if (explain) E.push.apply(E, this.rvBadge(cx, cy - 26, n, d, col)); };
+      [[34, 164], [78, 164], [122, 164], [56, 128]].forEach((c, i) => cab(c[0], c[1], i + 1, T(i), '#2563EB'));
+      E.push({ k: 'poly', pts: '214,124 418,124 398,172 234,172', fill: '#A16207', stroke: '#713F12', sw: 3 }, { k: 'line', x1: 418, y1: 128, x2: 452, y2: 104, stroke: '#713F12', sw: 5 }, { k: 'circ', cx: 316, cy: 178, r: 14, fill: '#57534E', stroke: '#1C1917', sw: 3 });
+      [[246, 110], [290, 110], [334, 110], [378, 110], [312, 76]].forEach((c, i) => cab(c[0], c[1], i + 1, T(4 + i), '#F59E0B'));
+      return { box: '0 0 460 200', w: 430, h: 187, els: E };
+    }
+    if (name === 'cow') {
+      const part = explain ? name : '', hl = k => explain && explain === k ? 'cow-hl' : '';
+      E.push({ k: 'path', d: 'M262 78 Q292 96 284 146', stroke: '#0F172A', sw: 5, fill: 'none', cls: hl('tail') }, { k: 'ell', cx: 284, cy: 152, rx: 8, ry: 11, fill: '#0F172A', cls: hl('tail') });
+      [[96, 0], [126, 1], [216, 2], [244, 3]].forEach(l => E.push({ k: 'rect', x: l[0], y: 128, w: 18, h: 60, rx: 6, fill: '#F8FAFC', stroke: '#0F172A', sw: 3, cls: hl('legs') }, { k: 'rect', x: l[0], y: 178, w: 18, h: 12, rx: 3, fill: '#44403C', cls: hl('legs') }));
+      E.push({ k: 'rect', x: 84, y: 54, w: 186, h: 92, rx: 40, fill: '#F8FAFC', stroke: '#0F172A', sw: 3 });
+      E.push({ k: 'ell', cx: 150, cy: 84, rx: 26, ry: 18, fill: '#1F2937' }, { k: 'ell', cx: 222, cy: 112, rx: 20, ry: 14, fill: '#1F2937' }, { k: 'ell', cx: 112, cy: 120, rx: 12, ry: 9, fill: '#1F2937' });
+      E.push({ k: 'ell', cx: 30, cy: 42, rx: 18, ry: 9, fill: '#F8FAFC', stroke: '#0F172A', sw: 3, cls: hl('ears') }, { k: 'ell', cx: 108, cy: 42, rx: 18, ry: 9, fill: '#F8FAFC', stroke: '#0F172A', sw: 3, cls: hl('ears') });
+      E.push({ k: 'path', d: 'M50 34 Q44 14 54 8', stroke: '#A8A29E', sw: 6, fill: 'none' }, { k: 'path', d: 'M88 34 Q94 14 84 8', stroke: '#A8A29E', sw: 6, fill: 'none' });
+      E.push({ k: 'ell', cx: 69, cy: 66, rx: 34, ry: 34, fill: '#F8FAFC', stroke: '#0F172A', sw: 3 }, { k: 'ell', cx: 69, cy: 90, rx: 26, ry: 16, fill: '#FBCFE8', stroke: '#0F172A', sw: 3 });
+      E.push({ k: 'circ', cx: 56, cy: 60, r: 5, fill: '#0F172A' }, { k: 'circ', cx: 82, cy: 60, r: 5, fill: '#0F172A' }, { k: 'circ', cx: 61, cy: 91, r: 3, fill: '#9D174D' }, { k: 'circ', cx: 77, cy: 91, r: 3, fill: '#9D174D' });
+      if (explain === 'legs') [105, 135, 225, 253].forEach((x, i) => E.push.apply(E, this.rvBadge(x, 206, i + 1, T(i))));
+      if (explain === 'ears') [[22, 22], [116, 22]].forEach((p, i) => E.push.apply(E, this.rvBadge(p[0], p[1], i + 1, T(i))));
+      if (explain === 'tail') E.push.apply(E, this.rvBadge(302, 128, 1, T(0)));
+      return { box: '0 0 320 224', w: explain ? 320 : 300, h: explain ? 224 : 210, els: E, part: part };
+    }
+    if (name === 'cubes') {
+      const P1 = this.rvIso([100, 150], 44), P2 = this.rvIso([300, 150], 40);
+      const blue = ['#BFDBFE', '#60A5FA', '#2563EB'], org = ['#FED7AA', '#FB923C', '#C2410C'];
+      [[0, 0, 0], [1, 0, 0], [2, 0, 0], [1, 0, 1]].forEach(c => E.push.apply(E, this.rvPrism(P1, c[0], c[1], c[2], 1, 1, 1, blue)));
+      E.push.apply(E, this.rvPrism(P2, 0, 0, 0, 2.2, 0.9, 0.55, org));
+      E.push.apply(E, this.rvPrism(P2, 2.5, 0, 0, 1.5, 0.8, 0.5, org));
+      E.push.apply(E, this.rvPrism(P2, 0.5, 0.15, 0.55, 0.6, 0.6, 1.5, org));
+      const ball = P2(3.25, 0.4, 0.5);
+      E.push({ k: 'circ', cx: ball[0], cy: ball[1] - 17, r: 17, fill: '#EF4444', stroke: '#0F172A', sw: 2 }, { k: 'circ', cx: ball[0] - 6, cy: ball[1] - 23, r: 4, fill: '#FECACA' });
+      if (explain === 'cube') [P1(0.5, 1, 0.5), P1(1.5, 1, 0.5), P1(2.5, 1, 0.5), P1(1.5, 0.5, 2)].forEach((p, i) => E.push.apply(E, this.rvBadge(p[0], p[1], i + 1, T(i), '#2563EB')));
+      if (explain === 'box') [P2(1.1, 0.9, 0.28), P2(3.25, 0.8, 0.25), P2(0.8, 0.75, 1.3)].forEach((p, i) => E.push.apply(E, this.rvBadge(p[0], p[1], i + 1, T(i), '#C2410C')));
+      return { box: '48 62 404 200', w: explain ? 480 : 404, h: explain ? 238 : 200, els: E };
+    }
+    return null;
+  }
+  rvSvgEls(els) {
+    return els.map(e => Object.assign({ isPoly: e.k === 'poly', isCirc: e.k === 'circ', isEll: e.k === 'ell', isRect: e.k === 'rect', isLine: e.k === 'line', isPath: e.k === 'path', isText: e.k === 'text', cls: '', style: '', stroke: 'none', sw: 0, fill: 'none', rx: 0 }, e));
+  }
+  // dòng chữ có chỗ trống và hình (để vẽ đề bài)
+  rvToks(text, fill) {
+    return text.split(/(_|\[sq\]|\[ci\]|\[tr\]|\[re\])/).filter(x => x !== '').map(x => ({
+      isTxt: !/^(_|\[sq\]|\[ci\]|\[tr\]|\[re\])$/.test(x), t: x, isBlank: x === '_' && !fill, isFill: x === '_' && !!fill, fill: fill || '',
+      isSq: x === '[sq]', isCi: x === '[ci]', isTr: x === '[tr]', isRe: x === '[re]'
+    }));
+  }
+  rvExItems(q) {
+    const out = []; let t = 0.35;
+    const col = { a: '#2563EB', b: '#F59E0B', g: '#16A34A', x: '#93C5FD' };
+    (q.ex || []).forEach(it => {
+      if (typeof it === 'string') { out.push({ isLine: true, isRow: false, text: it, style: 'animation-delay: ' + t.toFixed(2) + 's' }); t += 0.9; return; }
+      const codes = it[1].split(''), dots = [];
+      let xs = 0; const xStart = t + 0.2 + codes.length * 0.08 + 0.25;
+      codes.forEach((c, i) => {
+        const st = 'background: ' + col[c] + '; animation-delay: ' + (t + 0.2 + i * 0.08).toFixed(2) + 's' + (c === 'x' ? '; --xd: ' + (xStart + (xs++) * 0.14).toFixed(2) + 's' : '');
+        dots.push({ cls: 'exd' + (c === 'x' ? ' x' : ''), style: st });
+      });
+      const end = codes.some(c => c === 'x') ? xStart + xs * 0.14 : t + 0.2 + codes.length * 0.08;
+      out.push({ isLine: false, isRow: true, label: it[0], dots: dots, note: it[2], style: 'animation-delay: ' + t.toFixed(2) + 's', noteStyle: 'animation-delay: ' + (end + 0.1).toFixed(2) + 's' });
+      t = end + 0.55;
+    });
+    return out;
+  }
+  rvNumLine(q) {
+    const nl = q.nl; if (!nl) return null;
+    const hiAt = {}; nl.hi.forEach((n, i) => { hiAt[n] = 0.4 + i * 0.7; });
+    const ansAt = 0.4 + Math.max(nl.hi.length, nl.hops.length) * 0.7 + 0.3;
+    const cells = []; for (let n = 0; n <= 10; n++) {
+      const isAns = n === nl.ans, d = isAns ? ansAt : hiAt[n];
+      cells.push({ n: n, cls: 'nlc' + (d !== undefined ? (isAns ? ' nl-ans' : ' nl-hi') : ''), style: d !== undefined ? 'animation-delay: ' + d.toFixed(2) + 's' : '' });
+    }
+    const hops = nl.hops.map((h, i) => ({ label: h[2], style: 'grid-column: ' + (h[0] + 1) + ' / ' + (h[1] + 2) + '; animation-delay: ' + (0.75 + i * 0.7).toFixed(2) + 's' }));
+    return { cells: cells, hops: hops, hasHops: hops.length > 0 };
+  }
+  rvView(s) {
+    const Q = this.rvQs(), q = this.rvCur(s) || Q[0], n = Q.length;
+    const res = s.rvRes || [], firstOk = res.filter(x => x === 'ok').length;
+    const help = s.rvWrong > 0 && !s.rvOk;
+    const wrongLabel = (s.rvPicked || '').split('#')[0], wrongKey = (s.rvPicked || '').split('#')[1] || '0';
+    const choiceBtn = (label, isAns) => {
+      let cls = 'clay';
+      if (!s.rvOk && wrongLabel === label) cls += ' wig' + (Number(wrongKey) % 2);
+      if (help && isAns) cls += ' pulse';
+      if (s.rvOk && isAns) cls += ' right-pop';
+      const bg = s.rvOk && isAns ? '#16A34A' : '#FFFFFF', fg = s.rvOk && isAns ? '#FFFFFF' : '#0F172A';
+      const bd = help && isAns ? '5px solid #F59E0B' : s.rvOk && isAns ? '3px solid #15803D' : '3px solid #DBEAFE';
+      const w = q.wide ? 'min-width: 210px; padding: 0 22px; font-size: 38px' : q.sign ? 'width: 116px; font-size: 60px' : 'width: 116px; font-size: 52px';
+      return { label: label, cls: cls, style: w + '; height: 104px; border-radius: 28px; border: ' + bd + '; background: ' + bg + '; color: ' + fg + '; font-weight: 900; cursor: pointer; font-family: \'Baloo 2\', \'Nunito\', sans-serif',
+        pick: () => this.rvPick(label) };
+    };
+    const choices = q.kind === 'mc' ? q.choices.map((c, i) => Object.assign(choiceBtn(c, c === q.ans), { letter: 'ABCD'[i] })) : [];
+    let sortCards = [], sortSlots = [];
+    if (q.kind === 'sort') {
+      const order = this.rvSortOrder(q), placed = s.rvPlaced || [], want = order[placed.length];
+      sortCards = q.nums.map(v => {
+        const used = placed.indexOf(v) >= 0, b = choiceBtn(String(v), help && v === want);
+        return Object.assign(b, { gone: used, style: b.style.replace('width: 116px', 'width: 100px') + (used ? '; opacity: 0.25' : ''), pick: () => this.rvPickNum(v) });
+      });
+      sortSlots = order.map((v, i) => ({ v: placed[i] !== undefined ? String(placed[i]) : '', cls: placed[i] !== undefined ? 'right-pop' : '', style: 'width: 84px; height: 88px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; font-family: \'Baloo 2\', sans-serif; ' + (placed[i] !== undefined ? 'background: #DCFCE7; border: 3px solid #16A34A; color: #15803D' : 'background: #F1F5FD; border: 3px dashed #93C5FD; color: #93C5FD') }));
+    }
+    const vis = q.vis ? this.rvFig(q.vis, '') : null;
+    const fp = (q.fig || '').split('-');
+    const exFig = s.rvEx && q.fig ? this.rvFig(fp[0], fp[1] || 'all') : null;
+    const nl = s.rvEx ? this.rvNumLine(q) : null;
+    const triNums = s.rvEx && q.fig === 'tri' ? [1, 2, 3, 4, 5].map(i => ({ n: i, style: 'animation-delay: ' + (0.4 + (i - 1) * 1.3).toFixed(1) + 's' })) : [];
+    const dots = Array.from({ length: n }, (x, i) => ({ style: 'flex: 1; height: 12px; border-radius: 6px; background: ' + (res[i] === 'ok' ? '#16A34A' : res[i] === 'help' ? '#F59E0B' : i === s.rvIdx ? '#2563EB' : '#E2E8F0') }));
+    return {
+      rvHead: q.head, rvCount: 'Câu ' + Math.min(s.rvIdx + 1, n) + '/' + n, rvDots: dots, rvKey: 'rv' + s.rvIdx,
+      rvToks: this.rvToks(s.rvOk && q.kind === 'mc' ? q.full : q.text, ''), rvLegend: !!q.legend,
+      rvIsMC: q.kind === 'mc', rvIsSort: q.kind === 'sort', rvChoices: choices, rvSortCards: sortCards, rvSortSlots: sortSlots, rvSortArrow: q.dir === 'up' ? 'bé → lớn' : 'lớn → bé',
+      rvHasVis: !!vis, rvVisBox: vis ? vis.box : '0 0 10 10', rvVisW: vis ? vis.w : 0, rvVisH: vis ? vis.h : 0, rvVisEls: vis ? this.rvSvgEls(vis.els) : [],
+      rvExOn: !!s.rvEx && !s.rvEnd, rvExKey: 'ex' + s.rvIdx + '-' + (s.rvEx || 0), rvExItems: s.rvEx ? this.rvExItems(q) : [],
+      rvHasNL: !!nl, rvNL: nl || { cells: [], hops: [], hasHops: false },
+      rvHasExFig: !!exFig, rvExBox: exFig ? exFig.box : '0 0 10 10', rvExW: exFig ? exFig.w : 0, rvExH: exFig ? exFig.h : 0, rvExEls: exFig ? this.rvSvgEls(exFig.els) : [],
+      rvTriNums: triNums, rvHasTriNums: triNums.length > 0,
+      rvShowNext: !!s.rvOk && !s.rvEnd, rvNext: () => this.rvNext(), rvEnd: !!s.rvEnd,
+      rvEndScore: 'Đúng ngay ' + firstOk + '/' + n + ' câu', rvEndDots: Q.map((x, i) => ({ style: 'width: 14px; height: 14px; border-radius: 7px; background: ' + (res[i] === 'ok' ? '#16A34A' : res[i] === 'help' ? '#F59E0B' : '#E2E8F0') })),
+      rvListSub: (() => { const d = this.rvLoad(); return d.idx >= n ? 'Đã xong · đúng ngay ' + d.res.filter(x => x === 'ok').length + '/' + n + ' câu · chạm để làm lại' : d.idx > 0 ? 'Đang làm: câu ' + (d.idx + 1) + '/' + n : n + ' câu · Phần 1 trắc nghiệm, Phần 2 tự luận'; })(),
+      rvListBar: (() => { const d = this.rvLoad(); return 'display: block; height: 100%; border-radius: 6px; background: #F59E0B; width: ' + Math.round(Math.min(d.idx, n) / n * 100) + '%'; })(),
+      goReview: () => this.go('rvlist'), openRv1: () => this.go('rv'), goRvList: () => this.go('rvlist')
+    };
+  }
+
   // ---------- Số chẵn, số lẻ: mỗi phiên 10 câu (số 1–10, thứ tự ngẫu nhiên) ----------
   eoCount() { return 10; }
   eoAsk(n) { return 'Số ' + n + ' là số chẵn hay số lẻ?'; }
@@ -1460,8 +1934,8 @@ class Component extends DCLogic {
     const s = this.st();
     const sayRaw = s.say || this.defaultSay(s);
     const say = this.sayText(sayRaw);
-    const titles = { home: 'Bé Vui Học', map: 'Toán', mlist: 'Cộng và trừ trong phạm vi 10', add: 'Bài ' + s.mBai + ': ' + this.bai(s.mBai).name, eo: 'Số chẵn, số lẻ', sort: 'So sánh, xếp số', spell: 'Tiếng Việt · Vần an', parent: 'Khu người lớn', dash: 'Bảng kết quả học tập · Cộng và trừ' };
-    const back = { map: 'home', mlist: 'map', add: 'mlist', eo: 'map', sort: 'map', spell: 'home', parent: 'home', dash: 'parent' };
+    const titles = { rvlist: 'Ôn tập', rv: 'Bài tập 1 · Ôn tập cuối học kì I', home: 'Bé Vui Học', map: 'Toán', mlist: 'Cộng và trừ trong phạm vi 10', add: 'Bài ' + s.mBai + ': ' + this.bai(s.mBai).name, eo: 'Số chẵn, số lẻ', sort: 'So sánh, xếp số', spell: 'Tiếng Việt · Vần an', parent: 'Khu người lớn', dash: 'Bảng kết quả học tập · Cộng và trừ' };
+    const back = { rvlist: 'home', rv: 'rvlist', map: 'home', mlist: 'map', add: 'mlist', eo: 'map', sort: 'map', spell: 'home', parent: 'home', dash: 'parent' };
     const seg = (on, w) => 'min-height: 44px; ' + (w ? 'flex: 1; ' : '') + 'padding: 0 14px; border-radius: 12px; border: 2px solid ' + (on ? '#2563EB' : '#D5DEEA') + '; background: ' + (on ? '#2563EB' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0F172A') + '; font-size: 16px; font-weight: 800; cursor: pointer';
     const chip = (bg, fg) => 'font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 10px; background: ' + bg + '; color: ' + fg + '; white-space: nowrap';
     const passedIn = ids => ids.filter(i => s.passed[i]).length;
@@ -1531,7 +2005,7 @@ class Component extends DCLogic {
 
     return Object.assign({
       title: titles[s.screen], stars: s.stars, say: say,
-      hasBack: s.screen !== 'home', isHome: s.screen === 'home', isMap: s.screen === 'map', isMList: s.screen === 'mlist', isAdd: s.screen === 'add', isEO: s.screen === 'eo', isSort: s.screen === 'sort', isSpell: s.screen === 'spell',
+      hasBack: s.screen !== 'home', isHome: s.screen === 'home', isRvList: s.screen === 'rvlist', isRv: s.screen === 'rv', isMap: s.screen === 'map', isMList: s.screen === 'mlist', isAdd: s.screen === 'add', isEO: s.screen === 'eo', isSort: s.screen === 'sort', isSpell: s.screen === 'spell',
       isGate: s.screen === 'parent' && s.gate !== 'ok', isParent: s.screen === 'parent' && s.gate === 'ok', showMascot: s.screen !== 'parent' && s.screen !== 'dash', isDash: s.screen === 'dash',
       goBack: () => this.go(back[s.screen] || 'home'), goMath: () => this.go('map'), eoToSort: () => this.go('sort'), goSpell: () => this.go('spell'), goParent: () => this.go('parent'),
       replay: () => this.speak(sayRaw),
@@ -1546,7 +2020,7 @@ class Component extends DCLogic {
       gateChoices: gateChoices, gateMsg: s.gate === 'no' ? 'Chưa đúng, thử lại nhé.' : '',
       skills: skills, adultSess: [['math', 'Cộng và trừ', 'Bài ' + (this.baiDefs().map(b => b.id).find(i => !s.passed[i] && this.mUnlocked(s, i)) || s.mBai || 1) + ' · 10 câu mới'], ['eo', 'Số chẵn, số lẻ', '10 câu mới'], ['sort', 'So sánh, xếp số', '9 câu mới']].map(x => ({ label: x[1], sub: x[2], pick: () => this.adultNew(x[0]) })), tols: tols, tolNote: tolNotes[s.tol], calm: s.calm, toggleCalm: () => this.setState({ calm: !s.calm }),
       calmLabel: s.calm ? 'Bật' : 'Tắt', calmPill: 'font-size: 14px; font-weight: 900; padding: 4px 12px; border-radius: 10px; background: ' + (s.calm ? '#1F7A45' : '#D5DEEA') + '; color: ' + (s.calm ? '#FFFFFF' : '#0F172A')
-    }, this.mathView(s, seg, chip), this.dashView(s, chip), this.eoSortView(s), this.cheerView(s));
+    }, this.mathView(s, seg, chip), this.dashView(s, chip), this.eoSortView(s), this.cheerView(s), this.rvView(s));
   }
 }
 
