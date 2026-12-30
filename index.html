@@ -215,7 +215,24 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
             </span>
             <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
           </button>
-          <div style="min-height: 110px; border-radius: 32px; border: 3px dashed #CBD5E1; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #94A3B8">Bài tập 2 · sắp có</div>
+          <button class="clay" onClick="{{openRv2}}" style="min-height: 150px; border: none; border-radius: 32px; background: linear-gradient(150deg, #A5B4FC, #6366F1); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 26px; padding: 0 34px; text-align: left">
+            <span style="width: 96px; height: 96px; border-radius: 28px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 900; flex-shrink: 0">2</span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 40px; font-weight: 900">Bài tập 2</span>
+              <span style="font-size: 22px; font-weight: 700">{{rvListSub2}}</span>
+              <span style="display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.35); overflow: hidden; margin-top: 4px"><span style="{{rvListBar2}}"></span></span>
+            </span>
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <button class="clay" onClick="{{openRv3}}" style="min-height: 150px; border: none; border-radius: 32px; background: linear-gradient(150deg, #6EE7B7, #059669); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 26px; padding: 0 34px; text-align: left">
+            <span style="width: 96px; height: 96px; border-radius: 28px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 900; flex-shrink: 0">3</span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 40px; font-weight: 900">Bài tập 3</span>
+              <span style="font-size: 22px; font-weight: 700">{{rvListSub3}}</span>
+              <span style="display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.35); overflow: hidden; margin-top: 4px"><span style="{{rvListBar3}}"></span></span>
+            </span>
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
         </div>
       </div>
     </sc-if>
@@ -241,10 +258,10 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
             </div>
             <sc-if value="{{rvLegend}}" hint-placeholder-val="{{ false }}">
               <div style="display: flex; gap: 22px; align-items: center; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 20px; padding: 8px 20px; font-size: 32px; font-weight: 900" class="baloo">
-                <span style="display: flex; align-items: center; gap: 6px"><svg width="40" height="40" viewBox="0 0 46 46" aria-label="hình vuông"><rect x="5" y="5" width="36" height="36" rx="3" fill="#BFDBFE" stroke="#0F172A" stroke-width="3"/></svg>= 2</span>
-                <span style="display: flex; align-items: center; gap: 6px"><svg width="40" height="40" viewBox="0 0 46 46" aria-label="hình tròn"><circle cx="23" cy="23" r="18" fill="#FBCFE8" stroke="#0F172A" stroke-width="3"/></svg>= 1</span>
-                <span style="display: flex; align-items: center; gap: 6px"><svg width="44" height="40" viewBox="0 0 50 46" aria-label="hình tam giác"><path d="M25 5L46 41H4z" fill="#BBF7D0" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/></svg>= 8</span>
-                <span style="display: flex; align-items: center; gap: 6px"><svg width="60" height="40" viewBox="0 0 70 46" aria-label="hình chữ nhật"><rect x="4" y="9" width="62" height="28" rx="3" fill="#FED7AA" stroke="#0F172A" stroke-width="3"/></svg>= 3</span>
+                <span style="display: flex; align-items: center; gap: 6px"><svg width="40" height="40" viewBox="0 0 46 46" aria-label="hình vuông"><rect x="5" y="5" width="36" height="36" rx="3" fill="#BFDBFE" stroke="#0F172A" stroke-width="3"/></svg>= {{rvLgSq}}</span>
+                <span style="display: flex; align-items: center; gap: 6px"><svg width="40" height="40" viewBox="0 0 46 46" aria-label="hình tròn"><circle cx="23" cy="23" r="18" fill="#FBCFE8" stroke="#0F172A" stroke-width="3"/></svg>= {{rvLgCi}}</span>
+                <span style="display: flex; align-items: center; gap: 6px"><svg width="44" height="40" viewBox="0 0 50 46" aria-label="hình tam giác"><path d="M25 5L46 41H4z" fill="#BBF7D0" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/></svg>= {{rvLgTr}}</span>
+                <span style="display: flex; align-items: center; gap: 6px"><svg width="60" height="40" viewBox="0 0 70 46" aria-label="hình chữ nhật"><rect x="4" y="9" width="62" height="28" rx="3" fill="#FED7AA" stroke="#0F172A" stroke-width="3"/></svg>= {{rvLgRe}}</span>
               </div>
             </sc-if>
             <sc-if value="{{rvHasVis}}" hint-placeholder-val="{{ false }}">
@@ -857,7 +874,7 @@ class Component extends DCLogic {
   componentWillUnmount() { this.stopAll(); }
   componentDidMount() {
     try {
-      fetch('audio-vi.json?v=3a5c7a8ca5').then(r => r.json()).then(m => {
+      Promise.all(['audio-vi.json', 'audio-vi-2.json'].map(u => fetch(u + '?v=5346a7d43e').then(r => r.json()))).then(a => Object.assign({}, a[0], a[1])).then(m => {
         this.audioData = m; this.setState({ audioReady: 'ok' });
         if (this.pending) { const p = this.pending; this.pending = null; this.speak(p[0], p[1]); }
       }).catch(() => this.setState({ audioReady: 'fail' }));
@@ -1291,9 +1308,16 @@ class Component extends DCLogic {
   //   chấm: a xanh, b cam, g xanh lá (kết quả), x bị gạch (bớt đi); nl = tia số; fig = hình giải thích.
   // why = lời giải thích cô đọc; câu cuối của why cũng là lời chốt khi bé làm đúng.
   // câu của bộ đang làm: Bài tập 1 (cố định) hoặc 10 câu luyện thêm của một chủ đề Toán
-  rvQs() { const s = this.state || {}; return s.rvSet && s.rvSet !== 'rv1' ? (s.rvPQ || []) : this.rvBank(); }
-  isRv1(s) { return !s.rvSet || s.rvSet === 'rv1'; }
-  rvBank() {
+  rvQs() { const s = this.state || {}; return this.isRv1(s) ? this.rvBank(s.rvSet || 'rv1') : (s.rvPQ || []); }
+  isRv1(s) { return !s.rvSet || /^rv[123]$/.test(s.rvSet); }
+  rvNum(k) { return k && k !== 'rv1' ? Number(k.slice(2)) : 1; }
+  rvSfx(k) { return k && k !== 'rv1' ? k.slice(2) : ''; } // bài ôn cố định (Bài tập 1, 2), không phải chủ đề luyện thêm
+  rvBank(k) {
+    if (k === 'rv2' || k === 'rv3') {
+      const c = this.rvCaches || (this.rvCaches = {});
+      if (!c[k]) { c[k] = k === 'rv2' ? this.rv2Qs() : this.rv3Qs(); c[k].forEach(q => { q.ok = q.why[q.why.length - 1]; if (!q.full && q.kind === 'mc') q.full = q.text.replace('_', q.ans); }); }
+      return c[k];
+    }
     if (this.rvCache) return this.rvCache;
     const D = (n, k) => (k || 'a').repeat(n);
     const mc = (o) => Object.assign({ kind: 'mc' }, o);
@@ -1388,21 +1412,24 @@ class Component extends DCLogic {
   spk(e) { return e.replace(/\+/g, 'cộng').replace(/−/g, 'trừ'); }
   rvFixed() {
     return { rvList: 'Con chọn bài ôn tập nhé.', rvIntro: 'Bài tập 1: ôn tập cuối học kì 1. Mình bắt đầu nhé.', rvWrong: 'Chưa đúng rồi. Cô giải thích nhé.',
-      rvLook: 'Con nhìn nút đang sáng nhé.', rvSortGood: 'Đúng rồi, chạm số tiếp theo.', rvEnd: 'Hải Yến làm xong Bài tập 1 rồi! Con giỏi quá!', rvAgain: 'Mình làm lại Bài tập 1 từ đầu nhé.' };
+      rvLook: 'Con nhìn nút đang sáng nhé.', rvSortGood: 'Đúng rồi, chạm số tiếp theo.', rvEnd: 'Hải Yến làm xong Bài tập 1 rồi! Con giỏi quá!', rvAgain: 'Mình làm lại Bài tập 1 từ đầu nhé.',
+      rvIntro2: 'Bài tập 2: ôn tập cuối học kì 1. Mình bắt đầu nhé.', rvEnd2: 'Hải Yến làm xong Bài tập 2 rồi! Con giỏi quá!', rvAgain2: 'Mình làm lại Bài tập 2 từ đầu nhé.',
+      rvIntro3: 'Bài tập 3: ôn tập cuối học kì 1. Mình bắt đầu nhé.', rvEnd3: 'Hải Yến làm xong Bài tập 3 rồi! Con giỏi quá!', rvAgain3: 'Mình làm lại Bài tập 3 từ đầu nhé.' };
   }
   rvPhrases() {
     const f = this.rvFixed(), out = Object.keys(f).map(k => f[k]);
-    this.rvBank().forEach(q => { q.ask.forEach(x => out.push(x)); q.why.forEach(x => out.push(x)); });
+    this.rvBank().concat(this.rvBank('rv2'), this.rvBank('rv3')).forEach(q => { q.ask.forEach(x => out.push(x)); q.why.forEach(x => out.push(x)); });
     return out;
   }
   // tiến độ lưu trong máy để bé làm tiếp lần sau
-  rvLoad() { let d = null; try { d = JSON.parse(window.localStorage.getItem('bvh-rv1') || 'null'); } catch (e) {} return d && Array.isArray(d.res) ? d : { idx: 0, res: [] }; }
-  rvSave(idx, res) { try { window.localStorage.setItem('bvh-rv1', JSON.stringify({ idx: idx, res: res })); } catch (e) {} }
+  rvLoad(k) { let d = null; try { d = JSON.parse(window.localStorage.getItem('bvh-' + (k || 'rv1')) || 'null'); } catch (e) {} return d && Array.isArray(d.res) ? d : { idx: 0, res: [] }; }
+  rvSave(idx, res, k) { try { window.localStorage.setItem('bvh-' + (k || (this.state && this.state.rvSet) || 'rv1'), JSON.stringify({ idx: idx, res: res })); } catch (e) {} }
   rvEnter() {
-    let d = this.rvLoad(), pre = [];
-    if (d.idx >= this.rvBank().length) { d = { idx: 0, res: [] }; this.rvSave(0, []); pre = [this.rvFixed().rvAgain]; }
-    else if (d.idx === 0) pre = [this.rvFixed().rvIntro];
-    return { patch: Object.assign({ rvSet: 'rv1', rvIdx: d.idx, rvRes: d.res, rvEnd: false }, this.rvQReset()), say: pre.concat(this.rvBank()[d.idx].ask) };
+    const k = this.rvWant || 'rv1', f = this.rvFixed(), bank = this.rvBank(k), sx = this.rvSfx(k);
+    let d = this.rvLoad(k), pre = [];
+    if (d.idx >= bank.length) { d = { idx: 0, res: [] }; this.rvSave(0, [], k); pre = [f['rvAgain' + sx]]; }
+    else if (d.idx === 0) pre = [f['rvIntro' + sx]];
+    return { patch: Object.assign({ rvSet: k, rvIdx: d.idx, rvRes: d.res, rvEnd: false }, this.rvQReset()), say: pre.concat(bank[d.idx].ask) };
   }
   rvQReset() { return { rvWrong: 0, rvOk: false, rvPicked: '', rvPlaced: [], rvEx: 0 }; }
   rvCur(s) { return this.rvQs()[s.rvIdx] || null; }
@@ -1440,7 +1467,7 @@ class Component extends DCLogic {
     if (!pt) this.rvSave(nx, s.rvRes);
     if (nx >= this.rvQs().length) {
       const ch = this.cheerUp(true);
-      this.tell([pt ? this.ptEndT() : this.rvFixed().rvEnd], Object.assign({ rvEnd: true, rvIdx: nx, stars: s.stars + 1 }, ch.patch, pt ? this.tDonePatch(s.rvSet) : {}));
+      this.tell([pt ? this.ptEndT() : this.rvFixed()['rvEnd' + this.rvSfx(s.rvSet)]], Object.assign({ rvEnd: true, rvIdx: nx, stars: s.stars + 1 }, ch.patch, pt ? this.tDonePatch(s.rvSet) : {}));
       return;
     }
     this.stopAll();
@@ -1463,6 +1490,7 @@ class Component extends DCLogic {
       { k: 'text', x: x, y: y + 7, t: String(n), size: 20, fill: '#FFFFFF', cls: 'exbadge', style: st }];
   }
   rvFig(name, explain) {
+    const f2 = this.rv2Fig(name, explain) || this.rv3Fig(name, explain); if (f2) return f2;
     const E = [], T = (i) => 0.5 + i * 0.9;
     if (name === 'tri') {
       const A = [20, 12], B = [20, 196], C = [284, 196], Dp = [172, 196], Ep = [172, 12 + (172 - 20) * (184 / 264)];
@@ -1569,6 +1597,8 @@ class Component extends DCLogic {
     const hops = nl.hops.map((h, i) => ({ label: h[2], style: 'grid-column: ' + (h[0] + 1) + ' / ' + (h[1] + 2) + '; animation-delay: ' + (0.75 + i * 0.7).toFixed(2) + 's' }));
     return { cells: cells, hops: hops, hasHops: hops.length > 0 };
   }
+  rvListSubOf(k) { const d = this.rvLoad(k), n = this.rvBank(k).length; return d.idx >= n ? 'Đã xong · đúng ngay ' + d.res.filter(x => x === 'ok').length + '/' + n + ' câu · chạm để làm lại' : d.idx > 0 ? 'Đang làm: câu ' + (d.idx + 1) + '/' + n : n + ' câu · Phần 1 trắc nghiệm, Phần 2 tự luận'; }
+  rvListBarOf(k) { const d = this.rvLoad(k), n = this.rvBank(k).length; return 'display: block; height: 100%; border-radius: 6px; background: ' + (k === 'rv1' || !k ? '#F59E0B' : '#FDE68A') + '; width: ' + Math.round(Math.min(d.idx, n) / n * 100) + '%'; }
   rvView(s) {
     const Q = this.rvQs(), q = this.rvCur(s) || Q[0], n = Q.length;
     const res = s.rvRes || [], firstOk = res.filter(x => x === 'ok').length;
@@ -1599,11 +1629,12 @@ class Component extends DCLogic {
     const fp = (typeof q.fig === 'string' ? q.fig : '').split('-');
     const exFig = !(s.rvEx && q.fig) ? null : typeof q.fig === 'string' ? this.rvFig(fp[0], fp[1] || 'all') : this.ptFig(q.fig, true);
     const nl = s.rvEx ? this.rvNumLine(q) : null;
-    const triNums = s.rvEx && q.fig === 'tri' ? [1, 2, 3, 4, 5].map(i => ({ n: i, style: 'animation-delay: ' + (0.4 + (i - 1) * 1.3).toFixed(1) + 's' })) : [];
+    const triNums = s.rvEx && /^tri\d?$/.test(q.fig || '') ? (q.fig === 'tri3' ? [1, 2, 3] : [1, 2, 3, 4, 5]).map(i => ({ n: i, style: 'animation-delay: ' + (0.4 + (i - 1) * 1.3).toFixed(1) + 's' })) : [];
+    const lg = q.legend === true ? { sq: 2, ci: 1, tr: 8, re: 3 } : q.legend || { sq: 0, ci: 0, tr: 0, re: 0 };
     const dots = Array.from({ length: n }, (x, i) => ({ style: 'flex: 1; height: 12px; border-radius: 6px; background: ' + (res[i] === 'ok' ? '#16A34A' : res[i] === 'help' ? '#F59E0B' : i === s.rvIdx ? '#2563EB' : '#E2E8F0') }));
     return {
-      rvHead: q.head, rvCount: 'Câu ' + Math.min(s.rvIdx + 1, n) + '/' + n, rvDots: dots, rvKey: 'rv' + (s.rvSet || '') + s.rvIdx, rvEndTitle: this.isRv1(s) ? 'Hải Yến làm xong Bài tập 1!' : 'Hải Yến làm xong chủ đề!', rvEndBtn: this.isRv1(s) ? 'Về Ôn tập' : 'Về chủ đề', rvEndGo: () => this.go(this.isRv1(s) ? 'rvlist' : 'map'),
-      rvToks: this.rvToks(s.rvOk && q.kind === 'mc' ? q.full : q.text, ''), rvLegend: !!q.legend,
+      rvHead: q.head, rvCount: 'Câu ' + Math.min(s.rvIdx + 1, n) + '/' + n, rvDots: dots, rvKey: 'rv' + (s.rvSet || '') + s.rvIdx, rvEndTitle: this.isRv1(s) ? 'Hải Yến làm xong Bài tập ' + this.rvNum(s.rvSet) + '!' : 'Hải Yến làm xong chủ đề!', rvEndBtn: this.isRv1(s) ? 'Về Ôn tập' : 'Về chủ đề', rvEndGo: () => this.go(this.isRv1(s) ? 'rvlist' : 'map'),
+      rvToks: this.rvToks(s.rvOk && q.kind === 'mc' ? q.full : q.text, ''), rvLegend: !!q.legend, rvLgSq: lg.sq, rvLgCi: lg.ci, rvLgTr: lg.tr, rvLgRe: lg.re,
       rvIsMC: q.kind === 'mc', rvIsSort: q.kind === 'sort', rvChoices: choices, rvSortCards: sortCards, rvSortSlots: sortSlots, rvSortArrow: q.dir === 'up' ? 'bé → lớn' : 'lớn → bé',
       rvHasVis: !!vis, rvVisBox: vis ? vis.box : '0 0 10 10', rvVisW: vis ? vis.w : 0, rvVisH: vis ? vis.h : 0, rvVisEls: vis ? this.rvSvgEls(vis.els) : [],
       rvExOn: !!s.rvEx && !s.rvEnd, rvExKey: 'ex' + (s.rvSet || '') + s.rvIdx + '-' + (s.rvEx || 0), rvExItems: s.rvEx ? this.rvExItems(q) : [],
@@ -1612,12 +1643,329 @@ class Component extends DCLogic {
       rvTriNums: triNums, rvHasTriNums: triNums.length > 0,
       rvShowNext: !!s.rvOk && !s.rvEnd, rvNext: () => this.rvNext(), rvEnd: !!s.rvEnd,
       rvEndScore: 'Đúng ngay ' + firstOk + '/' + n + ' câu', rvEndDots: Q.map((x, i) => ({ style: 'width: 14px; height: 14px; border-radius: 7px; background: ' + (res[i] === 'ok' ? '#16A34A' : res[i] === 'help' ? '#F59E0B' : '#E2E8F0') })),
-      rvListSub: (() => { const d = this.rvLoad(); return d.idx >= n ? 'Đã xong · đúng ngay ' + d.res.filter(x => x === 'ok').length + '/' + n + ' câu · chạm để làm lại' : d.idx > 0 ? 'Đang làm: câu ' + (d.idx + 1) + '/' + n : n + ' câu · Phần 1 trắc nghiệm, Phần 2 tự luận'; })(),
-      rvListBar: (() => { const d = this.rvLoad(); return 'display: block; height: 100%; border-radius: 6px; background: #F59E0B; width: ' + Math.round(Math.min(d.idx, n) / n * 100) + '%'; })(),
-      goReview: () => this.go('rvlist'), openRv1: () => this.go('rv'), goRvList: () => this.go('rvlist')
+      rvListSub: this.rvListSubOf('rv1'), rvListBar: this.rvListBarOf('rv1'), rvListSub2: this.rvListSubOf('rv2'), rvListBar2: this.rvListBarOf('rv2'), rvListSub3: this.rvListSubOf('rv3'), rvListBar3: this.rvListBarOf('rv3'),
+      goReview: () => this.go('rvlist'), openRv1: () => { this.rvWant = 'rv1'; this.go('rv'); }, openRv2: () => { this.rvWant = 'rv2'; this.go('rv'); }, openRv3: () => { this.rvWant = 'rv3'; this.go('rv'); }, goRvList: () => this.go('rvlist')
     };
   }
 
+  // ---------- Ôn tập: Bài tập 2 (đề ôn tập cuối học kì I, đề 1) ----------
+  rv2Qs() {
+    const D = (n, k) => (k || 'a').repeat(n);
+    const mc = (o) => Object.assign({ kind: 'mc' }, o);
+    const sign = (id, head, l, r, ans, ex, why) => ({ kind: 'mc', id: id, head: head, text: l + ' _ ' + r, full: l + ' ' + ans + ' ' + r, ask: ['Con điền dấu lớn hơn, bé hơn hay bằng: ' + this.spk(l) + ' với ' + this.spk(r) + '.'], choices: ['>', '<', '='], ans: ans, ex: ex, why: why, sign: true });
+    const calc = (id, head, e, choices, ans, ex, why) => mc({ id: id, head: head, text: e + ' = _', ask: [this.spk(e) + ' bằng mấy?'], choices: choices, ans: ans, ex: ex, why: why });
+    const L = { sq: 5, ci: 4, tr: 8, re: 3 };
+    return [
+      mc({ id: 'b2-p1-1a', head: 'Phần 1 · Bài 1a', text: 'Số lớn nhất trong các số: 6, 0, 9, 7 là:', ask: ['Số lớn nhất trong các số 6, 0, 9, 7 là số nào?'], choices: ['6', '7', '8', '9'], ans: '9',
+        ex: [['6', D(6), ''], ['0', '', 'không có chấm'], ['9', D(9, 'g'), 'nhiều nhất'], ['7', D(7), '']],
+        why: ['Mình xếp chấm cho từng số nhé.', 'Số 9 có nhiều chấm nhất.', 'Vậy số lớn nhất là 9.'] }),
+      mc({ id: 'b2-p1-1b', head: 'Phần 1 · Bài 1b', text: 'Số bé nhất trong các số: 5, 2, 8, 1 là:', ask: ['Số bé nhất trong các số 5, 2, 8, 1 là số nào?'], choices: ['5', '8', '1', '2'], ans: '1',
+        ex: [['5', D(5), ''], ['2', D(2), ''], ['8', D(8), ''], ['1', D(1, 'g'), 'ít nhất']],
+        why: ['Mình xếp chấm cho từng số nhé.', 'Số 1 có ít chấm nhất.', 'Vậy số bé nhất là 1.'] }),
+      mc({ id: 'b2-p1-2a', head: 'Phần 1 · Bài 2a', text: 'Số cần điền tiếp vào dãy số 1, 4, 7, _ là:', full: 'Dãy số: 1, 4, 7, 10', ask: ['Số cần điền tiếp vào dãy số 1, 4, 7 là số nào?'], choices: ['10', '7', '8', '9'], ans: '10',
+        nl: { hi: [1, 4, 7], hops: [[1, 4, '+3'], [4, 7, '+3'], [7, 10, '+3']], ans: 10 },
+        why: ['Từ 1 đến 4 là thêm 3. Từ 4 đến 7 cũng thêm 3.', '7 thêm 3 nữa là 10.', 'Vậy số tiếp theo là 10.'] }),
+      mc({ id: 'b2-p1-2b', head: 'Phần 1 · Bài 2b', text: '7 < _ < 9', ask: ['Điền số vào chỗ chấm: số nào lớn hơn 7 và bé hơn 9?'], choices: ['4', '5', '8', '7'], ans: '8',
+        nl: { hi: [7, 9], hops: [], ans: 8 },
+        why: ['Số cần tìm lớn hơn 7 và bé hơn 9.', 'Trên tia số, số đứng giữa 7 và 9 là 8.', 'Vậy điền số 8.'] }),
+      mc({ id: 'b2-p1-3a', head: 'Phần 1 · Bài 3a', text: '8 − _ = 2', ask: ['Điền vào chỗ chấm: 8 trừ mấy bằng 2?'], choices: ['1', '0', '5', '6'], ans: '6',
+        ex: [['8', D(2, 'g') + D(6, 'x'), 'bớt 6 còn 2']],
+        why: ['Có 8 chấm. Bớt bao nhiêu thì còn 2 chấm?', 'Bớt 6 chấm thì còn 2 chấm.', 'Vậy 8 trừ 6 bằng 2. Điền số 6.'] }),
+      mc({ id: 'b2-p1-3b', head: 'Phần 1 · Bài 3b', text: '10 − 7 + 4 = _', ask: ['Kết quả phép tính 10 trừ 7 cộng 4 bằng mấy?'], choices: ['6', '7', '8', '5'], ans: '7',
+        ex: ['10 − 7 = 3', ['10', D(3) + D(7, 'x'), 'còn 3'], '3 + 4 = 7', ['3 + 4', D(3) + D(4, 'b'), 'được 7']],
+        why: ['Mình tính từ trái sang phải.', '10 trừ 7 bằng 3.', '3 cộng 4 bằng 7. Vậy kết quả là 7.'] }),
+      mc({ id: 'b2-p1-3c', head: 'Phần 1 · Bài 3c', text: '9 = 4 + _', ask: ['Số nào điền vào chỗ chấm: 9 bằng 4 cộng mấy?'], choices: ['2', '5', '3', '6'], ans: '5',
+        ex: [['9', D(4) + D(5, 'b'), '4 thêm 5']],
+        why: ['Có 9 chấm. 4 chấm xanh đã có sẵn.', 'Đếm tiếp các chấm cam: 5, 6, 7, 8, 9. Có 5 chấm.', 'Vậy 9 bằng 4 cộng 5.'] }),
+      sign('b2-p1-4', 'Phần 1 · Bài 4', '3 + 4', '4 + 5', '<', ['3 + 4 = 7', '4 + 5 = 9', ['7', D(7), 'ít hơn'], ['9', D(9, 'g'), '']],
+        ['3 cộng 4 bằng 7. 4 cộng 5 bằng 9.', '7 ít chấm hơn 9, nên 7 bé hơn 9.', 'Vậy điền dấu bé hơn.']),
+      mc({ id: 'b2-p1-5', head: 'Phần 1 · Bài 5', text: 'Hình bên có mấy hình tam giác?', ask: ['Hình bên có mấy hình tam giác?'], choices: ['5', '6', '8', '7'], ans: '5', vis: 'tri2', fig: 'tri2',
+        why: ['Mình đếm từng hình tam giác nhé.', 'Có 1 hình to, 2 hình vừa và 2 hình nhỏ.', 'Tất cả có 5 hình tam giác.'] }),
+      { kind: 'sort', id: 'b2-p2-1a1', head: 'Phần 2 · Bài 1a', text: 'Sắp xếp các số 4, 7, 1, 9 từ bé đến lớn:', nums: [4, 7, 1, 9], dir: 'up', ask: ['Con xếp các số 4, 7, 1, 9 theo thứ tự từ bé đến lớn nhé. Chạm số bé nhất trước.'],
+        ex: [['1', D(1), ''], ['4', D(4), ''], ['7', D(7), ''], ['9', D(9), '']],
+        why: ['Mình xếp chấm cho từng số.', 'Số ít chấm nhất đứng đầu: 1, rồi 4, 7, 9.', 'Từ bé đến lớn là: 1, 4, 7, 9.'] },
+      { kind: 'sort', id: 'b2-p2-1a2', head: 'Phần 2 · Bài 1a', text: 'Sắp xếp các số 4, 7, 1, 9 từ lớn đến bé:', nums: [4, 7, 1, 9], dir: 'down', ask: ['Giờ con xếp từ lớn đến bé nhé. Chạm số lớn nhất trước.'],
+        ex: [['9', D(9), ''], ['7', D(7), ''], ['4', D(4), ''], ['1', D(1), '']],
+        why: ['Số nhiều chấm nhất đứng đầu: 9, rồi 7, 4, 1.', 'Từ lớn đến bé là: 9, 7, 4, 1.'] },
+      calc('b2-p2-1b1', 'Phần 2 · Bài 1b', '8 + 0', ['8', '9', '0', '7'], '8', [['8 + 0', D(8, 'g'), 'không thêm chấm nào']], ['8 chấm, không thêm chấm nào.', 'Vẫn là 8 chấm.', 'Vậy 8 cộng 0 bằng 8.']),
+      calc('b2-p2-1b2', 'Phần 2 · Bài 1b', '3 + 2 + 4', ['8', '9', '10', '7'], '9', ['3 + 2 = 5', ['3 + 2', D(3) + D(2, 'b'), 'được 5'], '5 + 4 = 9', ['5 + 4', D(5) + D(4, 'b'), 'được 9']],
+        ['Mình tính từ trái sang phải.', '3 cộng 2 bằng 5.', '5 cộng 4 bằng 9. Vậy kết quả là 9.']),
+      calc('b2-p2-1b3', 'Phần 2 · Bài 1b', '8 − 2 + 1', ['5', '6', '7', '8'], '7', ['8 − 2 = 6', ['8', D(6) + D(2, 'x'), 'còn 6'], '6 + 1 = 7', ['6 + 1', D(6) + D(1, 'b'), 'được 7']],
+        ['Mình tính từ trái sang phải.', '8 trừ 2 bằng 6.', '6 cộng 1 bằng 7. Vậy kết quả là 7.']),
+      calc('b2-p2-1b4', 'Phần 2 · Bài 1b', '5 − 1', ['3', '4', '5', '6'], '4', [['5', D(4, 'g') + D(1, 'x'), 'còn 4']], ['5 chấm, bớt đi 1 chấm.', 'Đếm số chấm còn lại: 4 chấm.', 'Vậy 5 trừ 1 bằng 4.']),
+      calc('b2-p2-1b5', 'Phần 2 · Bài 1b', '8 − 3 − 2', ['2', '3', '4', '5'], '3', ['8 − 3 = 5', ['8', D(5) + D(3, 'x'), 'còn 5'], '5 − 2 = 3', ['5', D(3, 'g') + D(2, 'x'), 'còn 3']],
+        ['Mình tính từ trái sang phải.', '8 trừ 3 bằng 5.', '5 trừ 2 bằng 3. Vậy kết quả là 3.']),
+      calc('b2-p2-1b6', 'Phần 2 · Bài 1b', '2 + 6 − 3', ['4', '5', '6', '3'], '5', ['2 + 6 = 8', ['2 + 6', D(2) + D(6, 'b'), 'được 8'], '8 − 3 = 5', ['8', D(5, 'g') + D(3, 'x'), 'còn 5']],
+        ['Mình tính từ trái sang phải.', '2 cộng 6 bằng 8.', '8 trừ 3 bằng 5. Vậy kết quả là 5.']),
+      mc({ id: 'b2-p2-2a', head: 'Phần 2 · Bài 2', text: '7 − _ = 0', ask: ['Điền số: 7 trừ mấy bằng 0?'], choices: ['0', '7', '6', '1'], ans: '7',
+        ex: [['7', D(7, 'x'), 'còn 0']], why: ['Có 7 chấm. Bớt bao nhiêu thì không còn chấm nào?', 'Bớt hết cả 7 chấm thì còn 0.', 'Vậy 7 trừ 7 bằng 0.'] }),
+      mc({ id: 'b2-p2-2b', head: 'Phần 2 · Bài 2', text: '_ + 5 = 2 + 5', ask: ['Điền số: mấy cộng 5 bằng 2 cộng 5?'], choices: ['1', '2', '3', '5'], ans: '2',
+        ex: ['2 + 5 = 7', ['7', D(2, 'b') + D(5), '2 thêm 5']], why: ['Hai bên đều cộng thêm 5.', 'Bên phải là 2 cộng 5, nên bên trái cũng là 2.', 'Vậy điền số 2.'] }),
+      mc({ id: 'b2-p2-2c', head: 'Phần 2 · Bài 2', text: '7 − 5 = _', ask: ['Điền số: 7 trừ 5 bằng mấy?'], choices: ['1', '2', '3', '4'], ans: '2',
+        ex: [['7', D(2, 'g') + D(5, 'x'), 'còn 2']], why: ['7 chấm, bớt đi 5 chấm.', 'Đếm số chấm còn lại: 2 chấm.', 'Vậy 7 trừ 5 bằng 2.'] }),
+      mc({ id: 'b2-p2-2d', head: 'Phần 2 · Bài 2', text: '10 + _ = 2 + 8', ask: ['Điền số: 10 cộng mấy bằng 2 cộng 8?'], choices: ['0', '1', '2', '10'], ans: '0',
+        ex: ['2 + 8 = 10', ['10', D(10, 'g'), 'không thêm chấm nào']], why: ['Trước hết, 2 cộng 8 bằng 10.', '10 cộng mấy mà vẫn bằng 10? Cộng 0 thì vẫn bằng 10.', 'Vậy điền số 0.'] }),
+      sign('b2-p2-3a', 'Phần 2 · Bài 3', '4 + 3', '5', '>', ['4 + 3 = 7', ['7', D(7, 'g'), 'nhiều hơn'], ['5', D(5), '']], ['4 cộng 3 bằng 7.', '7 nhiều chấm hơn 5, nên 7 lớn hơn 5.', 'Vậy điền dấu lớn hơn.']),
+      sign('b2-p2-3b', 'Phần 2 · Bài 3', '6', '1 + 5', '=', ['1 + 5 = 6', ['6', D(6), ''], ['6', D(6), 'bằng nhau']], ['1 cộng 5 bằng 6.', '6 và 6 bằng nhau.', 'Vậy điền dấu bằng.']),
+      sign('b2-p2-3c', 'Phần 2 · Bài 3', '8 − 1', '3 + 2', '>', ['8 − 1 = 7', '3 + 2 = 5', ['7', D(7, 'g'), 'nhiều hơn'], ['5', D(5), '']], ['8 trừ 1 bằng 7. 3 cộng 2 bằng 5.', '7 nhiều chấm hơn 5, nên 7 lớn hơn 5.', 'Vậy điền dấu lớn hơn.']),
+      sign('b2-p2-3d', 'Phần 2 · Bài 3', '2 + 8', '9', '>', ['2 + 8 = 10', ['10', D(10, 'g'), 'nhiều hơn'], ['9', D(9), '']], ['2 cộng 8 bằng 10.', '10 nhiều chấm hơn 9, nên 10 lớn hơn 9.', 'Vậy điền dấu lớn hơn.']),
+      sign('b2-p2-3e', 'Phần 2 · Bài 3', '6 − 4', '2 + 5', '<', ['6 − 4 = 2', '2 + 5 = 7', ['2', D(2), 'ít hơn'], ['7', D(7, 'g'), '']], ['6 trừ 4 bằng 2. 2 cộng 5 bằng 7.', '2 ít chấm hơn 7, nên 2 bé hơn 7.', 'Vậy điền dấu bé hơn.']),
+      sign('b2-p2-3f', 'Phần 2 · Bài 3', '7 + 0', '5 − 0', '>', ['7 + 0 = 7', '5 − 0 = 5', ['7', D(7, 'g'), 'nhiều hơn'], ['5', D(5), '']], ['7 cộng 0 bằng 7. 5 trừ 0 bằng 5.', '7 nhiều chấm hơn 5, nên 7 lớn hơn 5.', 'Vậy điền dấu lớn hơn.']),
+      mc({ id: 'b2-p2-4a', head: 'Phần 2 · Bài 4a', text: 'Viết phép tính thích hợp với hình:', ask: ['Con nhìn hình gà con và quả trứng, rồi chọn phép tính thích hợp nhé.'], choices: ['7 − 3 = 5', '7 − 3 = 4', '4 + 4 = 8'], ans: '7 − 3 = 4', vis: 'eggs', wide: true,
+        ex: [['Lúc đầu', D(7), '7 quả trứng'], ['Đã nở', D(4, 'g') + D(3, 'x'), '3 quả nở, còn 4'], '7 − 3 = 4'],
+        why: ['Lúc đầu có 7 quả trứng.', '3 quả đã nở thành 3 chú gà con. Còn lại 4 quả trứng trong rổ.', 'Phép tính là 7 trừ 3 bằng 4.'] }),
+      mc({ id: 'b2-p2-4b', head: 'Phần 2 · Bài 4b', text: 'Viết phép tính thích hợp với hình:', ask: ['Con nhìn hình các chú chim và chọn phép tính thích hợp nhé.'], choices: ['4 + 3 = 7', '4 + 4 = 8', '8 − 4 = 3'], ans: '4 + 4 = 8', vis: 'birds', wide: true,
+        ex: [['Trong tổ', D(4), '4 chú chim'], ['Bay tới', D(4, 'b'), '4 chú chim'], ['Tất cả', D(4) + D(4, 'b'), '8 chú chim'], '4 + 4 = 8'],
+        why: ['Trong tổ có 4 chú chim. Có thêm 4 chú chim bay tới.', 'Gộp lại: 4 cộng 4 bằng 8 chú chim.', 'Phép tính là 4 cộng 4 bằng 8.'] }),
+      mc({ id: 'b2-p2-5a1', head: 'Phần 2 · Bài 5a', text: 'Mỗi con mèo có _ cái chân.', ask: ['Mỗi con mèo có mấy cái chân?'], choices: ['2', '4', '3', '1'], ans: '4', vis: 'cat', fig: 'cat-legs',
+        why: ['Mình đếm chân con mèo nhé: 1, 2, 3, 4.', 'Con mèo có 4 cái chân.'] }),
+      mc({ id: 'b2-p2-5a2', head: 'Phần 2 · Bài 5a', text: 'Mỗi con mèo có _ cái tai.', ask: ['Mỗi con mèo có mấy cái tai?'], choices: ['1', '2', '3', '4'], ans: '2', vis: 'cat', fig: 'cat-ears',
+        why: ['Mình đếm tai con mèo nhé: 1, 2.', 'Con mèo có 2 cái tai.'] }),
+      mc({ id: 'b2-p2-5a3', head: 'Phần 2 · Bài 5a', text: 'Mỗi con mèo có _ cái đuôi.', ask: ['Mỗi con mèo có mấy cái đuôi?'], choices: ['1', '2', '3', '4'], ans: '1', vis: 'cat', fig: 'cat-tail',
+        why: ['Con mèo chỉ có 1 cái đuôi ở phía sau.', 'Con mèo có 1 cái đuôi.'] }),
+      mc({ id: 'b2-p2-5b1', head: 'Phần 2 · Bài 5b', text: 'Hình bên có _ khối lập phương.', ask: ['Hình bên có mấy khối lập phương?'], choices: ['6', '7', '8', '9'], ans: '8', vis: 'cubes2', fig: 'cubes2-cube',
+        why: ['Khối lập phương có các mặt đều là hình vuông.', 'Bên trái có 6 khối, bên phải có thêm 2 khối nhỏ ở trên.', 'Có tất cả 8 khối lập phương.'] }),
+      mc({ id: 'b2-p2-5b2', head: 'Phần 2 · Bài 5b', text: 'Hình bên có _ khối hộp chữ nhật.', ask: ['Hình bên có mấy khối hộp chữ nhật?'], choices: ['3', '4', '5', '6'], ans: '4', vis: 'cubes2', fig: 'cubes2-box',
+        why: ['Khối hộp chữ nhật dài hơn, có mặt là hình chữ nhật.', 'Mình đếm: 1, 2, 3, 4.', 'Có 4 khối hộp chữ nhật.'] }),
+      mc({ id: 'b2-p2-5c1', head: 'Phần 2 · Bài 5c', text: '[sq] + [re] − [ci] = _', legend: L, ask: ['Con nhìn bảng hình. Hình vuông cộng hình chữ nhật trừ hình tròn bằng mấy?'], choices: ['3', '4', '5', '6'], ans: '4',
+        ex: ['Vuông 5, chữ nhật 3, tròn 4', '5 + 3 = 8', '8 − 4 = 4', ['8', D(4, 'g') + D(4, 'x'), 'còn 4']],
+        why: ['Hình vuông là 5, hình chữ nhật là 3, hình tròn là 4.', '5 cộng 3 bằng 8. 8 trừ 4 bằng 4.', 'Vậy kết quả là 4.'] }),
+      mc({ id: 'b2-p2-5c2', head: 'Phần 2 · Bài 5c', text: '[tr] − [re] + [ci] = _', legend: L, ask: ['Hình tam giác trừ hình chữ nhật cộng hình tròn bằng mấy?'], choices: ['7', '8', '9', '10'], ans: '9',
+        ex: ['Tam giác 8, chữ nhật 3, tròn 4', '8 − 3 = 5', '5 + 4 = 9', ['5 + 4', D(5) + D(4, 'b'), 'được 9']],
+        why: ['Hình tam giác là 8, hình chữ nhật là 3, hình tròn là 4.', '8 trừ 3 bằng 5. 5 cộng 4 bằng 9.', 'Vậy kết quả là 9.'] })
+    ];
+  }
+  // hình vẽ của Bài tập 2
+  rv2Fig(name, explain) {
+    const E = [], T = (i) => 0.5 + i * 0.9;
+    if (name === 'tri2') {
+      // tam giác ABC, đường từ C tới D trên cạnh AB, đoạn thẳng đứng từ D xuống E trên đáy: 5 hình tam giác
+      const A = [214, 12], B = [20, 196], C = [284, 196], t = 0.62, Dp = [A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])], Ep = [A[0] + t * (B[0] - A[0]), 196];
+      const p = arr => arr.map(x => x.map(v => Math.round(v)).join(',')).join(' ');
+      if (explain) {
+        const tris = [[A, B, C], [A, Dp, C], [Dp, B, C], [Dp, B, Ep], [Dp, Ep, C]], cols = ['#93C5FD', '#FDBA74', '#86EFAC', '#F9A8D4', '#FDE047'];
+        tris.forEach((tr, i) => E.push({ k: 'poly', pts: p(tr), fill: cols[i], stroke: 'none', cls: 'trihl', style: 'animation-delay: ' + (0.4 + i * 1.3).toFixed(1) + 's' }));
+      }
+      E.push({ k: 'poly', pts: p([A, B, C]), fill: 'none', stroke: '#0F172A', sw: 4 });
+      E.push({ k: 'line', x1: C[0], y1: C[1], x2: Math.round(Dp[0]), y2: Math.round(Dp[1]), stroke: '#0F172A', sw: 4 });
+      E.push({ k: 'line', x1: Math.round(Dp[0]), y1: Math.round(Dp[1]), x2: Math.round(Ep[0]), y2: Ep[1], stroke: '#0F172A', sw: 4 });
+      return { box: '0 0 304 210', w: explain ? 330 : 300, h: explain ? 228 : 207, els: E };
+    }
+    if (name === 'eggs') {
+      // rổ có 4 quả trứng, 3 chú gà con vừa nở (vỏ trứng vỡ bên cạnh)
+      [[136, 78], [172, 74], [208, 74], [244, 78]].forEach(c => E.push({ k: 'ell', cx: c[0], cy: c[1], rx: 17, ry: 24, fill: '#FEF3C7', stroke: '#B45309', sw: 2 }));
+      E.push({ k: 'poly', pts: '112,100 268,100 250,172 130,172', fill: '#B45309', stroke: '#78350F', sw: 3 });
+      [126, 146, 166, 186, 206, 226, 246].forEach(x => E.push({ k: 'line', x1: x, y1: 104, x2: x + 4, y2: 168, stroke: '#92400E', sw: 2 }));
+      E.push({ k: 'line', x1: 118, y1: 128, x2: 262, y2: 128, stroke: '#92400E', sw: 2 }, { k: 'line', x1: 124, y1: 150, x2: 256, y2: 150, stroke: '#92400E', sw: 2 });
+      const chick = (x, y) => {
+        E.push({ k: 'ell', cx: x, cy: y + 18, rx: 26, ry: 22, fill: '#FDE047', stroke: '#CA8A04', sw: 2 });
+        E.push({ k: 'circ', cx: x, cy: y - 10, r: 16, fill: '#FDE047', stroke: '#CA8A04', sw: 2 });
+        E.push({ k: 'circ', cx: x - 6, cy: y - 13, r: 3, fill: '#0F172A' }, { k: 'circ', cx: x + 6, cy: y - 13, r: 3, fill: '#0F172A' });
+        E.push({ k: 'poly', pts: (x - 5) + ',' + (y - 6) + ' ' + (x + 5) + ',' + (y - 6) + ' ' + x + ',' + (y + 2), fill: '#F97316' });
+        E.push({ k: 'path', d: 'M' + (x - 28) + ' ' + (y + 26) + ' L' + (x - 18) + ' ' + (y + 16) + ' L' + (x - 8) + ' ' + (y + 26) + ' L' + x + ' ' + (y + 16) + ' L' + (x + 8) + ' ' + (y + 26) + ' L' + (x + 18) + ' ' + (y + 16) + ' L' + (x + 28) + ' ' + (y + 26) + ' Q' + x + ' ' + (y + 58) + ' ' + (x - 28) + ' ' + (y + 26), fill: '#FFFBEB', stroke: '#B45309', sw: 2 });
+      };
+      chick(44, 120); chick(320, 120); chick(392, 120);
+      return { box: '0 44 430 140', w: 500, h: 163, els: E };
+    }
+    if (name === 'birds') {
+      // tổ trên cành có 4 chú chim, 4 chú chim bay tới
+      E.push({ k: 'path', d: 'M0 178 Q120 160 300 176', stroke: '#78350F', sw: 10, fill: 'none' });
+      const bird = (x, y, col, fly) => {
+        E.push({ k: 'ell', cx: x, cy: y, rx: 18, ry: 14, fill: col, stroke: '#1E293B', sw: 2 });
+        E.push({ k: 'circ', cx: x + 14, cy: y - 10, r: 9, fill: col, stroke: '#1E293B', sw: 2 });
+        E.push({ k: 'circ', cx: x + 17, cy: y - 12, r: 2, fill: '#0F172A' });
+        E.push({ k: 'poly', pts: (x + 22) + ',' + (y - 12) + ' ' + (x + 31) + ',' + (y - 9) + ' ' + (x + 22) + ',' + (y - 6), fill: '#F97316' });
+        if (fly) E.push({ k: 'path', d: 'M' + (x - 8) + ' ' + (y - 4) + ' Q' + (x - 4) + ' ' + (y - 34) + ' ' + (x + 8) + ' ' + (y - 6), fill: col, stroke: '#1E293B', sw: 2 });
+      };
+      [[70, 130], [110, 124], [150, 124], [190, 130]].forEach(b => bird(b[0], b[1], '#93C5FD', false));
+      E.push({ k: 'path', d: 'M40 136 Q130 196 222 136 Z', fill: '#A16207', stroke: '#713F12', sw: 3 });
+      [[56, 146, 206, 146], [70, 160, 190, 160]].forEach(l => E.push({ k: 'line', x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: '#713F12', sw: 2 }));
+      [[300, 50], [360, 34], [330, 104], [400, 88]].forEach(b => bird(b[0], b[1], '#FDBA74', true));
+      return { box: '0 0 440 190', w: 430, h: 186, els: E };
+    }
+    if (name === 'cat') {
+      const hl = k => explain && explain === k ? 'cow-hl' : '';
+      E.push({ k: 'path', d: 'M246 112 Q300 100 288 48', stroke: '#C2410C', sw: 12, fill: 'none', cls: hl('tail') });
+      [[96], [126], [206], [234]].forEach(l => E.push({ k: 'rect', x: l[0], y: 128, w: 20, h: 62, rx: 9, fill: '#FDBA74', stroke: '#7C2D12', sw: 3, cls: hl('legs') }));
+      E.push({ k: 'ell', cx: 170, cy: 118, rx: 90, ry: 40, fill: '#FDBA74', stroke: '#7C2D12', sw: 3 });
+      [[150, 92, 162, 140], [180, 88, 190, 140], [210, 94, 216, 136]].forEach(l => E.push({ k: 'line', x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: '#C2410C', sw: 5 }));
+      E.push({ k: 'poly', pts: '30,46 40,6 66,34', fill: '#FDBA74', stroke: '#7C2D12', sw: 3, cls: hl('ears') }, { k: 'poly', pts: '84,34 108,6 116,46', fill: '#FDBA74', stroke: '#7C2D12', sw: 3, cls: hl('ears') });
+      E.push({ k: 'circ', cx: 74, cy: 66, r: 42, fill: '#FDBA74', stroke: '#7C2D12', sw: 3 });
+      E.push({ k: 'ell', cx: 60, cy: 60, rx: 6, ry: 8, fill: '#0F172A' }, { k: 'ell', cx: 88, cy: 60, rx: 6, ry: 8, fill: '#0F172A' }, { k: 'poly', pts: '68,74 80,74 74,81', fill: '#EC4899' });
+      [[40, 78, 64, 82], [40, 90, 64, 86], [108, 78, 84, 82], [108, 90, 84, 86]].forEach(l => E.push({ k: 'line', x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: '#7C2D12', sw: 2 }));
+      if (explain === 'legs') [106, 136, 216, 244].forEach((x, i) => E.push.apply(E, this.rvBadge(x, 206, i + 1, T(i))));
+      if (explain === 'ears') [[38, 0], [110, 0]].forEach((pt, i) => E.push.apply(E, this.rvBadge(pt[0], pt[1] + 16, i + 1, T(i))));
+      if (explain === 'tail') E.push.apply(E, this.rvBadge(304, 44, 1, T(0)));
+      return { box: '0 -4 320 228', w: explain ? 320 : 300, h: explain ? 228 : 214, els: E };
+    }
+    if (name === 'cubes2') {
+      const P1 = this.rvIso([70, 190], 36), P2 = this.rvIso([230, 190], 32);
+      const blue = ['#BFDBFE', '#60A5FA', '#2563EB'], org = ['#FED7AA', '#FB923C', '#C2410C'];
+      // bên trái: 6 khối lập phương (2 cột, 3 tầng)
+      for (let z = 0; z < 3; z++) for (let x = 0; x < 2; x++) E.push.apply(E, this.rvPrism(P1, x, 0, z, 1, 1, 1, blue));
+      // bên phải: 3 khối hộp đứng, 1 khối hộp nằm ngang trên cùng, 2 khối lập phương nhỏ ở trên
+      [0, 1.5, 3].forEach(X => E.push.apply(E, this.rvPrism(P2, X, 0, 0, 0.8, 0.8, 2.2, org)));
+      E.push.apply(E, this.rvPrism(P2, 0, 0, 2.2, 3.8, 0.8, 0.55, org));
+      [0.1, 3.0].forEach(X => E.push.apply(E, this.rvPrism(P2, X, 0.05, 2.75, 0.7, 0.7, 0.7, blue)));
+      if (explain === 'cube') {
+        const c = [];
+        for (let z = 0; z < 3; z++) for (let x = 0; x < 2; x++) c.push(P1(x + 0.5, 1, z + 0.5));
+        c.push(P2(0.45, 0.75, 3.1), P2(3.35, 0.75, 3.1));
+        c.forEach((pt, i) => E.push.apply(E, this.rvBadge(pt[0], pt[1], i + 1, 0.5 + i * 0.6, '#2563EB')));
+      }
+      if (explain === 'box') [P2(0.4, 0.8, 1.1), P2(1.9, 0.8, 1.1), P2(3.4, 0.8, 1.1), P2(1.9, 0.8, 2.47)].forEach((pt, i) => E.push.apply(E, this.rvBadge(pt[0], pt[1], i + 1, T(i), '#C2410C')));
+      return { box: '26 70 322 208', w: explain ? 420 : 330, h: explain ? 271 : 213, els: E };
+    }
+    return null;
+  }
+  // ---------- Ôn tập: Bài tập 3 (đề ôn tập cuối học kì I, đề 9) ----------
+  rv3Qs() {
+    const D = (n, k) => (k || 'a').repeat(n);
+    const mc = (o) => Object.assign({ kind: 'mc' }, o);
+    const sign = (id, head, l, r, ans, ex, why) => ({ kind: 'mc', id: id, head: head, text: l + ' _ ' + r, full: l + ' ' + ans + ' ' + r, ask: ['Con điền dấu lớn hơn, bé hơn hay bằng: ' + this.spk(l) + ' với ' + this.spk(r) + '.'], choices: ['>', '<', '='], ans: ans, ex: ex, why: why, sign: true });
+    const calc = (id, head, e, choices, ans, ex, why) => mc({ id: id, head: head, text: e + ' = _', ask: [this.spk(e) + ' bằng mấy?'], choices: choices, ans: ans, ex: ex, why: why });
+    return [
+      mc({ id: 'b3-p1-1a', head: 'Phần 1 · Bài 1a', text: 'Số lớn nhất trong các số: 6, 2, 0, 8, 4 là:', ask: ['Số lớn nhất trong các số 6, 2, 0, 8, 4 là số nào?'], choices: ['6', '8', '0', '9'], ans: '8',
+        ex: [['6', D(6), ''], ['2', D(2), ''], ['0', '', 'không có chấm'], ['8', D(8, 'g'), 'nhiều nhất'], ['4', D(4), '']],
+        why: ['Mình xếp chấm cho từng số nhé.', 'Số 8 có nhiều chấm nhất. Số 9 không có trong dãy số.', 'Vậy số lớn nhất là 8.'] }),
+      mc({ id: 'b3-p1-1b', head: 'Phần 1 · Bài 1b', text: 'Số bé nhất trong các số: 9, 6, 2, 8, 1 là:', ask: ['Số bé nhất trong các số 9, 6, 2, 8, 1 là số nào?'], choices: ['5', '8', '1', '2'], ans: '1',
+        ex: [['9', D(9), ''], ['6', D(6), ''], ['2', D(2), ''], ['8', D(8), ''], ['1', D(1, 'g'), 'ít nhất']],
+        why: ['Mình xếp chấm cho từng số nhé.', 'Số 1 có ít chấm nhất.', 'Vậy số bé nhất là 1.'] }),
+      mc({ id: 'b3-p1-2a', head: 'Phần 1 · Bài 2a', text: 'Cho dãy số 1, 2, 3. Điền tiếp 3 số tiếp theo:', full: 'Dãy số: 1, 2, 3, 4, 5, 6', ask: ['Cho dãy số 1, 2, 3. Con chọn 3 số tiếp theo nhé.'], choices: ['3, 4, 5', '2, 3, 4', '3, 4, 6', '4, 5, 6'], ans: '4, 5, 6', wide: true,
+        nl: { hi: [1, 2, 3], hops: [[1, 2, '+1'], [2, 3, '+1'], [3, 4, '+1'], [4, 5, '+1'], [5, 6, '+1']], ans: 6 },
+        why: ['Mỗi lần thêm 1: 1, 2, 3.', 'Đếm tiếp sau số 3 là 4, 5, 6.', 'Vậy 3 số tiếp theo là 4, 5, 6.'] }),
+      mc({ id: 'b3-p1-2b', head: 'Phần 1 · Bài 2b', text: 'Số 5 đọc là:', ask: ['Số 5 đọc là gì?'], choices: ['lăm', 'năm', 'năn'], ans: 'năm', wide: true,
+        ex: ['5 → năm', '15 → mười lăm', ['5', D(5, 'g'), 'năm chấm']],
+        why: ['Số 5 đứng một mình thì đọc là năm.', 'Chỉ khi đứng sau số mười, như 15, mới đọc là mười lăm.', 'Vậy số 5 đọc là năm.'] }),
+      mc({ id: 'b3-p1-3a', head: 'Phần 1 · Bài 3a', text: '3 + 6 > 2 + _', ask: ['Cho 3 cộng 6 lớn hơn 2 cộng mấy? Con chọn số thích hợp nhé.'], choices: ['8', '7', '6'], ans: '6',
+        ex: ['3 + 6 = 9', '2 + 8 = 10: lớn hơn 9', '2 + 7 = 9: bằng 9', '2 + 6 = 8: bé hơn 9 ✓'],
+        why: ['3 cộng 6 bằng 9.', 'Mình thử từng số: 2 cộng 8 bằng 10, 2 cộng 7 bằng 9, đều không bé hơn 9.', '2 cộng 6 bằng 8, bé hơn 9. Vậy điền số 6.'] }),
+      mc({ id: 'b3-p1-3b', head: 'Phần 1 · Bài 3b', text: 'Có 6 cái kẹo, ăn 2 cái kẹo. Còn lại số cái kẹo là:', ask: ['Có 6 cái kẹo, ăn 2 cái kẹo. Còn lại mấy cái kẹo?'], choices: ['4 cái kẹo', '5 cái kẹo', '6 cái kẹo'], ans: '4 cái kẹo', wide: true,
+        ex: [['Có 6', D(4, 'g') + D(2, 'x'), 'ăn 2 còn 4'], '6 − 2 = 4'],
+        why: ['Có 6 cái kẹo, ăn mất 2 cái.', '6 trừ 2 bằng 4.', 'Vậy còn lại 4 cái kẹo.'] }),
+      sign('b3-p1-4', 'Phần 1 · Bài 4', '6 + 4', '3 + 5', '>', ['6 + 4 = 10', '3 + 5 = 8', ['10', D(10, 'g'), 'nhiều hơn'], ['8', D(8), '']],
+        ['6 cộng 4 bằng 10. 3 cộng 5 bằng 8.', '10 nhiều chấm hơn 8, nên 10 lớn hơn 8.', 'Vậy điền dấu lớn hơn.']),
+      mc({ id: 'b3-p1-5', head: 'Phần 1 · Bài 5', text: 'Hình bên có mấy hình tam giác?', ask: ['Hình bên có mấy hình tam giác?'], choices: ['2', '3', '4', '5'], ans: '3', vis: 'tri3', fig: 'tri3',
+        why: ['Mình đếm từng hình tam giác nhé.', 'Có 2 hình nhỏ, và cả hình to cũng là 1 hình tam giác.', 'Tất cả có 3 hình tam giác.'] }),
+      { kind: 'sort', id: 'b3-p2-1a1', head: 'Phần 2 · Bài 1a', text: 'Sắp xếp các số 5, 1, 7, 2 từ bé đến lớn:', nums: [5, 1, 7, 2], dir: 'up', ask: ['Con xếp các số 5, 1, 7, 2 theo thứ tự từ bé đến lớn nhé. Chạm số bé nhất trước.'],
+        ex: [['1', D(1), ''], ['2', D(2), ''], ['5', D(5), ''], ['7', D(7), '']],
+        why: ['Mình xếp chấm cho từng số.', 'Số ít chấm nhất đứng đầu: 1, rồi 2, 5, 7.', 'Từ bé đến lớn là: 1, 2, 5, 7.'] },
+      { kind: 'sort', id: 'b3-p2-1a2', head: 'Phần 2 · Bài 1a', text: 'Sắp xếp các số 5, 1, 7, 2 từ lớn đến bé:', nums: [5, 1, 7, 2], dir: 'down', ask: ['Giờ con xếp từ lớn đến bé nhé. Chạm số lớn nhất trước.'],
+        ex: [['7', D(7), ''], ['5', D(5), ''], ['2', D(2), ''], ['1', D(1), '']],
+        why: ['Số nhiều chấm nhất đứng đầu: 7, rồi 5, 2, 1.', 'Từ lớn đến bé là: 7, 5, 2, 1.'] },
+      calc('b3-p2-1b1', 'Phần 2 · Bài 1b', '5 + 0', ['0', '5', '6', '4'], '5', [['5 + 0', D(5, 'g'), 'không thêm chấm nào']], ['5 chấm, không thêm chấm nào.', 'Vẫn là 5 chấm.', 'Vậy 5 cộng 0 bằng 5.']),
+      calc('b3-p2-1b2', 'Phần 2 · Bài 1b', '0 + 2 + 4', ['5', '6', '7', '4'], '6', ['0 + 2 = 2', '2 + 4 = 6', ['2 + 4', D(2) + D(4, 'b'), 'được 6']],
+        ['Mình tính từ trái sang phải.', '0 cộng 2 bằng 2.', '2 cộng 4 bằng 6. Vậy kết quả là 6.']),
+      calc('b3-p2-1b3', 'Phần 2 · Bài 1b', '7 − 2 + 3', ['6', '7', '8', '9'], '8', ['7 − 2 = 5', ['7', D(5) + D(2, 'x'), 'còn 5'], '5 + 3 = 8', ['5 + 3', D(5) + D(3, 'b'), 'được 8']],
+        ['Mình tính từ trái sang phải.', '7 trừ 2 bằng 5.', '5 cộng 3 bằng 8. Vậy kết quả là 8.']),
+      calc('b3-p2-1b4', 'Phần 2 · Bài 1b', '6 − 3', ['2', '3', '4', '9'], '3', [['6', D(3, 'g') + D(3, 'x'), 'còn 3']], ['6 chấm, bớt đi 3 chấm.', 'Đếm số chấm còn lại: 3 chấm.', 'Vậy 6 trừ 3 bằng 3.']),
+      calc('b3-p2-1b5', 'Phần 2 · Bài 1b', '9 − 3 − 6', ['0', '1', '2', '3'], '0', ['9 − 3 = 6', ['9', D(6) + D(3, 'x'), 'còn 6'], '6 − 6 = 0', ['6', D(6, 'x'), 'còn 0']],
+        ['Mình tính từ trái sang phải.', '9 trừ 3 bằng 6.', '6 trừ 6 bằng 0. Vậy kết quả là 0.']),
+      calc('b3-p2-1b6', 'Phần 2 · Bài 1b', '4 + 6 − 5', ['4', '5', '6', '3'], '5', ['4 + 6 = 10', ['4 + 6', D(4) + D(6, 'b'), 'được 10'], '10 − 5 = 5', ['10', D(5, 'g') + D(5, 'x'), 'còn 5']],
+        ['Mình tính từ trái sang phải.', '4 cộng 6 bằng 10.', '10 trừ 5 bằng 5. Vậy kết quả là 5.']),
+      mc({ id: 'b3-p2-2a', head: 'Phần 2 · Bài 2', text: '7 − _ = 0', ask: ['Điền số: 7 trừ mấy bằng 0?'], choices: ['0', '7', '6', '1'], ans: '7',
+        ex: [['7', D(7, 'x'), 'còn 0']], why: ['Có 7 chấm. Bớt bao nhiêu thì không còn chấm nào?', 'Bớt hết cả 7 chấm thì còn 0.', 'Vậy 7 trừ 7 bằng 0.'] }),
+      mc({ id: 'b3-p2-2b', head: 'Phần 2 · Bài 2', text: '_ + 4 = 2 + 3', ask: ['Điền số: mấy cộng 4 bằng 2 cộng 3?'], choices: ['1', '2', '3', '5'], ans: '1',
+        ex: ['2 + 3 = 5', ['5', D(1, 'b') + D(4), '1 thêm 4']], why: ['Trước hết, 2 cộng 3 bằng 5.', 'Số nào cộng 4 bằng 5? 4 thêm 1 là 5.', 'Vậy điền số 1.'] }),
+      mc({ id: 'b3-p2-2c', head: 'Phần 2 · Bài 2', text: '7 − 5 = _', ask: ['Điền số: 7 trừ 5 bằng mấy?'], choices: ['1', '2', '3', '4'], ans: '2',
+        ex: [['7', D(2, 'g') + D(5, 'x'), 'còn 2']], why: ['7 chấm, bớt đi 5 chấm.', 'Đếm số chấm còn lại: 2 chấm.', 'Vậy 7 trừ 5 bằng 2.'] }),
+      mc({ id: 'b3-p2-2d', head: 'Phần 2 · Bài 2', text: '10 − _ = 3 + 7', ask: ['Điền số: 10 trừ mấy bằng 3 cộng 7?'], choices: ['0', '3', '7', '10'], ans: '0',
+        ex: ['3 + 7 = 10', ['10', D(10, 'g'), 'không bớt chấm nào']], why: ['Trước hết, 3 cộng 7 bằng 10.', '10 trừ mấy mà vẫn còn 10? Trừ 0 thì vẫn còn 10.', 'Vậy điền số 0.'] }),
+      sign('b3-p2-3a', 'Phần 2 · Bài 3', '7 − 3', '5', '<', ['7 − 3 = 4', ['4', D(4), 'ít hơn'], ['5', D(5, 'g'), '']], ['7 trừ 3 bằng 4.', '4 ít chấm hơn 5, nên 4 bé hơn 5.', 'Vậy điền dấu bé hơn.']),
+      sign('b3-p2-3b', 'Phần 2 · Bài 3', '8', '4 + 5', '<', ['4 + 5 = 9', ['8', D(8), 'ít hơn'], ['9', D(9, 'g'), '']], ['4 cộng 5 bằng 9.', '8 ít chấm hơn 9, nên 8 bé hơn 9.', 'Vậy điền dấu bé hơn.']),
+      sign('b3-p2-3c', 'Phần 2 · Bài 3', '9 − 4', '3 + 2', '=', ['9 − 4 = 5', '3 + 2 = 5', ['5', D(5), ''], ['5', D(5), 'bằng nhau']], ['9 trừ 4 bằng 5. 3 cộng 2 bằng 5.', '5 và 5 bằng nhau.', 'Vậy điền dấu bằng.']),
+      sign('b3-p2-3d', 'Phần 2 · Bài 3', '0 + 8', '9', '<', ['0 + 8 = 8', ['8', D(8), 'ít hơn'], ['9', D(9, 'g'), '']], ['0 cộng 8 bằng 8.', '8 ít chấm hơn 9, nên 8 bé hơn 9.', 'Vậy điền dấu bé hơn.']),
+      sign('b3-p2-3e', 'Phần 2 · Bài 3', '8 − 4', '0 + 4', '=', ['8 − 4 = 4', '0 + 4 = 4', ['4', D(4), ''], ['4', D(4), 'bằng nhau']], ['8 trừ 4 bằng 4. 0 cộng 4 bằng 4.', '4 và 4 bằng nhau.', 'Vậy điền dấu bằng.']),
+      sign('b3-p2-3f', 'Phần 2 · Bài 3', '7 + 0', '5 − 0', '>', ['7 + 0 = 7', '5 − 0 = 5', ['7', D(7, 'g'), 'nhiều hơn'], ['5', D(5), '']], ['7 cộng 0 bằng 7. 5 trừ 0 bằng 5.', '7 nhiều chấm hơn 5, nên 7 lớn hơn 5.', 'Vậy điền dấu lớn hơn.']),
+      mc({ id: 'b3-p2-4a', head: 'Phần 2 · Bài 4a', text: 'Viết phép tính thích hợp với hình:', ask: ['Con nhìn hình hai hàng quả táo và chọn phép tính thích hợp nhé.'], choices: ['5 + 4 = 9', '5 + 5 = 10', '9 − 4 = 5'], ans: '5 + 4 = 9', vis: 'apples10', wide: true,
+        ex: [['Hàng trên', D(5), '5 quả'], ['Hàng dưới', D(4, 'b'), '4 quả'], ['Tất cả', D(5) + D(4, 'b'), '9 quả'], '5 + 4 = 9'],
+        why: ['Hàng trên có 5 quả táo. Hàng dưới có 4 quả táo.', 'Gộp lại: 5 cộng 4 bằng 9 quả táo.', 'Phép tính là 5 cộng 4 bằng 9.'] }),
+      mc({ id: 'b3-p2-4b', head: 'Phần 2 · Bài 4b', text: 'Viết phép tính thích hợp với hình:', ask: ['Con nhìn hình các chú chim trên cây và chọn phép tính thích hợp nhé.'], choices: ['4 + 2 = 6', '4 + 3 = 7', '6 − 2 = 3'], ans: '4 + 2 = 6', vis: 'birds6', wide: true,
+        ex: [['Trên cây', D(4), '4 chú chim'], ['Bay tới', D(2, 'b'), '2 chú chim'], ['Tất cả', D(4) + D(2, 'b'), '6 chú chim'], '4 + 2 = 6'],
+        why: ['Trên cây có 4 chú chim. Có thêm 2 chú chim bay tới.', 'Gộp lại: 4 cộng 2 bằng 6 chú chim.', 'Phép tính là 4 cộng 2 bằng 6.'] }),
+      mc({ id: 'b3-p2-5a1', head: 'Phần 2 · Bài 5a', text: 'Một đôi đũa có _ chiếc đũa.', ask: ['Một đôi đũa có mấy chiếc đũa?'], choices: ['1', '2', '3', '4'], ans: '2', vis: 'sticks1', fig: 'sticks1-all',
+        why: ['Mình đếm từng chiếc đũa nhé: 1, 2.', 'Một đôi đũa có 2 chiếc đũa.'] }),
+      mc({ id: 'b3-p2-5a2', head: 'Phần 2 · Bài 5a', text: 'Hai đôi đũa có _ chiếc đũa.', ask: ['Hai đôi đũa có mấy chiếc đũa?'], choices: ['2', '3', '4', '5'], ans: '4', vis: 'sticks2', fig: 'sticks2-all',
+        ex: ['2 + 2 = 4'], why: ['Mỗi đôi đũa có 2 chiếc. Mình đếm: 1, 2, 3, 4.', 'Hai đôi đũa có 4 chiếc đũa.'] }),
+      mc({ id: 'b3-p2-5b1', head: 'Phần 2 · Bài 5b', text: 'Hình bên có _ khối lập phương.', ask: ['Hình bên có mấy khối lập phương?'], choices: ['3', '4', '5', '6'], ans: '4', vis: 'cubes3', fig: 'cubes3-cube',
+        why: ['Khối lập phương có các mặt đều là hình vuông.', 'Mình đếm: 1, 2, 3, 4.', 'Có 4 khối lập phương.'] }),
+      mc({ id: 'b3-p2-5b2', head: 'Phần 2 · Bài 5b', text: 'Hình bên có _ khối hộp chữ nhật.', ask: ['Hình bên có mấy khối hộp chữ nhật?'], choices: ['2', '3', '4', '5'], ans: '3', vis: 'cubes3', fig: 'cubes3-box',
+        why: ['Khối hộp chữ nhật dài hơn, có mặt là hình chữ nhật.', 'Có 3 thanh dài nằm ngang: 1, 2, 3.', 'Có 3 khối hộp chữ nhật.'] }),
+      mc({ id: 'b3-p2-5c', head: 'Phần 2 · Bài 5c', text: 'Chiếc bánh có 10 miếng. Có _ miếng bánh bị lấy đi.', ask: ['Chiếc bánh có 10 miếng. Có bao nhiêu miếng bánh bị lấy đi?'], choices: ['2', '3', '4', '7'], ans: '3', vis: 'cake', fig: 'cake-all',
+        ex: [['10 miếng', D(7, 'g') + D(3, 'x'), 'còn 7, mất 3'], '10 − 7 = 3'],
+        why: ['Chiếc bánh có 10 miếng. Còn lại 7 miếng.', 'Mình đếm chỗ trống: 1, 2, 3.', 'Vậy có 3 miếng bánh bị lấy đi.'] })
+    ];
+  }
+  rv3Fig(name, explain) {
+    const E = [], T = (i) => 0.5 + i * 0.9;
+    if (name === 'tri3') {
+      const A = [180, 12], B = [20, 196], C = [284, 196], Dp = [140, 196];
+      const p = arr => arr.map(x => x.join(',')).join(' ');
+      if (explain) [[A, B, Dp], [A, Dp, C], [A, B, C]].forEach((tr, i) => E.push({ k: 'poly', pts: p(tr), fill: ['#FDBA74', '#86EFAC', '#93C5FD'][i], stroke: 'none', cls: 'trihl', style: 'animation-delay: ' + (0.4 + i * 1.3).toFixed(1) + 's' }));
+      E.push({ k: 'poly', pts: p([A, B, C]), fill: 'none', stroke: '#0F172A', sw: 4 }, { k: 'line', x1: A[0], y1: A[1], x2: Dp[0], y2: Dp[1], stroke: '#0F172A', sw: 4 });
+      return { box: '0 0 304 210', w: explain ? 330 : 300, h: explain ? 228 : 207, els: E };
+    }
+    if (name === 'apples10') {
+      for (let r = 0; r < 2; r++) for (let i = 0; i < 5 - r; i++) {
+        const x = 34 + i * 58, y = 46 + r * 64;
+        E.push({ k: 'path', d: 'M' + x + ' ' + (y - 20) + ' Q' + (x + 2) + ' ' + (y - 30) + ' ' + (x + 6) + ' ' + (y - 32), stroke: '#78350F', sw: 3, fill: 'none' });
+        E.push({ k: 'ell', cx: x + 10, cy: y - 28, rx: 8, ry: 4, fill: '#16A34A' });
+        E.push({ k: 'circ', cx: x, cy: y, r: 22, fill: '#EF4444', stroke: '#991B1B', sw: 2 }, { k: 'circ', cx: x - 8, cy: y - 8, r: 5, fill: 'rgba(255,255,255,0.6)' });
+      }
+      E.push({ k: 'path', d: 'M300 18 Q316 18 316 40 L316 70 Q316 78 326 78 Q316 78 316 86 L316 118 Q316 138 300 138', stroke: '#475569', sw: 3, fill: 'none' }, { k: 'text', x: 346, y: 88, t: '?', size: 34, fill: '#475569' });
+      return { box: '0 0 370 150', w: 400, h: 162, els: E };
+    }
+    if (name === 'birds6') {
+      E.push({ k: 'path', d: 'M120 196 Q128 140 118 90 Q112 60 130 30', stroke: '#57534E', sw: 14, fill: 'none' }, { k: 'path', d: 'M122 120 Q80 110 40 120', stroke: '#57534E', sw: 8, fill: 'none' }, { k: 'path', d: 'M124 80 Q170 70 210 82', stroke: '#57534E', sw: 8, fill: 'none' });
+      [[60, 104], [190, 66], [126, 26], [40, 118], [214, 80]].forEach(c => E.push({ k: 'circ', cx: c[0], cy: c[1], r: 14, fill: '#4ADE80', stroke: '#166534', sw: 2 }));
+      const bird = (x, y, col, fly) => {
+        E.push({ k: 'ell', cx: x, cy: y, rx: 18, ry: 14, fill: col, stroke: '#1E293B', sw: 2 }, { k: 'circ', cx: x + 14, cy: y - 10, r: 9, fill: col, stroke: '#1E293B', sw: 2 }, { k: 'circ', cx: x + 17, cy: y - 12, r: 2, fill: '#0F172A' });
+        E.push({ k: 'poly', pts: (x + 22) + ',' + (y - 12) + ' ' + (x + 31) + ',' + (y - 9) + ' ' + (x + 22) + ',' + (y - 6), fill: '#F97316' });
+        if (fly) E.push({ k: 'path', d: 'M' + (x - 8) + ' ' + (y - 4) + ' Q' + (x - 4) + ' ' + (y - 34) + ' ' + (x + 8) + ' ' + (y - 6), fill: col, stroke: '#1E293B', sw: 2 });
+      };
+      [[66, 100], [176, 62], [100, 156], [150, 116]].forEach(b => bird(b[0], b[1], '#93C5FD', false));
+      [[300, 60], [360, 104]].forEach(b => bird(b[0], b[1], '#FDBA74', true));
+      return { box: '0 0 400 200', w: 400, h: 200, els: E };
+    }
+    if (name === 'sticks1' || name === 'sticks2') {
+      const pairs = name === 'sticks1' ? 1 : 2; let k = 0;
+      for (let p = 0; p < pairs; p++) for (let i = 0; i < 2; i++) {
+        const x = 40 + p * 130 + i * 30;
+        E.push({ k: 'poly', pts: x + ',20 ' + (x + 12) + ',20 ' + (x + 9) + ',200 ' + (x + 3) + ',200', fill: p ? '#D97706' : '#B45309', stroke: '#78350F', sw: 2 });
+        E.push({ k: 'rect', x: x, y: 20, w: 12, h: 26, rx: 2, fill: '#DC2626' });
+        if (explain) { k++; E.push.apply(E, this.rvBadge(x + 6, 220, k, T(k - 1))); }
+      }
+      const W = 60 + pairs * 130 - 40;
+      return { box: '0 0 ' + W + ' 240', w: Math.round(W * 0.9), h: 216, els: E };
+    }
+    if (name === 'cubes3') {
+      const P = this.rvIso([60, 200], 40);
+      const grey = ['#E2E8F0', '#94A3B8', '#475569'], dark = ['#94A3B8', '#475569', '#1E293B'];
+      E.push.apply(E, this.rvPrism(P, 0, 0, 0, 3.6, 0.8, 0.5, grey));
+      [0.1, 2.8].forEach(X => E.push.apply(E, this.rvPrism(P, X, 0.05, 0.5, 0.7, 0.7, 0.7, dark)));
+      E.push.apply(E, this.rvPrism(P, 0, 0, 1.2, 3.6, 0.8, 0.5, grey));
+      [0.1, 2.8].forEach(X => E.push.apply(E, this.rvPrism(P, X, 0.05, 1.7, 0.7, 0.7, 0.7, dark)));
+      E.push.apply(E, this.rvPrism(P, 0, 0, 2.4, 3.6, 0.8, 0.5, grey));
+      if (explain === 'cube') [P(0.45, 0.75, 0.85), P(3.15, 0.75, 0.85), P(0.45, 0.75, 2.05), P(3.15, 0.75, 2.05)].forEach((pt, i) => E.push.apply(E, this.rvBadge(pt[0], pt[1], i + 1, T(i), '#2563EB')));
+      if (explain === 'box') [P(1.8, 0.8, 0.25), P(1.8, 0.8, 1.45), P(1.8, 0.8, 2.65)].forEach((pt, i) => E.push.apply(E, this.rvBadge(pt[0], pt[1], i + 1, T(i), '#C2410C')));
+      return { box: '22 74 174 224', w: explain ? 202 : 171, h: explain ? 260 : 220, els: E };
+    }
+    if (name === 'cake') {
+      const cx = 130, cy = 120, r = 100, gone = [2, 3, 4];
+      let k = 0;
+      for (let i = 0; i < 10; i++) {
+        const a0 = (i / 10) * Math.PI * 2 - Math.PI / 2, a1 = ((i + 1) / 10) * Math.PI * 2 - Math.PI / 2, am = (a0 + a1) / 2;
+        const pt = a => [Math.round((cx + Math.cos(a) * r) * 10) / 10, Math.round((cy + Math.sin(a) * r) * 10) / 10];
+        const p0 = pt(a0), p1 = pt(a1), miss = gone.indexOf(i) >= 0;
+        E.push({ k: 'path', d: 'M' + cx + ' ' + cy + ' L' + p0[0] + ' ' + p0[1] + ' A' + r + ' ' + r + ' 0 0 1 ' + p1[0] + ' ' + p1[1] + ' Z', fill: miss ? '#FFFFFF' : '#FDE68A', stroke: miss ? '#CBD5E1' : '#92400E', sw: miss ? 2 : 3 });
+        const mx = Math.round(cx + Math.cos(am) * r * 0.66), my = Math.round(cy + Math.sin(am) * r * 0.66);
+        if (!miss) E.push({ k: 'circ', cx: mx, cy: my, r: 9, fill: '#DC2626' });
+        else if (explain) { k++; E.push.apply(E, this.rvBadge(mx, my, k, T(k - 1))); }
+      }
+      return { box: '20 10 220 220', w: 220, h: 220, els: E };
+    }
+    return null;
+  }
   // ---------- Toán: các ô chủ đề (bé tự chọn, không theo thứ tự). Chủ đề xong trong phiên thì tô xanh ----------
   topicDefs() {
     return [
@@ -2158,7 +2506,7 @@ class Component extends DCLogic {
     const s = this.st();
     const sayRaw = s.say || this.defaultSay(s);
     const say = this.sayText(sayRaw);
-    const titles = { rvlist: 'Ôn tập', rv: this.isRv1(s) ? 'Bài tập 1 · Ôn tập cuối học kì I' : 'Toán · ' + ((this.topicDefs().find(x => x.id === s.rvSet) || {}).name || ''), home: 'Bé Vui Học', map: 'Toán · Chọn chủ đề', mlist: 'Cộng và trừ trong phạm vi 10', add: 'Bài ' + s.mBai + ': ' + this.bai(s.mBai).name, eo: 'Số chẵn, số lẻ', sort: 'So sánh, xếp số', spell: 'Tiếng Việt · Vần an', parent: 'Khu người lớn', dash: 'Bảng kết quả học tập · Cộng và trừ' };
+    const titles = { rvlist: 'Ôn tập', rv: this.isRv1(s) ? 'Bài tập ' + this.rvNum(s.rvSet) + ' · Ôn tập cuối học kì I' : 'Toán · ' + ((this.topicDefs().find(x => x.id === s.rvSet) || {}).name || ''), home: 'Bé Vui Học', map: 'Toán · Chọn chủ đề', mlist: 'Cộng và trừ trong phạm vi 10', add: 'Bài ' + s.mBai + ': ' + this.bai(s.mBai).name, eo: 'Số chẵn, số lẻ', sort: 'So sánh, xếp số', spell: 'Tiếng Việt · Vần an', parent: 'Khu người lớn', dash: 'Bảng kết quả học tập · Cộng và trừ' };
     const back = { rvlist: 'home', rv: this.isRv1(s) ? 'rvlist' : 'map', map: 'home', mlist: 'map', add: 'map', eo: 'map', sort: 'map', spell: 'home', parent: 'home', dash: 'parent' };
     const seg = (on, w) => 'min-height: 44px; ' + (w ? 'flex: 1; ' : '') + 'padding: 0 14px; border-radius: 12px; border: 2px solid ' + (on ? '#2563EB' : '#D5DEEA') + '; background: ' + (on ? '#2563EB' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0F172A') + '; font-size: 16px; font-weight: 800; cursor: pointer';
     const chip = (bg, fg) => 'font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 10px; background: ' + bg + '; color: ' + fg + '; white-space: nowrap';
