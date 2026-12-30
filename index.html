@@ -204,9 +204,14 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
 
     <sc-if value="{{isRvList}}" hint-placeholder-val="{{ false }}">
       <div class="scr-in panel" style="flex: 1; background: #FFFFFF; border-radius: 36px; border: 3px solid #DBEAFE; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px">
-        <div style="font-size: 24px; font-weight: 800; color: #475569">Ôn tập cuối học kì I · Toán lớp 1</div>
-        <div class="pop-in" style="display: flex; flex-direction: column; gap: 18px">
-          <button class="clay" onClick="{{openRv1}}" style="min-height: 150px; border: none; border-radius: 32px; background: linear-gradient(150deg, #FDBA74, #F97316); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 26px; padding: 0 34px; text-align: left">
+        <div style="display: flex; gap: 18px">
+          <button class="clay" onClick="{{setSubjMath}}" style="{{rvTabMath}}"><span class="baloo">1 + 2</span> Toán</button>
+          <button class="clay" onClick="{{setSubjTV}}" style="{{rvTabTV}}"><span class="baloo">a ă â</span> Tiếng Việt</button>
+        </div>
+        <div style="font-size: 24px; font-weight: 800; color: #475569">{{rvListHead}}</div>
+        <sc-if value="{{rvSubjMath}}" hint-placeholder-val="{{ true }}">
+        <div class="pop-in" style="display: flex; flex-direction: column; gap: 16px">
+          <button class="clay" onClick="{{openRv1}}" style="min-height: 128px; border: none; border-radius: 32px; background: linear-gradient(150deg, #FDBA74, #F97316); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 26px; padding: 0 34px; text-align: left">
             <span style="width: 96px; height: 96px; border-radius: 28px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 900; flex-shrink: 0">1</span>
             <span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
               <span style="font-size: 40px; font-weight: 900">Bài tập 1</span>
@@ -215,7 +220,7 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
             </span>
             <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
           </button>
-          <button class="clay" onClick="{{openRv2}}" style="min-height: 150px; border: none; border-radius: 32px; background: linear-gradient(150deg, #A5B4FC, #6366F1); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 26px; padding: 0 34px; text-align: left">
+          <button class="clay" onClick="{{openRv2}}" style="min-height: 128px; border: none; border-radius: 32px; background: linear-gradient(150deg, #A5B4FC, #6366F1); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 26px; padding: 0 34px; text-align: left">
             <span style="width: 96px; height: 96px; border-radius: 28px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 900; flex-shrink: 0">2</span>
             <span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
               <span style="font-size: 40px; font-weight: 900">Bài tập 2</span>
@@ -224,7 +229,7 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
             </span>
             <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
           </button>
-          <button class="clay" onClick="{{openRv3}}" style="min-height: 150px; border: none; border-radius: 32px; background: linear-gradient(150deg, #6EE7B7, #059669); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 26px; padding: 0 34px; text-align: left">
+          <button class="clay" onClick="{{openRv3}}" style="min-height: 128px; border: none; border-radius: 32px; background: linear-gradient(150deg, #6EE7B7, #059669); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 26px; padding: 0 34px; text-align: left">
             <span style="width: 96px; height: 96px; border-radius: 28px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 900; flex-shrink: 0">3</span>
             <span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
               <span style="font-size: 40px; font-weight: 900">Bài tập 3</span>
@@ -234,6 +239,20 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
             <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
+        </sc-if>
+        <sc-if value="{{rvSubjTV}}" hint-placeholder-val="{{ false }}">
+        <div class="pop-in" style="display: flex; flex-direction: column; gap: 16px">
+          <button class="clay" onClick="{{openTv1}}" style="min-height: 128px; border: none; border-radius: 32px; background: linear-gradient(150deg, #F9A8D4, #DB2777); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 26px; padding: 0 34px; text-align: left">
+            <span style="width: 96px; height: 96px; border-radius: 28px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 900; flex-shrink: 0">1</span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 40px; font-weight: 900">Bài tập 1 · Mùa quả chín</span>
+              <span style="font-size: 22px; font-weight: 700">{{rvListSubT}}</span>
+              <span style="display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.35); overflow: hidden; margin-top: 4px"><span style="{{rvListBarT}}"></span></span>
+            </span>
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        </sc-if>
       </div>
     </sc-if>
 
@@ -246,6 +265,12 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
         </div>
         <div style="flex: 1; min-height: 0; display: flex; gap: 20px">
           <div class="q-in" data-k="{{rvKey}}" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+            <sc-if value="{{rvHasPsg}}" hint-placeholder-val="{{ false }}">
+              <div style="background: #F0F9FF; border: 3px solid #BAE6FD; border-radius: 24px; padding: 10px 20px; font-size: 25px; font-weight: 700; line-height: 1.45; color: #0F172A; max-width: 100%; box-sizing: border-box">
+                <div class="baloo" style="text-align: center; font-size: 28px; font-weight: 900; color: #0369A1">{{rvPsg.title}}</div>
+                <div><sc-for list="{{rvPsg.toks}}" as="p" hint-placeholder-count="3"><span style="{{p.style}}">{{p.t}}</span></sc-for></div>
+              </div>
+            </sc-if>
             <div class="baloo" style="font-size: 40px; font-weight: 800; line-height: 1.25; text-align: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; max-width: 100%">
               <sc-for list="{{rvToks}}" as="t" hint-placeholder-count="3">
                 <sc-if value="{{t.isTxt}}" hint-placeholder-val="{{ true }}"><span>{{t.t}}</span></sc-if>
@@ -275,12 +300,12 @@ html,body{height:100%;margin:0;background:#DDE3EC;overflow:hidden;-webkit-tap-hi
               </div>
             </sc-if>
             <sc-if value="{{rvIsSort}}" hint-placeholder-val="{{ false }}">
-              <div class="pop-in" style="display: flex; gap: 16px; justify-content: center">
+              <div class="pop-in" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap">
                 <sc-for list="{{rvSortCards}}" as="c" hint-placeholder-count="4">
-                  <button class="{{c.cls}}" onClick="{{c.pick}}" disabled="{{c.gone}}" aria-label="Số {{c.label}}" style="{{c.style}}">{{c.label}}</button>
+                  <button class="{{c.cls}}" onClick="{{c.pick}}" disabled="{{c.gone}}" aria-label="{{c.label}}" style="{{c.style}}">{{c.label}}</button>
                 </sc-for>
               </div>
-              <div style="display: flex; align-items: center; gap: 14px">
+              <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center">
                 <span style="font-size: 20px; font-weight: 800; color: #475569; width: 78px; text-align: right">{{rvSortArrow}}</span>
                 <sc-for list="{{rvSortSlots}}" as="sl" hint-placeholder-count="4"><span class="{{sl.cls}}" style="{{sl.style}}">{{sl.v}}</span></sc-for>
               </div>
@@ -874,7 +899,7 @@ class Component extends DCLogic {
   componentWillUnmount() { this.stopAll(); }
   componentDidMount() {
     try {
-      Promise.all(['audio-vi.json', 'audio-vi-2.json'].map(u => fetch(u + '?v=5346a7d43e').then(r => r.json()))).then(a => Object.assign({}, a[0], a[1])).then(m => {
+      Promise.all(['audio-vi.json', 'audio-vi-2.json', 'audio-vi-3.json'].map(u => fetch(u + '?v=ffca11bc8c').then(r => r.json()))).then(a => Object.assign({}, a[0], a[1], a[2])).then(m => {
         this.audioData = m; this.setState({ audioReady: 'ok' });
         if (this.pending) { const p = this.pending; this.pending = null; this.speak(p[0], p[1]); }
       }).catch(() => this.setState({ audioReady: 'fail' }));
@@ -1174,7 +1199,7 @@ class Component extends DCLogic {
   st() {
     return Object.assign({ screen: 'home', stars: 12, hint: 0, done: false, counted: 0, micOpen: false, voice: '', heard: '', say: '',
       mBai: 1, mPart: 'easy', mQ: null, mStep: 1, mPlan: [], mIdx: 0, mScore: 0, mRes: [], mSid: 0, mWrongs: 0, mStepWrongs: [0, 0], mHintMax: 0, mOverlay: '', mGain: 0, mChoices: [], best: this.logBest(), passed: this.logPassed(), unlockAll: false, dashTab: 'overview', dashSrc: 'all', logRev: 0,
-      rvSet: 'rv1', rvPQ: [], tDone: this.tLoad(), tResetMsg: '', rvIdx: 0, rvRes: [], rvWrong: 0, rvOk: false, rvPicked: '', rvPlaced: [], rvEx: 0, rvEnd: false, eoPlan: [], eoIdx: 0, eoPick: '', eoWrong: 0, eoRes: [], eoEnd: false, cPlan: [], cIdx: 0, cWrong: 0, cOk: false, cRes: [], cEnd: false, cPicked: null, placed: [], spellIdx: 0, spellStep: -1, spellOk: false, speed: 'Chậm', gate: '', tol: 1, calm: false, audioReady: '' }, this.state || {});
+      rvSet: 'rv1', rvSubj: 'math', rvPQ: [], tDone: this.tLoad(), tResetMsg: '', rvIdx: 0, rvRes: [], rvWrong: 0, rvOk: false, rvPicked: '', rvPlaced: [], rvEx: 0, rvEnd: false, eoPlan: [], eoIdx: 0, eoPick: '', eoWrong: 0, eoRes: [], eoEnd: false, cPlan: [], cIdx: 0, cWrong: 0, cOk: false, cRes: [], cEnd: false, cPicked: null, placed: [], spellIdx: 0, spellStep: -1, spellOk: false, speed: 'Chậm', gate: '', tol: 1, calm: false, audioReady: '' }, this.state || {});
   }
   stopAll() {
     if (this.timer) { clearTimeout(this.timer); this.timer = null; }
@@ -1309,13 +1334,13 @@ class Component extends DCLogic {
   // why = lời giải thích cô đọc; câu cuối của why cũng là lời chốt khi bé làm đúng.
   // câu của bộ đang làm: Bài tập 1 (cố định) hoặc 10 câu luyện thêm của một chủ đề Toán
   rvQs() { const s = this.state || {}; return this.isRv1(s) ? this.rvBank(s.rvSet || 'rv1') : (s.rvPQ || []); }
-  isRv1(s) { return !s.rvSet || /^rv[123]$/.test(s.rvSet); }
+  isRv1(s) { return !s.rvSet || /^(rv[123]|tv1)$/.test(s.rvSet); }
   rvNum(k) { return k && k !== 'rv1' ? Number(k.slice(2)) : 1; }
-  rvSfx(k) { return k && k !== 'rv1' ? k.slice(2) : ''; } // bài ôn cố định (Bài tập 1, 2), không phải chủ đề luyện thêm
+  rvSfx(k) { return !k || k === 'rv1' ? '' : k === 'tv1' ? 'T' : k.slice(2); } // bài ôn cố định (Bài tập 1, 2), không phải chủ đề luyện thêm
   rvBank(k) {
-    if (k === 'rv2' || k === 'rv3') {
+    if (k === 'rv2' || k === 'rv3' || k === 'tv1') {
       const c = this.rvCaches || (this.rvCaches = {});
-      if (!c[k]) { c[k] = k === 'rv2' ? this.rv2Qs() : this.rv3Qs(); c[k].forEach(q => { q.ok = q.why[q.why.length - 1]; if (!q.full && q.kind === 'mc') q.full = q.text.replace('_', q.ans); }); }
+      if (!c[k]) { c[k] = k === 'rv2' ? this.rv2Qs() : k === 'tv1' ? this.tv1Qs() : this.rv3Qs(); c[k].forEach(q => { q.ok = q.why[q.why.length - 1]; if (!q.full && q.kind === 'mc') q.full = q.text.replace('_', q.ans); }); }
       return c[k];
     }
     if (this.rvCache) return this.rvCache;
@@ -1414,11 +1439,13 @@ class Component extends DCLogic {
     return { rvList: 'Con chọn bài ôn tập nhé.', rvIntro: 'Bài tập 1: ôn tập cuối học kì 1. Mình bắt đầu nhé.', rvWrong: 'Chưa đúng rồi. Cô giải thích nhé.',
       rvLook: 'Con nhìn nút đang sáng nhé.', rvSortGood: 'Đúng rồi, chạm số tiếp theo.', rvEnd: 'Hải Yến làm xong Bài tập 1 rồi! Con giỏi quá!', rvAgain: 'Mình làm lại Bài tập 1 từ đầu nhé.',
       rvIntro2: 'Bài tập 2: ôn tập cuối học kì 1. Mình bắt đầu nhé.', rvEnd2: 'Hải Yến làm xong Bài tập 2 rồi! Con giỏi quá!', rvAgain2: 'Mình làm lại Bài tập 2 từ đầu nhé.',
-      rvIntro3: 'Bài tập 3: ôn tập cuối học kì 1. Mình bắt đầu nhé.', rvEnd3: 'Hải Yến làm xong Bài tập 3 rồi! Con giỏi quá!', rvAgain3: 'Mình làm lại Bài tập 3 từ đầu nhé.' };
+      rvIntro3: 'Bài tập 3: ôn tập cuối học kì 1. Mình bắt đầu nhé.', rvEnd3: 'Hải Yến làm xong Bài tập 3 rồi! Con giỏi quá!', rvAgain3: 'Mình làm lại Bài tập 3 từ đầu nhé.',
+      rvIntroT: 'Ôn tập Tiếng Việt, bài tập 1. Mình bắt đầu nhé.', rvEndT: 'Hải Yến làm xong bài ôn Tiếng Việt rồi! Con giỏi quá!', rvAgainT: 'Mình làm lại bài ôn Tiếng Việt từ đầu nhé.',
+      rvListTV: 'Con chọn bài ôn Tiếng Việt nhé.', rvListMath: 'Con chọn bài ôn Toán nhé.', rvWordGood: 'Đúng rồi, chạm từ tiếp theo.' };
   }
   rvPhrases() {
     const f = this.rvFixed(), out = Object.keys(f).map(k => f[k]);
-    this.rvBank().concat(this.rvBank('rv2'), this.rvBank('rv3')).forEach(q => { q.ask.forEach(x => out.push(x)); q.why.forEach(x => out.push(x)); });
+    this.rvBank().concat(this.rvBank('rv2'), this.rvBank('rv3'), this.rvBank('tv1')).forEach(q => { q.ask.forEach(x => out.push(x)); q.why.forEach(x => out.push(x)); (q.words || []).forEach(w => out.push(this.tvWordSay(w))); });
     return out;
   }
   // tiến độ lưu trong máy để bé làm tiếp lần sau
@@ -1433,7 +1460,7 @@ class Component extends DCLogic {
   }
   rvQReset() { return { rvWrong: 0, rvOk: false, rvPicked: '', rvPlaced: [], rvEx: 0 }; }
   rvCur(s) { return this.rvQs()[s.rvIdx] || null; }
-  rvSortOrder(q) { return q.nums.slice().sort((x, y) => q.dir === 'up' ? x - y : y - x); }
+  rvSortOrder(q) { if (q.order) return q.order.slice(); return q.nums.slice().sort((x, y) => q.dir === 'up' ? x - y : y - x); }
   rvSolved(s, q) {
     const ch = this.cheerUp(s.rvIdx === this.rvQs().length - 1);
     const res = s.rvRes.concat([s.rvWrong ? 'help' : 'ok']);
@@ -1457,7 +1484,7 @@ class Component extends DCLogic {
     if (n !== want) { this.rvWrongPick(s, q, String(n)); return; }
     const placed = s.rvPlaced.concat([n]);
     if (placed.length === order.length) { this.setState({ rvPlaced: placed }); this.rvSolved(this.st(), q); }
-    else { this.setState({ rvPlaced: placed, rvPicked: '' }); this.speak([this.W(n)]); }
+    else { this.setState({ rvPlaced: placed, rvPicked: '' }); this.speak([typeof n === 'string' ? this.tvWordSay(n) : this.W(n)]); }
   }
   rvNext() {
     const s = this.st();
@@ -1597,7 +1624,7 @@ class Component extends DCLogic {
     const hops = nl.hops.map((h, i) => ({ label: h[2], style: 'grid-column: ' + (h[0] + 1) + ' / ' + (h[1] + 2) + '; animation-delay: ' + (0.75 + i * 0.7).toFixed(2) + 's' }));
     return { cells: cells, hops: hops, hasHops: hops.length > 0 };
   }
-  rvListSubOf(k) { const d = this.rvLoad(k), n = this.rvBank(k).length; return d.idx >= n ? 'Đã xong · đúng ngay ' + d.res.filter(x => x === 'ok').length + '/' + n + ' câu · chạm để làm lại' : d.idx > 0 ? 'Đang làm: câu ' + (d.idx + 1) + '/' + n : n + ' câu · Phần 1 trắc nghiệm, Phần 2 tự luận'; }
+  rvListSubOf(k) { const d = this.rvLoad(k), n = this.rvBank(k).length; return d.idx >= n ? 'Đã xong · đúng ngay ' + d.res.filter(x => x === 'ok').length + '/' + n + ' câu · chạm để làm lại' : d.idx > 0 ? 'Đang làm: câu ' + (d.idx + 1) + '/' + n : n + (k === 'tv1' ? ' câu · Đọc hiểu, Viết, Bài tập' : ' câu · Phần 1 trắc nghiệm, Phần 2 tự luận'); }
   rvListBarOf(k) { const d = this.rvLoad(k), n = this.rvBank(k).length; return 'display: block; height: 100%; border-radius: 6px; background: ' + (k === 'rv1' || !k ? '#F59E0B' : '#FDE68A') + '; width: ' + Math.round(Math.min(d.idx, n) / n * 100) + '%'; }
   rvView(s) {
     const Q = this.rvQs(), q = this.rvCur(s) || Q[0], n = Q.length;
@@ -1611,19 +1638,19 @@ class Component extends DCLogic {
       if (s.rvOk && isAns) cls += ' right-pop';
       const bg = s.rvOk && isAns ? '#16A34A' : '#FFFFFF', fg = s.rvOk && isAns ? '#FFFFFF' : '#0F172A';
       const bd = help && isAns ? '5px solid #F59E0B' : s.rvOk && isAns ? '3px solid #15803D' : '3px solid #DBEAFE';
-      const w = q.wide ? 'min-width: 210px; padding: 0 22px; font-size: 38px' : q.sign ? 'width: 116px; font-size: 60px' : 'width: 116px; font-size: 52px';
-      return { label: label, cls: cls, style: w + '; height: 104px; border-radius: 28px; border: ' + bd + '; background: ' + bg + '; color: ' + fg + '; font-weight: 900; cursor: pointer; font-family: \'Baloo 2\', \'Nunito\', sans-serif',
+      const w = q.small ? 'min-width: 150px; padding: 0 20px; font-size: 30px' : q.words ? 'min-width: 96px; padding: 0 20px; font-size: 38px' : q.wide ? 'min-width: 210px; padding: 0 22px; font-size: 38px' : q.sign ? 'width: 116px; font-size: 60px' : 'width: 116px; font-size: 52px';
+      return { label: label, cls: cls, style: w + '; height: ' + (q.small ? 78 : q.words ? 88 : 104) + 'px; border-radius: 28px; border: ' + bd + '; background: ' + bg + '; color: ' + fg + '; font-weight: 900; cursor: pointer; font-family: \'Baloo 2\', \'Nunito\', sans-serif',
         pick: () => this.rvPick(label) };
     };
     const choices = q.kind === 'mc' ? q.choices.map((c, i) => Object.assign(choiceBtn(c, c === q.ans), { letter: 'ABCD'[i] })) : [];
     let sortCards = [], sortSlots = [];
     if (q.kind === 'sort') {
       const order = this.rvSortOrder(q), placed = s.rvPlaced || [], want = order[placed.length];
-      sortCards = q.nums.map(v => {
+      sortCards = (q.words || q.nums).map(v => {
         const used = placed.indexOf(v) >= 0, b = choiceBtn(String(v), help && v === want);
         return Object.assign(b, { gone: used, style: b.style.replace('width: 116px', 'width: 100px') + (used ? '; opacity: 0.25' : ''), pick: () => this.rvPickNum(v) });
       });
-      sortSlots = order.map((v, i) => ({ v: placed[i] !== undefined ? String(placed[i]) : '', cls: placed[i] !== undefined ? 'right-pop' : '', style: 'width: 84px; height: 88px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; font-family: \'Baloo 2\', sans-serif; ' + (placed[i] !== undefined ? 'background: #DCFCE7; border: 3px solid #16A34A; color: #15803D' : 'background: #F1F5FD; border: 3px dashed #93C5FD; color: #93C5FD') }));
+      sortSlots = order.map((v, i) => ({ v: placed[i] !== undefined ? String(placed[i]) : '', cls: placed[i] !== undefined ? 'right-pop' : '', style: (q.words ? 'min-width: 70px; padding: 0 12px; font-size: 34px !important; height: 72px;' : 'width: 84px; height: 88px;') + ' border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; font-family: \'Baloo 2\', sans-serif; ' + (placed[i] !== undefined ? 'background: #DCFCE7; border: 3px solid #16A34A; color: #15803D' : 'background: #F1F5FD; border: 3px dashed #93C5FD; color: #93C5FD') }));
     }
     const vis = !q.vis ? null : typeof q.vis === 'string' ? this.rvFig(q.vis, '') : this.ptFig(q.vis, false);
     const fp = (typeof q.fig === 'string' ? q.fig : '').split('-');
@@ -1633,9 +1660,9 @@ class Component extends DCLogic {
     const lg = q.legend === true ? { sq: 2, ci: 1, tr: 8, re: 3 } : q.legend || { sq: 0, ci: 0, tr: 0, re: 0 };
     const dots = Array.from({ length: n }, (x, i) => ({ style: 'flex: 1; height: 12px; border-radius: 6px; background: ' + (res[i] === 'ok' ? '#16A34A' : res[i] === 'help' ? '#F59E0B' : i === s.rvIdx ? '#2563EB' : '#E2E8F0') }));
     return {
-      rvHead: q.head, rvCount: 'Câu ' + Math.min(s.rvIdx + 1, n) + '/' + n, rvDots: dots, rvKey: 'rv' + (s.rvSet || '') + s.rvIdx, rvEndTitle: this.isRv1(s) ? 'Hải Yến làm xong Bài tập ' + this.rvNum(s.rvSet) + '!' : 'Hải Yến làm xong chủ đề!', rvEndBtn: this.isRv1(s) ? 'Về Ôn tập' : 'Về chủ đề', rvEndGo: () => this.go(this.isRv1(s) ? 'rvlist' : 'map'),
+      rvHead: q.head, rvCount: 'Câu ' + Math.min(s.rvIdx + 1, n) + '/' + n, rvDots: dots, rvKey: 'rv' + (s.rvSet || '') + s.rvIdx, rvEndTitle: s.rvSet === 'tv1' ? 'Hải Yến làm xong bài ôn Tiếng Việt!' : this.isRv1(s) ? 'Hải Yến làm xong Bài tập ' + this.rvNum(s.rvSet) + '!' : 'Hải Yến làm xong chủ đề!', rvEndBtn: this.isRv1(s) ? 'Về Ôn tập' : 'Về chủ đề', rvEndGo: () => this.go(this.isRv1(s) ? 'rvlist' : 'map'),
       rvToks: this.rvToks(s.rvOk && q.kind === 'mc' ? q.full : q.text, ''), rvLegend: !!q.legend, rvLgSq: lg.sq, rvLgCi: lg.ci, rvLgTr: lg.tr, rvLgRe: lg.re,
-      rvIsMC: q.kind === 'mc', rvIsSort: q.kind === 'sort', rvChoices: choices, rvSortCards: sortCards, rvSortSlots: sortSlots, rvSortArrow: q.dir === 'up' ? 'bé → lớn' : 'lớn → bé',
+      rvIsMC: q.kind === 'mc', rvIsSort: q.kind === 'sort', rvChoices: choices, rvSortCards: sortCards, rvSortSlots: sortSlots, rvSortArrow: q.words ? 'Câu:' : q.dir === 'up' ? 'bé → lớn' : 'lớn → bé', rvHasPsg: !!q.psg, rvPsg: q.psg ? this.tvPsgView(s, q) : { title: '', toks: [] },
       rvHasVis: !!vis, rvVisBox: vis ? vis.box : '0 0 10 10', rvVisW: vis ? vis.w : 0, rvVisH: vis ? vis.h : 0, rvVisEls: vis ? this.rvSvgEls(vis.els) : [],
       rvExOn: !!s.rvEx && !s.rvEnd, rvExKey: 'ex' + (s.rvSet || '') + s.rvIdx + '-' + (s.rvEx || 0), rvExItems: s.rvEx ? this.rvExItems(q) : [],
       rvHasNL: !!nl, rvNL: nl || { cells: [], hops: [], hasHops: false },
@@ -1643,7 +1670,13 @@ class Component extends DCLogic {
       rvTriNums: triNums, rvHasTriNums: triNums.length > 0,
       rvShowNext: !!s.rvOk && !s.rvEnd, rvNext: () => this.rvNext(), rvEnd: !!s.rvEnd,
       rvEndScore: 'Đúng ngay ' + firstOk + '/' + n + ' câu', rvEndDots: Q.map((x, i) => ({ style: 'width: 14px; height: 14px; border-radius: 7px; background: ' + (res[i] === 'ok' ? '#16A34A' : res[i] === 'help' ? '#F59E0B' : '#E2E8F0') })),
-      rvListSub: this.rvListSubOf('rv1'), rvListBar: this.rvListBarOf('rv1'), rvListSub2: this.rvListSubOf('rv2'), rvListBar2: this.rvListBarOf('rv2'), rvListSub3: this.rvListSubOf('rv3'), rvListBar3: this.rvListBarOf('rv3'),
+      rvListSub: this.rvListSubOf('rv1'), rvListBar: this.rvListBarOf('rv1'), rvListSub2: this.rvListSubOf('rv2'), rvListBar2: this.rvListBarOf('rv2'), rvListSub3: this.rvListSubOf('rv3'), rvListBar3: this.rvListBarOf('rv3'), rvListSubT: this.rvListSubOf('tv1'), rvListBarT: this.rvListBarOf('tv1'),
+      rvSubjMath: s.rvSubj !== 'tv', rvSubjTV: s.rvSubj === 'tv', rvListHead: s.rvSubj === 'tv' ? 'Ôn tập cuối học kì I · Tiếng Việt lớp 1' : 'Ôn tập cuối học kì I · Toán lớp 1',
+      rvTabMath: 'flex: 1; height: 84px; border-radius: 26px; cursor: pointer; font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 12px; ' + (s.rvSubj !== 'tv' ? 'background: linear-gradient(150deg, #60A5FA, #2563EB); color: #FFFFFF; border: 3px solid #1D4ED8' : 'background: #EFF6FF; color: #1D4ED8; border: 3px solid #BFDBFE'),
+      rvTabTV: 'flex: 1; height: 84px; border-radius: 26px; cursor: pointer; font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 12px; ' + (s.rvSubj === 'tv' ? 'background: linear-gradient(150deg, #F9A8D4, #DB2777); color: #FFFFFF; border: 3px solid #BE185D' : 'background: #FDF2F8; color: #BE185D; border: 3px solid #FBCFE8'),
+      setSubjMath: () => { if (this.st().rvSubj === 'tv') this.tell([this.rvFixed().rvListMath], { rvSubj: 'math' }); },
+      setSubjTV: () => { if (this.st().rvSubj !== 'tv') this.tell([this.rvFixed().rvListTV], { rvSubj: 'tv' }); },
+      openTv1: () => { this.rvWant = 'tv1'; this.go('rv'); },
       goReview: () => this.go('rvlist'), openRv1: () => { this.rvWant = 'rv1'; this.go('rv'); }, openRv2: () => { this.rvWant = 'rv2'; this.go('rv'); }, openRv3: () => { this.rvWant = 'rv3'; this.go('rv'); }, goRvList: () => this.go('rvlist')
     };
   }
@@ -1965,6 +1998,67 @@ class Component extends DCLogic {
       return { box: '20 10 220 220', w: 220, h: 220, els: E };
     }
     return null;
+  }
+  // ---------- Ôn tập Tiếng Việt: Bài tập 1 (đề ôn tập cuối học kì I, đề 9) ----------
+  tvPassage() {
+    return { title: 'Mùa quả chín', lines: ['Nghe ve kêu râm ran, Nga nhớ mùa quả chín ở quê nhà.', 'Nga nhớ mùi vị thơm ngon của mít chín, vị ngọt lịm của chùm vải thiều.', 'Nga nhớ cả vị chua chua, ngọt ngọt của quả muỗm đầu mùa.'] };
+  }
+  tv1Qs() {
+    const P = this.tvPassage();
+    const read = (id, q, ask, choices, ans, hl, ex, why, pre) => ({ kind: 'mc', id: id, head: 'Phần 1 · Đọc hiểu', psg: true, hl: hl, text: q, ask: (pre || []).concat(ask), choices: choices, ans: ans, wide: true, small: true, ex: ex, why: why });
+    const hear = (id, word, choices, why) => ({ kind: 'mc', id: id, head: 'Phần 2 · Viết', text: 'Con nghe cô đọc rồi chọn từ viết đúng:', ask: ['Con nghe cô đọc nhé: ' + word + '. Con chọn từ viết đúng.'], choices: choices, ans: word, wide: true, full: 'Viết đúng: ' + word, ex: [word], why: why });
+    const vần = (id, head, text, full, choices, ans, ex, why) => ({ kind: 'mc', id: id, head: head, text: text, full: full, ask: [choices[0] === 'l' ? 'Con chọn chữ lờ hay chữ nờ để viết từ: ' + full + '.' : 'Con chọn vần et hay vần êt để viết từ: ' + full + '.'], choices: choices, ans: ans, ex: ex, why: why });
+    const noi = (id, start, choices, ans, why) => ({ kind: 'mc', id: id, head: 'Phần 3 · Bài 2: Nối', text: start + ' _', full: start + ' ' + ans, ask: ['Con nối cho thành câu nhé: ' + start + ' gì?'], choices: choices, ans: ans, wide: true, small: true, ex: [start + ' ' + ans], why: why });
+    return [
+      read('tv1-c1', 'Nghe ve kêu râm ran, Nga nhớ gì?', ['Nghe ve kêu râm ran, Nga nhớ gì?'], ['bố mẹ', 'các bạn ở lớp', 'mùa quả chín'], 'mùa quả chín', 'mùa quả chín ở quê nhà',
+        ['Bài đọc viết:', '“Nghe ve kêu râm ran, Nga nhớ mùa quả chín ở quê nhà.”'], ['Con đọc lại câu đầu tiên nhé.', 'Nghe ve kêu râm ran, Nga nhớ mùa quả chín ở quê nhà.', 'Vậy Nga nhớ mùa quả chín.'],
+        ['Con nghe cô đọc bài Mùa quả chín nhé.'].concat(P.lines)),
+      read('tv1-c2', 'Nga nhớ mùi vị thơm ngon của quả nào chín?', ['Nga nhớ mùi vị thơm ngon của quả nào chín?'], ['quả vải chín', 'quả mít chín', 'cả A và B'], 'quả mít chín', 'mùi vị thơm ngon của mít chín',
+        ['Bài đọc viết:', '“Nga nhớ mùi vị thơm ngon của mít chín.”', 'Vải thiều thì có vị ngọt lịm.'], ['Bài đọc viết: Nga nhớ mùi vị thơm ngon của mít chín.', 'Còn vải thiều thì có vị ngọt lịm.', 'Vậy quả có mùi vị thơm ngon là quả mít chín.']),
+      read('tv1-c3', 'Quả gì có vị chua chua, ngọt ngọt?', ['Quả gì có vị chua chua, ngọt ngọt?'], ['quả muỗm', 'quả vải thiều', 'quả mít'], 'quả muỗm', 'vị chua chua, ngọt ngọt của quả muỗm',
+        ['Bài đọc viết:', '“vị chua chua, ngọt ngọt của quả muỗm đầu mùa.”'], ['Con đọc câu cuối nhé.', 'Nga nhớ cả vị chua chua, ngọt ngọt của quả muỗm đầu mùa.', 'Vậy quả có vị chua chua, ngọt ngọt là quả muỗm.']),
+      read('tv1-c4', 'Vườn nhà Nga có những loại quả nào?', ['Vườn nhà Nga có những loại quả nào?'], ['mít, vải, muỗm', 'cam, vải, muỗm', 'mít, chuối, na'], 'mít, vải, muỗm', 'mít|vải|muỗm',
+        ['Trong bài có:', 'mít chín · vải thiều · muỗm đầu mùa'], ['Mình tìm tên quả trong bài nhé.', 'Bài nói đến mít chín, vải thiều và quả muỗm.', 'Vậy vườn nhà Nga có mít, vải, muỗm.']),
+      read('tv1-c5', 'Tiếng nào trong bài chứa vần “im”?', ['Tiếng nào trong bài chứa vần im?'], ['chín', 'lịm', 'mít', 'thiều'], 'lịm', 'lịm',
+        ['lịm = l + im + dấu nặng', 'chín có vần in · mít có vần it'], ['Mình đánh vần nhé: lờ, im, lim, nặng, lịm.', 'Tiếng lịm có vần im. Tiếng chín có vần in, tiếng mít có vần it.', 'Vậy tiếng chứa vần im là lịm.']),
+      read('tv1-c6', 'Nga nhớ vị ngọt lịm của _', ['Nga nhớ vị ngọt lịm của gì?'], ['chùm vải thiều', 'quả mít chín', 'quả muỗm đầu mùa'], 'chùm vải thiều', 'vị ngọt lịm của chùm vải thiều',
+        ['Bài đọc viết:', '“vị ngọt lịm của chùm vải thiều.”'], ['Bài đọc viết: vị ngọt lịm của chùm vải thiều.', 'Vậy Nga nhớ vị ngọt lịm của chùm vải thiều.']),
+      hear('tv1-v1', 'mùa xuân', ['mùa xuân', 'mùa xun', 'múa xuân'], ['Mình đánh vần: mờ, ua, mua, huyền, mùa. Xờ, uân, xuân.', 'Mùa xuân viết là mờ, ua, dấu huyền và xờ, uân.', 'Từ viết đúng là mùa xuân.']),
+      hear('tv1-v2', 'tình yêu', ['tìn yêu', 'tình yêu', 'tình iêu'], ['Mình đánh vần: tờ, inh, tinh, huyền, tình. Yêu.', 'Tình có vần inh. Yêu viết bằng chữ y.', 'Từ viết đúng là tình yêu.']),
+      hear('tv1-v3', 'cồng chiêng', ['còng chiêng', 'cồng chiên', 'cồng chiêng'], ['Mình đánh vần: cờ, ông, công, huyền, cồng. Chờ, iêng, chiêng.', 'Cồng có vần ông, chiêng có vần iêng.', 'Từ viết đúng là cồng chiêng.']),
+      hear('tv1-v4', 'chuồn chuồn', ['chuồn chuồn', 'chuồng chuồng', 'chồn chồn'], ['Mình đánh vần: chờ, uôn, chuôn, huyền, chuồn.', 'Chuồn có vần uôn, cuối là chữ n.', 'Từ viết đúng là chuồn chuồn.']),
+      vần('tv1-b1a1', 'Phần 3 · Bài 1a: et hay êt?', 'd_ vải', 'dệt vải', ['et', 'êt'], 'êt', ['d + êt + dấu nặng = dệt', 'dệt vải'], ['Mình đánh vần: dờ, êt, dêt, nặng, dệt.', 'Dệt vải là làm ra vải từ sợi.', 'Vậy điền êt: dệt vải.']),
+      vần('tv1-b1a2', 'Phần 3 · Bài 1a: et hay êt?', 'bồ k_', 'bồ kết', ['et', 'êt'], 'êt', ['k + êt + dấu sắc = kết', 'bồ kết'], ['Mình đánh vần: ca, êt, kêt, sắc, kết.', 'Quả bồ kết dùng để gội đầu.', 'Vậy điền êt: bồ kết.']),
+      vần('tv1-b1a3', 'Phần 3 · Bài 1a: et hay êt?', 'r_ buốt', 'rét buốt', ['et', 'êt'], 'et', ['r + et + dấu sắc = rét', 'rét buốt'], ['Mình đánh vần: rờ, et, ret, sắc, rét.', 'Rét buốt là trời lạnh lắm.', 'Vậy điền et: rét buốt.']),
+      vần('tv1-b1a4', 'Phần 3 · Bài 1a: et hay êt?', 'chú v_', 'chú vẹt', ['et', 'êt'], 'et', ['v + et + dấu nặng = vẹt', 'chú vẹt'], ['Mình đánh vần: vờ, et, vet, nặng, vẹt.', 'Chú vẹt là con chim biết nói.', 'Vậy điền et: chú vẹt.']),
+      vần('tv1-b1b1', 'Phần 3 · Bài 1b: l hay n?', '_ướt ván', 'lướt ván', ['l', 'n'], 'l', ['l + ươt + dấu sắc = lướt', 'lướt ván'], ['Mình đánh vần: lờ, ươt, lươt, sắc, lướt.', 'Lướt ván là đứng trên tấm ván đi trên mặt nước.', 'Vậy điền l: lướt ván.']),
+      vần('tv1-b1b2', 'Phần 3 · Bài 1b: l hay n?', '_ét chữ', 'nét chữ', ['l', 'n'], 'n', ['n + et + dấu sắc = nét', 'nét chữ'], ['Mình đánh vần: nờ, et, net, sắc, nét.', 'Nét chữ là đường mình viết ra chữ.', 'Vậy điền n: nét chữ.']),
+      vần('tv1-b1b3', 'Phần 3 · Bài 1b: l hay n?', '_àng xóm', 'làng xóm', ['l', 'n'], 'l', ['l + ang + dấu huyền = làng', 'làng xóm'], ['Mình đánh vần: lờ, ang, lang, huyền, làng.', 'Làng xóm là nơi nhiều nhà ở gần nhau.', 'Vậy điền l: làng xóm.']),
+      vần('tv1-b1b4', 'Phần 3 · Bài 1b: l hay n?', '_àng tiên', 'nàng tiên', ['l', 'n'], 'n', ['n + ang + dấu huyền = nàng', 'nàng tiên'], ['Mình đánh vần: nờ, ang, nang, huyền, nàng.', 'Nàng tiên là cô tiên trong truyện cổ tích.', 'Vậy điền n: nàng tiên.']),
+      noi('tv1-n1', 'Mẹ mua', ['quà cho bé Mai.', 'thung thăng gặm cỏ.', 'viết chữ rất đẹp.'], 'quà cho bé Mai.', ['Mẹ mua gì nhỉ? Mẹ mua đồ vật, không mua gặm cỏ.', 'Mẹ mua quà cho bé Mai.']),
+      noi('tv1-n2', 'Đàn trâu', ['tập thể dục buổi sáng.', 'thung thăng gặm cỏ.', 'quà cho bé Mai.'], 'thung thăng gặm cỏ.', ['Trâu là con vật ăn cỏ.', 'Đàn trâu thung thăng gặm cỏ.']),
+      noi('tv1-n3', 'Bé Mai', ['viết chữ rất đẹp.', 'thung thăng gặm cỏ.', 'quà cho bé Mai.'], 'viết chữ rất đẹp.', ['Bé Mai là một bạn nhỏ, bạn ấy đi học và viết bài.', 'Bé Mai viết chữ rất đẹp.']),
+      noi('tv1-n4', 'Bố đang', ['thung thăng gặm cỏ.', 'tập thể dục buổi sáng.', 'quà cho bé Mai.'], 'tập thể dục buổi sáng.', ['Bố đang làm gì? Bố đang tập luyện cho khỏe.', 'Bố đang tập thể dục buổi sáng.']),
+      { kind: 'sort', id: 'tv1-s1', head: 'Phần 3 · Bài 3: Xếp câu', text: 'Xếp các từ thành câu hoàn chỉnh:', words: ['đẹp', 'chăm chỉ', 'rèn', 'em', '.', 'chữ'], order: ['em', 'chăm chỉ', 'rèn', 'chữ', 'đẹp', '.'],
+        ask: ['Con xếp các từ thành câu nhé. Chạm từ đứng đầu câu trước.'], ex: ['Ai? → Em', 'làm gì? → chăm chỉ rèn chữ đẹp', 'Em chăm chỉ rèn chữ đẹp.'],
+        why: ['Câu bắt đầu bằng người làm việc: em.', 'Em làm gì? Em chăm chỉ rèn chữ đẹp. Cuối câu có dấu chấm.', 'Câu đúng là: Em chăm chỉ rèn chữ đẹp.'] },
+      { kind: 'sort', id: 'tv1-s2', head: 'Phần 3 · Bài 3: Xếp câu', text: 'Xếp các từ thành câu hoàn chỉnh:', words: ['chín', 'nhà bà', 'quả', 'có', 'mít', '.'], order: ['nhà bà', 'có', 'quả', 'mít', 'chín', '.'],
+        ask: ['Con xếp các từ thành câu nhé. Chạm từ đứng đầu câu trước.'], ex: ['Ở đâu? → Nhà bà', 'có gì? → có quả mít chín', 'Nhà bà có quả mít chín.'],
+        why: ['Câu bắt đầu bằng: nhà bà.', 'Nhà bà có gì? Có quả mít chín. Cuối câu có dấu chấm.', 'Câu đúng là: Nhà bà có quả mít chín.'] }
+    ];
+  }
+  tvWordSay(w) { return w === '.' ? 'dấu chấm' : w; }
+  tvPsgView(s, q) {
+    const P = this.tvPassage(), on = !!s.rvEx && q.hl;
+    const keys = on ? q.hl.split('|') : [];
+    const out = [];
+    P.lines.forEach(line => {
+      let parts = [line];
+      keys.forEach(k => { parts = parts.reduce((a, p) => { if (typeof p !== 'string') return a.concat([p]); const bits = p.split(k); bits.forEach((b, i) => { if (b) a.push(b); if (i < bits.length - 1) a.push({ hl: k }); }); return a; }, []); });
+      parts.forEach(p => out.push(typeof p === 'string' ? { t: p, style: '' } : { t: p.hl, style: 'background: #FDE68A; border-radius: 8px; padding: 0 4px; color: #92400E; font-weight: 900; animation: rpop 0.6s 0.3s both' }));
+      out.push({ t: ' ', style: '' });
+    });
+    return { title: P.title, toks: out };
   }
   // ---------- Toán: các ô chủ đề (bé tự chọn, không theo thứ tự). Chủ đề xong trong phiên thì tô xanh ----------
   topicDefs() {
@@ -2506,7 +2600,7 @@ class Component extends DCLogic {
     const s = this.st();
     const sayRaw = s.say || this.defaultSay(s);
     const say = this.sayText(sayRaw);
-    const titles = { rvlist: 'Ôn tập', rv: this.isRv1(s) ? 'Bài tập ' + this.rvNum(s.rvSet) + ' · Ôn tập cuối học kì I' : 'Toán · ' + ((this.topicDefs().find(x => x.id === s.rvSet) || {}).name || ''), home: 'Bé Vui Học', map: 'Toán · Chọn chủ đề', mlist: 'Cộng và trừ trong phạm vi 10', add: 'Bài ' + s.mBai + ': ' + this.bai(s.mBai).name, eo: 'Số chẵn, số lẻ', sort: 'So sánh, xếp số', spell: 'Tiếng Việt · Vần an', parent: 'Khu người lớn', dash: 'Bảng kết quả học tập · Cộng và trừ' };
+    const titles = { rvlist: 'Ôn tập', rv: s.rvSet === 'tv1' ? 'Tiếng Việt · Ôn tập cuối học kì I' : this.isRv1(s) ? 'Bài tập ' + this.rvNum(s.rvSet) + ' · Toán · Ôn tập cuối học kì I' : 'Toán · ' + ((this.topicDefs().find(x => x.id === s.rvSet) || {}).name || ''), home: 'Bé Vui Học', map: 'Toán · Chọn chủ đề', mlist: 'Cộng và trừ trong phạm vi 10', add: 'Bài ' + s.mBai + ': ' + this.bai(s.mBai).name, eo: 'Số chẵn, số lẻ', sort: 'So sánh, xếp số', spell: 'Tiếng Việt · Vần an', parent: 'Khu người lớn', dash: 'Bảng kết quả học tập · Cộng và trừ' };
     const back = { rvlist: 'home', rv: this.isRv1(s) ? 'rvlist' : 'map', map: 'home', mlist: 'map', add: 'map', eo: 'map', sort: 'map', spell: 'home', parent: 'home', dash: 'parent' };
     const seg = (on, w) => 'min-height: 44px; ' + (w ? 'flex: 1; ' : '') + 'padding: 0 14px; border-radius: 12px; border: 2px solid ' + (on ? '#2563EB' : '#D5DEEA') + '; background: ' + (on ? '#2563EB' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0F172A') + '; font-size: 16px; font-weight: 800; cursor: pointer';
     const chip = (bg, fg) => 'font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 10px; background: ' + bg + '; color: ' + fg + '; white-space: nowrap';
